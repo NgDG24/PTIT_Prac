@@ -7,40 +7,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8fafc;
-      --content: #f1f5f9;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --card-border: #e2e8f0;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --chart-1: #2563eb;
-      --chart-2: #059669;
-      --chart-3: #d97706;
-      --chart-4: #dc2626;
-      --chart-5: #0891b2;
-      --success: #059669;
-      --error: #dc2626;
+      --background: #f8fafc; --content: #f1f5f9; --card: #ffffff; --border: #e2e8f0; --card-border: #e2e8f0;
+      --foreground: #0f172a; --muted-foreground: #475569; --primary: #2563eb; --primary-foreground: #ffffff;
+      --chart-1: #2563eb; --chart-2: #059669; --chart-3: #d97706; --chart-4: #dc2626; --chart-5: #0891b2;
+      --success: #059669; --error: #dc2626;
     }
     [data-theme="dark"] {
-      --background: #0b1120;
-      --content: #111827;
-      --card: #161f33;
-      --border: #263248;
-      --card-border: #263248;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --chart-1: #60a5fa;
-      --chart-2: #34d399;
-      --chart-3: #fbbf24;
-      --chart-4: #f87171;
-      --chart-5: #22d3ee;
-      --success: #34d399;
-      --error: #f87171;
+      --background: #0b1120; --content: #111827; --card: #161f33; --border: #263248; --card-border: #263248;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8; --primary: #3b82f6; --primary-foreground: #ffffff;
+      --chart-1: #60a5fa; --chart-2: #34d399; --chart-3: #fbbf24; --chart-4: #f87171; --chart-5: #22d3ee;
+      --success: #34d399; --error: #f87171;
     }
     * { box-sizing: border-box; }
     body {
@@ -190,6 +166,9 @@
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">
         Tổng quan
       </button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">
+        Học bài &amp; Cách giải
+      </button>
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang1" aria-selected="false">
         Dạng 1 · Xác lập AC (4đ)
       </button>
@@ -288,6 +267,213 @@
             Mở Tờ A4 Công thức & Đề thi thử 90 phút →
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB THEORY: HỌC LÝ THUYẾT & CÁCH GIẢI ==================== -->
+    <section id="tab-theory" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold">Học hiểu bản chất &amp; Tập giải từng bước</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Chuyển giữa Lý thuyết nền tảng và chế độ Cầm tay chỉ việc giải từng dạng bài tự luận.</p>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+            <button id="learn-btn-theory" onclick="setLearnSubMode('theory')" class="px-3 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">1. Học lý thuyết</button>
+            <button id="learn-btn-solve" onclick="setLearnSubMode('solve')" class="px-3 py-1.5 font-semibold bg-[var(--content)] cursor-pointer">2. Học giải bài tập</button>
+          </div>
+        </div>
+        <div id="theory-ch-bar" class="flex flex-wrap gap-2 pt-1 border-t border-[var(--border)]">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-th-ch="ch12" data-active="true" onclick="setTheoryChapter('ch12')">Chương 1–2 · Xác lập AC</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-th-ch="ch3" data-active="false" onclick="setTheoryChapter('ch3')">Chương 3 · Quá độ &amp; Laplace</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-th-ch="ch5" data-active="false" onclick="setTheoryChapter('ch5')">Chương 5 · Mạng 4 cực</button>
+        </div>
+        <div id="solve-ch-bar" class="hidden flex flex-wrap gap-2 pt-1 border-t border-[var(--border)]">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-sv-ch="d1" data-active="true" onclick="setSolveCoach('d1')">Dạng 1 · Giải Bài 1.1 (AC)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-sv-ch="d2rc" data-active="false" onclick="setSolveCoach('d2rc')">Dạng 2 · Giải Bài 2.1 (RC)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-sv-ch="d2rl" data-active="false" onclick="setSolveCoach('d2rl')">Dạng 2 · Giải Bài 2.2 (RL)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-sv-ch="d3" data-active="false" onclick="setSolveCoach('d3')">Dạng 3 · Giải Bài 3.1 &amp; 3.2 (4 cực)</button>
+        </div>
+      </div>
+
+      <div id="learn-mode-theory" class="space-y-4">
+      <!-- CHƯƠNG 1-2 -->
+      <div id="theory-ch12" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">1. Tại sao phải đổi mạch xoay chiều sang Số phức (Phasor)?</h3>
+            <p>Trong miền thời gian, điện áp và dòng điện trên cuộn cảm và tụ điện liên hệ qua <strong>đạo hàm và tích phân</strong> (<span class="math">u<sub>L</sub> = L·di/dt</span>, <span class="math">i<sub>C</sub> = C·du/dt</span>). Nếu giải trực tiếp với mạch nhiều nhánh sẽ thành hệ phương trình vi phân rất khó.</p>
+            <p>Khi nguồn là hàm điều hòa cùng tần số góc <span class="math">ω</span>, mọi dòng/áp trong mạch xác lập cũng dao động đúng tần số <span class="math">ω</span> — chỉ khác nhau về <strong>biên độ</strong> và <strong>góc pha</strong>. Nhờ công thức Euler <span class="math">e<sup>j(ωt+φ)</sup></span>:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
+              <div>• Đạo hàm <span class="mono">d/dt</span> biến thành phép <strong>nhân jω</strong> → <span class="math">Z<sub>L</sub> = jωL</span></div>
+              <div>• Tích phân <span class="mono">∫dt</span> biến thành phép <strong>chia jω</strong> → <span class="math">Z<sub>C</sub> = 1/(jωC) = −j/(ωC)</span></div>
+              <div>⇒ Toàn bộ hệ vi phân biến thành <strong>hệ phương trình đại số bậc nhất</strong> giải như mạch một chiều!</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">2. Trị hiệu dụng vs Biên độ đỉnh — Tại sao phải chia √2?</h3>
+            <p>Với nguồn <span class="math">e(t) = E<sub>m</sub> cos(ωt + φ)</span>, <span class="math">E<sub>m</sub></span> là <strong>biên độ đỉnh</strong> (giá trị cao nhất tức thời), còn <strong>trị hiệu dụng</strong> là <span class="math">E = E<sub>m</sub> / √2</span>.</p>
+            <p><strong>Ý nghĩa vật lý:</strong> Dòng xoay chiều có trị hiệu dụng <span class="math">I</span> tỏa ra trên điện trở <span class="math">R</span> đúng bằng nhiệt lượng của dòng một chiều có cường độ <span class="math">I</span>.</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
+              <div>• Đề cương chuẩn hóa: <strong>Ė = (E<sub>m</sub> / √2)∠φ</strong> (phức hiệu dụng).</div>
+              <div>• Khi tính công suất tác dụng: <strong>P = Σ R<sub>k</sub>|İ<sub>k</sub>|²</strong> (chỉ phần thực R<sub>k</sub> tiêu thụ công suất thực; L và C chỉ trao đổi công suất phản kháng).</div>
+              <div>• Khi viết ngược lại biểu thức tức thời <span class="math">i(t)</span>: nhớ <strong>nhân lại √2</strong>: <span class="math">i(t) = √2·I·cos(ωt + φ)</span>.</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">3. Bản chất vật lý của 3 phần tử R, L, C trong miền phức</h3>
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5">Phần tử</th>
+                  <th class="py-1.5">Tổng trở Z</th>
+                  <th class="py-1.5">Quan hệ pha Áp – Dòng</th>
+                  <th class="py-1.5">Tiêu thụ P?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[var(--border)]">
+                  <td class="py-1.5 font-semibold">Điện trở R</td>
+                  <td class="math">R</td>
+                  <td>Cùng pha (0°)</td>
+                  <td>Có (R|İ|²)</td>
+                </tr>
+                <tr class="border-b border-[var(--border)]">
+                  <td class="py-1.5 font-semibold">Cuộn cảm L</td>
+                  <td class="math">jωL</td>
+                  <td>Áp sớm pha hơn dòng +90°</td>
+                  <td>Không (0 W)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 font-semibold">Tụ điện C</td>
+                  <td class="math">−j/(ωC)</td>
+                  <td>Áp trễ pha hơn dòng −90°</td>
+                  <td>Không (0 W)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">4. KCL, KVL &amp; Tại sao Điện áp nút giải nhanh gấp đôi?</h3>
+            <p>• <strong>KCL (Định luật nút):</strong> Dòng điện không tự sinh ra hay mất đi tại nút → tổng dòng vào bằng tổng dòng ra (<span class="math">İ₁ − İ₂ − İ₃ = 0</span>).</p>
+            <p>• <strong>KVL (Định luật vòng):</strong> Đi hết một vòng kín trở về điểm xuất phát thì tổng độ giảm điện áp bằng tổng sức điện động.</p>
+            <p>• <strong>Mẹo hiểu Điện áp nút:</strong> Mạch Hình 1 chỉ có <strong>2 nút (a và b)</strong>. Chọn <span class="math">b</span> làm gốc (0 V) thì cả mạch chỉ còn đúng <strong>1 ẩn duy nhất</strong> là <span class="math">U = U̇<sub>ab</sub></span>. Thay <span class="math">İ₁, İ₂, İ₃</span> theo <span class="math">U</span> vào KCL là ra thẳng đáp án thay vì phải giải hệ 3 ẩn!</p>
+            <button onclick="switchTab('dang1')" class="mt-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 1 →</button>
+          </div>
+        </div>
+        <div id="quiz-ch12" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+      </div>
+
+      <!-- CHƯƠNG 3 -->
+      <div id="theory-ch3" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">1. Bản chất Quá trình quá độ &amp; Luật đóng mở</h3>
+            <p>Khi đóng hoặc mở khóa K, mạch chuyển từ trạng thái xác lập cũ sang trạng thái xác lập mới. Quá trình chuyển tiếp đó gọi là <strong>quá trình quá độ</strong>.</p>
+            <p>Vì năng lượng điện trường trong tụ (<span class="math">W<sub>C</sub> = ½Cu<sub>C</sub>²</span>) và năng lượng từ trường trong cuộn cảm (<span class="math">W<sub>L</sub> = ½Li<sub>L</sub>²</span>) <strong>không thể thay đổi nhảy vọt trong thời gian bằng 0</strong> (nếu không công suất sẽ vô hạn), nên ta có 2 định luật sống còn:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
+              <div>• Điện áp trên tụ liên tục: <strong>u<sub>C</sub>(0⁺) = u<sub>C</sub>(0⁻)</strong></div>
+              <div>• Dòng điện qua cuộn cảm liên tục: <strong>i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻)</strong></div>
+              <div>• Ở xác lập DC (<span class="math">t = 0⁻</span>): mọi đại lượng không đổi ⇒ <span class="math">i<sub>C</sub> = C·du/dt = 0</span> (<strong>tụ hở mạch</strong>) và <span class="math">u<sub>L</sub> = L·di/dt = 0</span> (<strong>cuộn cảm ngắn mạch</strong>).</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">2. Cách suy ra dấu nguồn điều kiện đầu miền s (không bao giờ nhầm!)</h3>
+            <p>Chỉ cần nhớ 1 công thức duy nhất của biến đổi Laplace đạo hàm: <strong class="math">ℒ{f'(t)} = s·F(s) − f(0⁻)</strong>.</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1.5">
+              <div><strong>Với cuộn cảm L:</strong> <span class="math">u<sub>L</sub>(t) = L·di<sub>L</sub>/dt</span><br/>
+              ⇒ <span class="math">U<sub>L</sub>(s) = sL·I<sub>L</sub>(s) <strong>− L·i<sub>L</sub>(0⁻)</strong></span><br/>
+              Dấu <strong>TRỪ (−)</strong> nghĩa là nguồn áp <span class="math">L·i<sub>L</sub>(0⁻)</span> <strong>ngược chiều sụt áp</strong> → vẽ cực <strong>(−) đón dòng đi vào</strong>.</div>
+              <div class="pt-1 border-t border-[var(--border)]"><strong>Với tụ điện C:</strong> <span class="math">i<sub>C</sub>(t) = C·du<sub>C</sub>/dt</span> ⇒ <span class="math">I<sub>C</sub>(s) = sC·U<sub>C</sub>(s) − C·u<sub>C</sub>(0⁻)</span><br/>
+              ⇒ rút ra <span class="math">U<sub>C</sub>(s) = I<sub>C</sub>(s)/(sC) <strong>+ u<sub>C</sub>(0⁻)/s</strong></span><br/>
+              Dấu <strong>CỘNG (+)</strong> nghĩa là nguồn áp <span class="math">u<sub>C</sub>(0⁻)/s</span> <strong>cùng chiều sụt áp</strong> → vẽ cực <strong>(+) đón dòng đi vào</strong>.</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">3. Ý nghĩa hằng số thời gian τ và nghiệm bậc nhất</h3>
+            <p>Mọi mạch chỉ chứa 1 phần tử tích trữ năng lượng (1 tụ C hoặc 1 cuộn L) kích thích DC đều có nghiệm dạng mũ duy nhất:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs">
+              <strong>x(t) = x(∞) + [x(0⁺) − x(∞)] · e<sup>−t/τ</sup></strong> &nbsp; (với τ<sub>RC</sub> = R<sub>eq</sub>C; &nbsp; τ<sub>RL</sub> = L/R<sub>eq</sub>)
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">• <span class="math">τ</span> càng nhỏ, mạch chuyển sang trạng thái mới càng nhanh. Sau <span class="math">1τ</span> đi được 63.2% quãng đường; sau <span class="math">3τ</span> đạt 95%; sau <span class="math">5τ</span> đạt 99.3% (coi như xác lập).</p>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">4. Bảng Laplace ngược cốt lõi cho đề thi</h3>
+            <table class="w-full border-collapse text-xs math">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5">Miền toán tử F(s)</th>
+                  <th class="py-1.5">Miền thời gian f(t), t ≥ 0</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[var(--border)]"><td class="py-1.5">K / s</td><td>K (hằng số DC)</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1.5">K / (s + α)</td><td>K · e<sup>−αt</sup></td></tr>
+                <tr><td class="py-1.5">(As + B) / [s(s + α)]</td><td>Tách thành C₁/s + C₂/(s + α) → C₁ + C₂·e<sup>−αt</sup></td></tr>
+              </tbody>
+            </table>
+            <button onclick="switchTab('dang2')" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 2 →</button>
+          </div>
+        </div>
+        <div id="quiz-ch3" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+      </div>
+
+      <!-- CHƯƠNG 5 -->
+      <div id="theory-ch5" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">1. Tại sao dùng Ma trận truyền đạt A (ABCD)?</h3>
+            <p>Mạng bốn cực (2 cửa) coi cả mạch như một "hộp đen" có cửa vào (<span class="math">U₁, I₁</span>) và cửa ra (<span class="math">U₂, I₂</span>). Hệ phương trình truyền đạt biểu diễn đầu vào theo đầu ra:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
+              <div>U₁ = A·U₂ − B·I₂ &nbsp; và &nbsp; I₁ = C·U₂ − D·I₂</div>
+              <div class="text-[var(--muted-foreground)]">Tại sao có dấu trừ (−I₂)? Vì quy ước chuẩn cho cả I₁ và I₂ đều hướng <strong>vào</strong> mạng, nên dòng <strong>đi ra</strong> khỏi cửa 2 sang tầng tiếp theo chính là (−I₂).</div>
+            </div>
+            <p><strong>Sức mạnh lớn nhất:</strong> Khi ghép nối tiếp nhiều tầng (như mạch lọc 2 tầng trong đề thi), ma trận tổng chỉ việc <strong>nhân các ma trận từng phần tử theo đúng thứ tự từ trái sang phải</strong>!</p>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">2. Tại sao luôn phải kiểm tra AD − BC = 1?</h3>
+            <p>Ma trận phần tử nối tiếp <span class="math">[1, Z; 0, 1]</span> có định thức <span class="math">1·1 − Z·0 = 1</span>. Ma trận phần tử song song <span class="math">[1, 0; Y, 1]</span> cũng có định thức <span class="math">1·1 − 0·Y = 1</span>.</p>
+            <p>Theo đại số tuyến tính, định thức của tích các ma trận bằng tích các định thức → dù ghép bao nhiêu tầng thụ động R, L, C đi nữa, ma trận tổng luôn có <strong>det(A) = AD − BC = 1</strong> (tính tương hỗ).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">→ Nếu bạn nhân xong mà <span class="math">AD − BC ≠ 1</span> thì chắc chắn 100% đã cộng/nhân nhầm ở bước trung gian!</p>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">3. Nhẩm nhanh Hàm truyền Kᵤ ở 2 đầu tần số (x = 0 và x → ∞)</h3>
+            <p>Trước khi vẽ đồ thị đặc tuyến biên độ <span class="math">|Kᵤ(x)|</span>, luôn kiểm tra bằng trực giác vật lý:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+              <div><strong>Tại x = 0 (tần số DC, ω = 0):</strong> Cuộn L nối tắt (dây dẫn), tụ C hở mạch.<br/>
+              • Bài 3.1 (RL hở mạch): 2 cuộn L nối thẳng U₁ sang U₂ ⇒ <strong>|Kᵤ(0)| = 1</strong>.<br/>
+              • Bài 3.2 (RC có tải Rt = R): 2 tụ C hở mạch, còn 3 điện trở R nối tiếp (R + R + tải R) chia áp ⇒ <strong>|Kᵤ(0)| = R / (3R) = 1/3</strong>.</div>
+              <div><strong>Tại x → ∞ (tần số rất cao):</strong> Cuộn L hở mạch (cản vô cùng), tụ C nối tắt xuống mass ⇒ tín hiệu bị chặn hết ⇒ <strong>|Kᵤ(∞)| = 0</strong>.</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">4. Cách tìm Pha φ(x) chuẩn không bao giờ sai góc phần tư</h3>
+            <p>Khi <span class="math">Kᵤ = 1 / (a + jb)</span> (với <span class="math">b &gt; 0</span> cho cả Bài 3.1 và 3.2), pha của <span class="math">Kᵤ</span> là <strong class="math">φ = −arg(a + jb)</strong>:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
+              <div>• Khi <strong>a &gt; 0, b &gt; 0</strong> (góc phần tư I): φ = −arctan(b/a) ∈ (−90°, 0°)</div>
+              <div>• Khi <strong>a = 0, b &gt; 0</strong> (trục ảo dương): φ = <strong>−90°</strong></div>
+              <div>• Khi <strong>a &lt; 0, b &gt; 0</strong> (góc phần tư II): φ = −(180° + arctan(b/a)) ∈ (−180°, −90°)</div>
+            </div>
+            <button onclick="switchTab('dang3')" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 3 →</button>
+          </div>
+        </div>
+        <div id="quiz-ch5" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+      </div>
+      </div>
+
+      <!-- LEARN MODE 2: HỌC GIẢI BÀI TẬP (CẦM TAY CHỈ VIỆC) -->
+      <div id="learn-mode-solve" class="hidden space-y-4">
+        <div id="solve-coach-header" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2"></div>
+        <div id="solve-coach-steps" class="space-y-3"></div>
       </div>
     </section>
 
@@ -724,7 +910,7 @@
       document.querySelectorAll('[role="tab"]').forEach(btn => {
         btn.setAttribute('aria-selected', btn.dataset.tab === tab ? 'true' : 'false');
       });
-      ['overview', 'dang1', 'dang2', 'dang3', 'exam'].forEach(id => {
+      ['overview', 'theory', 'dang1', 'dang2', 'dang3', 'exam'].forEach(id => {
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
       });
       if (tab === 'dang1') { renderD1(); }
@@ -734,6 +920,384 @@
     document.querySelectorAll('[role="tab"]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    // ==================== THEORY & CONCEPT QUIZZES ====================
+    const THEORY_QUIZZES = {
+      ch12: [
+        {
+          q: 'Nguồn e(t) = 20√2 cos(100t − 30°) V có dạng phức hiệu dụng Ė là gì?',
+          opts: ['20√2 ∠ −30° V', '20 ∠ −30° V', '20 ∠ +30° V'],
+          ans: 1,
+          exp: 'Phức hiệu dụng phải chia biên độ đỉnh cho √2: 20√2 / √2 = 20 V, giữ nguyên góc pha −30°.'
+        },
+        {
+          q: 'Nhánh 3 có tổng trở Z₃ = j5 Ω (thuần cảm) và dòng hiệu dụng |İ₃| = 2 A. Công suất tác dụng P tiêu thụ trên Z₃ bằng bao nhiêu?',
+          opts: ['20 W', '10 W', '0 W'],
+          ans: 2,
+          exp: 'Re(Z₃) = 0 (thuần cảm không có điện trở R) nên không tiêu thụ công suất tác dụng: P₃ = 0 W.'
+        },
+        {
+          q: 'Nếu dòng phức İ = −1 − j1 A, góc pha φ của dòng điện nằm ở góc phần tư nào?',
+          opts: ['+45° (góc phần tư I)', '−135° (góc phần tư III)', '−45° (góc phần tư IV)'],
+          ans: 1,
+          exp: 'Cả phần thực (−1) và phần ảo (−1) đều âm nên nằm ở góc phần tư III: φ = atan2(−1, −1) = −135°.'
+        }
+      ],
+      ch3: [
+        {
+          q: 'Ở chế độ xác lập một chiều (trước khi mở khóa K tại t = 0⁻), tụ điện C và cuộn cảm L được thay bằng gì?',
+          opts: ['C ngắn mạch, L hở mạch', 'C hở mạch, L ngắn mạch', 'Cả hai đều ngắn mạch'],
+          ans: 1,
+          exp: 'Ở DC không đổi theo thời gian: iC = C·du/dt = 0 (tụ hở mạch), uL = L·di/dt = 0 (cuộn cảm ngắn mạch).'
+        },
+        {
+          q: 'Trong sơ đồ toán tử miền s (quy ước dòng I(s) đi vào cực dương), cực tính nguồn điều kiện đầu của cuộn cảm L (giá trị L·iL(0⁻)) được vẽ thế nào?',
+          opts: ['Cực (+) đón dòng đi vào', 'Cực (−) đón dòng đi vào', 'Không có nguồn điều kiện đầu'],
+          ans: 1,
+          exp: 'Vì UL(s) = sL·IL(s) − L·iL(0⁻), dấu trừ nghĩa là nguồn điều kiện đầu ngược chiều sụt áp → cực (−) đón dòng đi vào.'
+        },
+        {
+          q: 'Mạch RC bậc nhất sau khi mở K có R₁ = 50 Ω và C = 200 µF. Hằng số thời gian τ bằng bao nhiêu?',
+          opts: ['10 ms', '4 ms', '100 ms'],
+          ans: 0,
+          exp: 'τ = R₁·C = 50 × 200×10⁻⁶ = 0.01 s = 10 ms.'
+        }
+      ],
+      ch5: [
+        {
+          q: 'Sau khi nhân ma trận truyền đạt A cho mạng bốn cực thụ động R, L, C, điều kiện kiểm tra nhanh bắt buộc là gì?',
+          opts: ['A + D = 1', 'AD − BC = 1', 'AD + BC = 1'],
+          ans: 1,
+          exp: 'Mạng thụ động tương hỗ luôn có định thức det(A) = AD − BC = 1.'
+        },
+        {
+          q: 'Mạng RC 2 tầng (Bài 3.2) có cửa 2 nối tải Rt = R. Tại tần số DC (x = 0), nhẩm nhanh |Kᵤ(0)| bằng bao nhiêu?',
+          opts: ['1', '1/2', '1/3'],
+          ans: 2,
+          exp: 'Tại x = 0, hai tụ C hở mạch; mạch còn 3 điện trở R nối tiếp (R + R + tải R) chia áp nên U₂/U₁ = R/(3R) = 1/3.'
+        },
+        {
+          q: 'Khi Kᵤ(jx) = 1 / (1 − x² + j3x), tại x = 1 thì pha φ của hàm truyền bằng bao nhiêu?',
+          opts: ['0°', '−90°', '−180°'],
+          ans: 1,
+          exp: 'Tại x = 1, mẫu số = 0 + j3 (nằm trên trục ảo dương, góc +90°) ⇒ pha của Kᵤ = 1/(j3) là −90°.'
+        }
+      ]
+    };
+
+    function setTheoryChapter(ch) {
+      document.querySelectorAll('[data-th-ch]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-th-ch') === ch ? 'true' : 'false'));
+      ['ch12', 'ch3', 'ch5'].forEach(c => {
+        document.getElementById('theory-' + c).classList.toggle('hidden', c !== ch);
+      });
+    }
+
+    function renderTheoryQuizzes() {
+      Object.entries(THEORY_QUIZZES).forEach(([ch, items]) => {
+        const box = document.getElementById('quiz-' + ch);
+        if (!box) return;
+        box.innerHTML = `<div class="text-sm font-bold">Kiểm tra nhanh hiểu bản chất (${items.length} câu)</div>` +
+          items.map((it, qi) => `
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+              <div class="font-semibold">Câu ${qi + 1}: ${it.q}</div>
+              <div class="flex flex-wrap gap-2">
+                ${it.opts.map((op, oi) => `
+                  <button onclick="answerTheoryQuiz('${ch}', ${qi}, ${oi})" id="tq-${ch}-${qi}-${oi}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">${op}</button>
+                `).join('')}
+              </div>
+              <div id="tq-fb-${ch}-${qi}" class="hidden text-xs pt-1"></div>
+            </div>
+          `).join('');
+      });
+    }
+
+    function answerTheoryQuiz(ch, qi, oi) {
+      const it = THEORY_QUIZZES[ch][qi];
+      const fb = document.getElementById(`tq-fb-${ch}-${qi}`);
+      fb.classList.remove('hidden');
+      it.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`tq-${ch}-${qi}-${idx}`);
+        btn.style.borderColor = idx === it.ans ? 'var(--success)' : (idx === oi ? 'var(--error)' : 'var(--border)');
+      });
+      if (oi === it.ans) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = '✓ Chính xác! ' + it.exp;
+      } else {
+        fb.style.color = 'var(--error)';
+        fb.textContent = '✗ Chưa đúng. ' + it.exp;
+      }
+    }
+    renderTheoryQuizzes();
+
+    // ==================== GUIDED PROBLEM-SOLVING COACH ====================
+    const SOLVE_COACH_DATA = {
+      d1: {
+        title: 'Cầm tay chỉ việc · Dạng 1 — Giải Bài 1.1 (Mạch xác lập điều hòa · 4đ)',
+        statement: 'Cho mạch Hình 1: e₁(t) = 20√2 cos(100t) V; e₂(t) = 10√2 cos(100t + 30°) V; Z₁ = 3 + j4 Ω; Z₂ = 4 − j3 Ω; Z₃ = j5 Ω. Tập tự giải từng bước bằng phương pháp Điện áp nút.',
+        targetTab: 'dang1',
+        steps: [
+          {
+            title: 'Bước 1 — Đổi 2 nguồn sang dạng phức hiệu dụng',
+            mindset: 'Luôn chia biên độ đỉnh cho √2 rồi chuyển từ dạng cực r∠φ sang a + jb để tiện cộng trừ (hoặc để nguyên ∠ trên Casio CMPLX).',
+            kind: 'mcq',
+            prompt: 'Biểu diễn phức hiệu dụng đúng của e₂(t) = 10√2 cos(100t + 30°) V là:',
+            opts: ['10√2 ∠ 30° = 12,2474 + j7,0711 V', '10 ∠ 30° = 8,6603 + j5 V', '10 ∠ −30° = 8,6603 − j5 V'],
+            ans: 1,
+            hint: 'Chia 10√2 cho √2 được 10. Sau đó 10·cos(30°) = 8,6603 và 10·sin(30°) = 5.',
+            examTemplate: 'Viết vào giấy thi: "Đổi hai nguồn về dạng phức hiệu dụng: Ė₁ = 20∠0° = 20 V; Ė₂ = 10∠30° = 8,6603 + j5 V."'
+          },
+          {
+            title: 'Bước 2 — Lập công thức Điện áp nút U = U̇ab (chọn nút b làm chuẩn)',
+            mindset: 'Mạch chỉ có 2 nút (a, b). Nhìn chiều nguồn trên Hình 1: nguồn e₁(+) hướng vào a → dấu (+); nguồn e₂(+) hướng vào a → dấu (+).',
+            kind: 'mcq',
+            prompt: 'Công thức tính thẳng điện áp nút U = U̇ab là:',
+            opts: [
+              'U = (Ė₁/Z₁ + Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃)',
+              'U = (Ė₁/Z₁ − Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃)',
+              'U = (Ė₁ + Ė₂) / (Z₁ + Z₂ + Z₃)'
+            ],
+            ans: 0,
+            hint: 'Từ KCL: İ₁ − İ₂ − İ₃ = 0 ⇔ (Ė₁ − U)/Z₁ − (U − Ė₂)/Z₂ − U/Z₃ = 0. Chuyển U sang một vế!',
+            examTemplate: 'Viết vào giấy thi: "Chọn b làm nút chuẩn, đặt U = U̇ab. Ta có İ₁ = (Ė₁ − U)/Z₁; İ₂ = (U − Ė₂)/Z₂; İ₃ = U/Z₃. Thay vào KCL tại nút a ⇒ U = (Ė₁/Z₁ + Ė₂/Z₂)/(1/Z₁ + 1/Z₂ + 1/Z₃)."'
+          },
+          {
+            title: 'Bước 3 — Bấm Casio CMPLX tính U̇ab và lưu biến A',
+            mindset: 'Chuyển Casio sang MODE 2 (CMPLX), để chế độ Deg (D). Bấm nguyên phân số bước 2 rồi bấm STO → A để không bị sai số làm tròn.',
+            kind: 'num',
+            prompt: 'Nhập phần thực Re(U̇ab) tính được (đơn vị V, làm tròn 2 chữ số):',
+            ans: 8.96,
+            tol: 0.15,
+            hint: 'Thay Ė₁ = 20, Ė₂ = 10∠30°, Z₁ = 3+4i, Z₂ = 4−3i, Z₃ = 5i vào phân số. Kết quả U̇ab = 8,9600 + j2,8201 V.',
+            examTemplate: 'Viết vào giấy thi: "Tính được U̇ab = 8,9600 + j2,8201 V ⇒ İ₁ = 0,8736 − j2,1048 A; İ₂ = 0,3095 − j0,3128 A; İ₃ = 0,5640 − j1,7920 A."'
+          },
+          {
+            title: 'Bước 4 — Đổi sang dạng tức thời i(t) & Tính công suất tác dụng P',
+            mindset: 'Khi viết i(t) phải nhân lại √2 (i₁m = √2·|İ₁|). Còn khi tính P = R₁|İ₁|² + R₂|İ₂|² thì BẮT BUỘC dùng trị hiệu dụng |İ₁|, |İ₂| (không nhân √2, và bỏ qua Z₃ = j5 vì R₃ = 0).',
+            kind: 'num',
+            prompt: 'Tính công suất tác dụng P = 3|İ₁|² + 4|İ₂|² (đơn vị W):',
+            ans: 16.3548,
+            tol: 0.35,
+            hint: '|İ₁|² = 0,8736² + (−2,1048)² ≈ 5,1934; |İ₂|² = 0,3095² + (−0,3128)² ≈ 0,1936. Nhân lần lượt với 3 và 4 rồi cộng lại!',
+            examTemplate: 'Viết vào giấy thi: "i₁(t) = 3,2228 cos(100t − 67,460°) A; i₂(t) = 0,6224 cos(100t − 45,300°) A; i₃(t) = 2,6568 cos(100t − 72,529°) A. Công suất tác dụng: P = 3|İ₁|² + 4|İ₂|² = 16,3548 W."'
+          }
+        ]
+      },
+      d2rc: {
+        title: 'Cầm tay chỉ việc · Dạng 2 — Giải Bài 2.1 (Quá độ RC · 3đ)',
+        statement: 'R₁ = 60 Ω; R₂ = 20 Ω; C = 100 µF; E₁ = 24 V; E₂ = 8 V. Ban đầu K đóng xác lập. Tại t = 0, mở K. Quy ước uC dương ở bản trên, iC hướng xuống.',
+        targetTab: 'dang2',
+        steps: [
+          {
+            title: 'Bước 1 — Tìm điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
+            mindset: 'Ở xác lập DC, tụ C hở mạch ⇒ iC(0⁻) = 0. Viết KCL tại nút trên bản tụ: [uC(0⁻) − 24]/60 + [uC(0⁻) − 8]/20 = 0.',
+            kind: 'num',
+            prompt: 'Giải phương trình trên, nhập giá trị uC(0⁻) = uC(0⁺) (đơn vị V):',
+            ans: 12,
+            tol: 0.1,
+            hint: 'Quy đồng mẫu 60: (u − 24) + 3(u − 8) = 0 ⇔ 4u = 48 ⇒ u = 12 V.',
+            examTemplate: 'Viết vào giấy thi: "Trước chuyển mạch (t = 0⁻), mạch xác lập DC nên tụ C hở mạch ⇒ iC(0⁻) = 0. KCL tại nút trên tụ: (uC(0⁻) − 24)/60 + (uC(0⁻) − 8)/20 = 0 ⇒ uC(0⁻) = uC(0⁺) = 12 V."'
+          },
+          {
+            title: 'Bước 2 — Vẽ sơ đồ toán tử miền s sau khi mở K (t ≥ 0)',
+            mindset: 'Khi mở K, nhánh phải (R₂, E₂) bị tách hoàn toàn. Mạch chỉ còn 1 vòng kín: E₁/s = 24/s, R₁ = 60 Ω, tụ 1/(sC) = 10000/s và nguồn điều kiện đầu uC(0⁻)/s = 12/s.',
+            kind: 'mcq',
+            prompt: 'Với dòng IC(s) hướng xuống (đi vào bản trên tụ), cực tính nguồn điều kiện đầu 12/s vẽ thế nào?',
+            opts: ['Cực (+) ở trên (phía dòng IC đi vào)', 'Cực (−) ở trên (phía dòng IC đi vào)', 'Không cần vẽ nguồn điều kiện đầu'],
+            ans: 0,
+            hint: 'Nhớ công thức UC(s) = IC(s)/(sC) + uC(0⁻)/s → dấu CỘNG (+) tức là nguồn cùng chiều sụt áp, cực (+) đón dòng đi vào!',
+            examTemplate: 'Viết vào giấy thi: Vẽ sạch sẽ vòng kín gồm nguồn 24/s (+ trên), R₁ = 60 Ω, tổng trở 10000/s, nguồn 12/s (+ trên, − dưới) và mũi tên IC(s) hướng xuống.'
+          },
+          {
+            title: 'Bước 3 — Lập KVL miền s & Rút UC(s)',
+            mindset: 'Đi theo chiều kim đồng hồ: 24/s = 60·IC(s) + (10000/s)·IC(s) + 12/s ⇒ 12/s = (60 + 10000/s)·IC(s) ⇒ IC(s) = 12 / (60s + 10000) = 0,2 / (s + 166,6667).',
+            kind: 'num',
+            prompt: 'Tính hằng số thời gian τ = R₁·C (đơn vị ms) để kiểm tra nghiệm:',
+            ans: 6,
+            tol: 0.1,
+            hint: 'τ = 60 × 100×10⁻⁶ = 0,006 s = 6 ms (nghịch đảo 1/τ = 166,6667 s⁻¹).',
+            examTemplate: 'Viết vào giấy thi: "UC(s) = 24/s − 60·IC(s) = 24/s − 12/(s + 166,6667). Biến đổi Laplace ngược: uC(t) = 24 − 12·e^(−166,6667t) (V), t ≥ 0. Kiểm tra: τ = 6 ms, uC(0⁺) = 12 V, uC(∞) = 24 V."'
+          }
+        ]
+      },
+      d2rl: {
+        title: 'Cầm tay chỉ việc · Dạng 2 — Giải Bài 2.2 (Quá độ RL · 3đ)',
+        statement: 'R₁ = 6 Ω; R₂ = 12 Ω; L = 0,3 H; E₁ = 18 V; E₂ = 12 V. Ban đầu K đóng xác lập. Tại t = 0, mở K. Quy ước iL hướng xuống, uL dương ở đầu trên.',
+        targetTab: 'dang2',
+        steps: [
+          {
+            title: 'Bước 1 — Tìm điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
+            mindset: 'Ở xác lập DC, cuộn cảm L ngắn mạch (như dây dẫn nối thẳng xuống mass) ⇒ uL(0⁻) = 0. Hai nhánh trái và phải đổ dòng độc lập vào L!',
+            kind: 'num',
+            prompt: 'Tính iL(0⁻) = E₁/R₁ + E₂/R₂ (đơn vị A):',
+            ans: 4,
+            tol: 0.05,
+            hint: 'iL(0⁻) = 18/6 + 12/12 = 3 + 1 = 4 A ⇒ iL(0⁺) = 4 A.',
+            examTemplate: 'Viết vào giấy thi: "Trước chuyển mạch (t = 0⁻), cuộn cảm L ngắn mạch ⇒ uL(0⁻) = 0. Dòng qua L: iL(0⁻) = 18/6 + 12/12 = 4 A ⇒ iL(0⁺) = 4 A."'
+          },
+          {
+            title: 'Bước 2 — Vẽ sơ đồ toán tử miền s sau khi mở K (t ≥ 0)',
+            mindset: 'Sau khi mở K, nhánh phải bị tách. Vòng còn lại gồm nguồn 18/s, R₁ = 6 Ω, tổng trở sL = 0,3s và nguồn điều kiện đầu L·iL(0⁻) = 0,3 × 4 = 1,2.',
+            kind: 'mcq',
+            prompt: 'Với dòng IL(s) hướng xuống, cực tính nguồn điều kiện đầu L·iL(0⁻) = 1,2 vẽ thế nào?',
+            opts: ['Cực (+) ở trên (phía dòng IL đi vào)', 'Cực (−) ở trên (phía dòng IL đi vào)', 'Giá trị nguồn là 1,2/s'],
+            ans: 1,
+            hint: 'UL(s) = sL·IL(s) − L·iL(0⁻) → dấu TRỪ (−) nghĩa là cực (−) ở trên đón dòng đi vào (và nhớ nguồn L·iL(0⁻) KHÔNG chia cho s!).',
+            examTemplate: 'Viết vào giấy thi: Vẽ vòng kín gồm nguồn 18/s (+ trên), R₁ = 6 Ω, tổng trở 0,3s, nguồn điều kiện đầu 1,2 (− trên, + dưới).'
+          },
+          {
+            title: 'Bước 3 — Giải KVL miền s & Kiểm tra theo τ',
+            mindset: 'KVL: 18/s + 1,2 = (6 + 0,3s)·IL(s) ⇒ IL(s) = (4s + 60)/[s(s + 20)] = 3/s + 1/(s + 20).',
+            kind: 'num',
+            prompt: 'Tính hằng số thời gian τ = L/R₁ (đơn vị ms):',
+            ans: 50,
+            tol: 0.5,
+            hint: 'τ = 0,3 / 6 = 0,05 s = 50 ms (1/τ = 20 s⁻¹).',
+            examTemplate: 'Viết vào giấy thi: "iL(t) = 3 + e^(−20t) (A), t ≥ 0; uL(t) = L·diL/dt = −6·e^(−20t) (V). Kiểm tra: τ = 50 ms, iL(0⁺) = 4 A, iL(∞) = 3 A."'
+          }
+        ]
+      },
+      d3: {
+        title: 'Cầm tay chỉ việc · Dạng 3 — Giải Bài 3.1 & 3.2 (Mạng bốn cực · 3đ)',
+        statement: 'Mạng ghép dây chuyền 2 tầng giống nhau (mỗi tầng gồm Z nối tiếp và Y song song). Ôn chuẩn trình tự nhân ma trận A, kiểm tra AD − BC = 1 và tìm |Kᵤ|, φ.',
+        targetTab: 'dang3',
+        steps: [
+          {
+            title: 'Bước 1 — Viết ma trận truyền đạt 1 tầng (Z nối tiếp + Y song song)',
+            mindset: 'Nhân đúng thứ tự từ trái sang phải: [1, Z; 0, 1] · [1, 0; Y, 1]. Không được đảo ngược thứ tự nhân ma trận!',
+            kind: 'mcq',
+            prompt: 'Ma trận truyền đạt của 1 tầng (Z nối tiếp trước, Y song song sau) là:',
+            opts: ['[1 + ZY, Z; Y, 1]', '[1, Z; Y, 1 + ZY]', '[1 + ZY, Y; Z, 1]'],
+            ans: 0,
+            hint: 'Hàng 1 × Cột 1 = 1·1 + Z·Y = 1 + ZY; Hàng 1 × Cột 2 = 1·0 + Z·1 = Z.',
+            examTemplate: 'Viết vào giấy thi: "Ma trận một tầng: A₁ = [1, Z; 0, 1]·[1, 0; Y, 1] = [1 + ZY, Z; Y, 1]."'
+          },
+          {
+            title: 'Bước 2 — Nhân 2 tầng & Kiểm tra AD − BC = 1',
+            mindset: 'Nhân A = A₁ · A₁ thu được: A = 1 + 3ZY + Z²Y²; B = 2Z + Z²Y; C = 2Y + ZY²; D = 1 + ZY. Đặt ZY = jx ⇒ Z²Y² = −x².',
+            kind: 'mcq',
+            prompt: 'Với Bài 3.1 (RL hở mạch, x = ωL/R, Kᵤ = 1/A), biểu thức |Kᵤ(x)| đúng là:',
+            opts: ['1 / √(x⁴ + 7x² + 1)', '1 / √(x⁴ + 10x² + 9)', '1 / √(x² + 1)'],
+            ans: 0,
+            hint: 'A = (1 − x²) + j3x ⇒ |A|² = (1 − x²)² + (3x)² = 1 − 2x² + x⁴ + 9x² = x⁴ + 7x² + 1.',
+            examTemplate: 'Viết vào giấy thi: "Kiểm tra AD − BC = 1. Đặt x = ωL/R ⇒ Kᵤ = 1/A = 1/(1 − x² + j3x) ⇒ |Kᵤ| = 1/√(x⁴ + 7x² + 1)."'
+          },
+          {
+            title: 'Bước 3 — Xử lý trường hợp có tải Rt = R (Bài 3.2 · Mạng RC)',
+            mindset: 'Khi cửa 2 nối tải Rt = R, công thức đổi thành Kᵤ = 1/(A + B/R). Nhớ B = 2R + jωR²C ⇒ B/R = 2 + jx. Cộng với A = (1 − x²) + j3x ra (3 − x²) + j4x!',
+            kind: 'num',
+            prompt: 'Với Bài 3.2 (RC tải Rt = R), nhập giá trị |Kᵤ(x = 0)| (làm tròn 3 chữ số, VD: 0.333):',
+            ans: 0.333,
+            tol: 0.01,
+            hint: 'Thay x = 0 vào |Kᵤ| = 1/√(x⁴ + 10x² + 9) được 1/√9 = 1/3 ≈ 0.333.',
+            examTemplate: 'Viết vào giấy thi: "Kᵤ = 1/(A + B/R) = 1/(3 − x² + j4x) ⇒ |Kᵤ| = 1/√(x⁴ + 10x² + 9). Tại x = 0: |Kᵤ| = 1/3; tại x → ∞: |Kᵤ| → 0; biên độ giảm đơn điệu. Vẽ đồ thị định tính."'
+          }
+        ]
+      }
+    };
+
+    let currentSolveCoach = 'd1';
+
+    function setLearnSubMode(mode) {
+      const isTheory = mode === 'theory';
+      document.getElementById('learn-btn-theory').className = isTheory
+        ? 'px-3 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3 py-1.5 font-semibold bg-[var(--content)] cursor-pointer';
+      document.getElementById('learn-btn-solve').className = !isTheory
+        ? 'px-3 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3 py-1.5 font-semibold bg-[var(--content)] cursor-pointer';
+      document.getElementById('theory-ch-bar').classList.toggle('hidden', !isTheory);
+      document.getElementById('solve-ch-bar').classList.toggle('hidden', isTheory);
+      document.getElementById('learn-mode-theory').classList.toggle('hidden', !isTheory);
+      document.getElementById('learn-mode-solve').classList.toggle('hidden', isTheory);
+      if (!isTheory) renderSolveCoach();
+    }
+
+    function setSolveCoach(key) {
+      currentSolveCoach = key;
+      document.querySelectorAll('[data-sv-ch]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-sv-ch') === key ? 'true' : 'false'));
+      renderSolveCoach();
+    }
+
+    function renderSolveCoach() {
+      const data = SOLVE_COACH_DATA[currentSolveCoach];
+      document.getElementById('solve-coach-header').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-[var(--primary)]">${data.title}</h3>
+          <button onclick="switchTab('${data.targetTab}')" class="px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">Mở máy giải &amp; sinh đề mới →</button>
+        </div>
+        <p class="text-xs sm:text-sm math bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">${data.statement}</p>
+      `;
+
+      document.getElementById('solve-coach-steps').innerHTML = data.steps.map((st, idx) => {
+        const inputHtml = st.kind === 'mcq'
+          ? `<div class="flex flex-wrap gap-2">${st.opts.map((op, oi) => `
+              <button onclick="checkCoachMcq(${idx}, ${oi})" id="sc-opt-${idx}-${oi}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-xs text-left math">${op}</button>
+            `).join('')}</div>`
+          : `<div class="flex flex-wrap items-center gap-2">
+              <input id="sc-num-${idx}" type="number" step="0.01" placeholder="Nhập kết quả..." class="!w-44 text-xs" />
+              <button onclick="checkCoachNum(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Kiểm tra bước này</button>
+            </div>`;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">${st.title}</div>
+              <button onclick="document.getElementById('sc-hint-${idx}').classList.toggle('hidden')" class="text-xs text-[var(--muted-foreground)] underline cursor-pointer">💡 Xem gợi ý</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]"><strong>Tư duy:</strong> ${st.mindset}</p>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-semibold">${st.prompt}</div>
+              ${inputHtml}
+              <div id="sc-hint-${idx}" class="hidden text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">💡 <em>Gợi ý:</em> ${st.hint}</div>
+              <div id="sc-fb-${idx}" class="hidden text-xs font-medium pt-1"></div>
+            </div>
+            <div id="sc-tpl-${idx}" class="hidden text-xs p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] math">
+              <strong>✍️ Mẫu trình bày tự luận:</strong> ${st.examTemplate}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkCoachMcq(idx, oi) {
+      const st = SOLVE_COACH_DATA[currentSolveCoach].steps[idx];
+      const fb = document.getElementById(`sc-fb-${idx}`);
+      const tpl = document.getElementById(`sc-tpl-${idx}`);
+      fb.classList.remove('hidden');
+      st.opts.forEach((_, k) => {
+        const b = document.getElementById(`sc-opt-${idx}-${k}`);
+        b.style.borderColor = k === st.ans ? 'var(--success)' : (k === oi ? 'var(--error)' : 'var(--border)');
+      });
+      if (oi === st.ans) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = '✓ Chính xác! Xem khung mẫu trình bày tự luận bên dưới.';
+        tpl.classList.remove('hidden');
+      } else {
+        fb.style.color = 'var(--error)';
+        fb.textContent = '✗ Chưa đúng, xem lại gợi ý nhé: ' + st.hint;
+      }
+    }
+
+    function checkCoachNum(idx) {
+      const st = SOLVE_COACH_DATA[currentSolveCoach].steps[idx];
+      const val = parseFloat(document.getElementById(`sc-num-${idx}`).value);
+      const fb = document.getElementById(`sc-fb-${idx}`);
+      const tpl = document.getElementById(`sc-tpl-${idx}`);
+      fb.classList.remove('hidden');
+      if (isNaN(val)) {
+        fb.style.color = 'var(--muted-foreground)';
+        fb.textContent = 'Hãy nhập một giá trị số trước khi kiểm tra.';
+        return;
+      }
+      if (Math.abs(val - st.ans) <= st.tol) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = `✓ Chuẩn rồi (đáp án đúng: ${st.ans})! Xem mẫu viết vào giấy thi bên dưới.`;
+        tpl.classList.remove('hidden');
+      } else {
+        fb.style.color = 'var(--error)';
+        fb.textContent = `✗ Chưa khớp (bạn nhập ${val}). Gợi ý: ${st.hint}`;
+      }
+    }
+    renderSolveCoach();
 
     // ==================== CHECKLIST ====================
     const CHECKLIST_ITEMS = [
