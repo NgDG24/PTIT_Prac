@@ -5,6 +5,7 @@ Tổng hợp các web ôn thi cuối kỳ cho các môn học PTIT, host trực 
 ## Danh sách môn học
 
 - **Lý thuyết mạch (`Prac_LTM`)**: https://ngdg24.github.io/PTIT_Prac/Prac_LTM/
+- **Tín hiệu & Hệ thống (`Prac_THHT`)**: https://ngdg24.github.io/PTIT_Prac/Prac_THHT/
 
 ## Cách thêm môn mới
 

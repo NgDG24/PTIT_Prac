@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Kỳ Tự Luận – Tín Hiệu & Hệ Thống (TEL1368)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">TEL1368</div>
+        <div>
+          <h1>Tín Hiệu & Hệ Thống</h1>
+          <p>Ôn thi cuối kỳ • Tự luận</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan & Tiến độ</span>
+        </button>
+        <button class="nav-item" data-view="theory">
+          <span class="nav-icon">📘</span>
+          <span>Lý thuyết tự luận (8 câu)</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">✍️</span>
+          <span>Bài tập 7 dạng (14 bài)</span>
+        </button>
+        <button class="nav-item" data-view="examples">
+          <span class="nav-icon">📖</span>
+          <span>Ví dụ giáo trình (VD 1–21 & Ch.6)</span>
+        </button>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">⏱️</span>
+          <span>Thi thử tự luận (90p)</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">📄</span>
+          <span>Tờ A4 viết tay (2 mặt)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="exam-rules-box">
+          <strong>Quy định phòng thi</strong>
+          <ul>
+            <li>Tự luận, đề đóng (Ch. 1–6)</li>
+            <li>Được mang <b>01 tờ A4 viết tay</b> (2 mặt)</li>
+            <li>Chấm cả <b>Tính toán + Nhận xét</b></li>
+          </ul>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="themeToggle" title="Đổi giao diện Sáng/Tối">🌙 Giao diện tối</button>
+          <button class="btn btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Xóa tiến độ đã lưu">↺ Đặt lại</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="Tìm nhanh: ROC, tích chập, Shannon, Laplace, FIR/IIR..." />
+        </div>
+        <div class="topbar-stats">
+          <span class="pill" id="topTheoryProgress">Lý thuyết: 0/8</span>
+          <span class="pill" id="topPracticeProgress">Bài tập: 0/14</span>
+        </div>
+      </header>
+
+      <div class="content-container" id="appView">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
