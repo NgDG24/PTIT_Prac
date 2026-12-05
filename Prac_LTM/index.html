@@ -602,8 +602,10 @@
     <section id="tab-dang2" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc" data-active="true" onclick="loadD2Preset('rc')">Bài 2.1 · Mạch RC</button>
-          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl" data-active="false" onclick="loadD2Preset('rl')">Bài 2.2 · Mạch RL</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc-open" data-active="true" onclick="loadD2Preset('rc', 'open')">Bài 2.1 · RC (Mở K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc-close" data-active="false" onclick="loadD2Preset('rc', 'close')">Bài 2.1b · RC (Đóng K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-open" data-active="false" onclick="loadD2Preset('rl', 'open')">Bài 2.2 · RL (Mở K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-close" data-active="false" onclick="loadD2Preset('rl', 'close')">Bài 2.2b · RL (Đóng K)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="random" data-active="false" onclick="loadD2Random()">🎲 Sinh bài mới</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" onclick="toggleD2Custom()">✏️ Tự nhập số</button>
         </div>
@@ -1744,13 +1746,16 @@
 
     // ==================== DANG 2: TRANSIENT RC/RL ====================
     let d2Type = 'rc'; // 'rc' | 'rl'
+    let d2Action = 'open'; // 'open' (K đóng -> mở) | 'close' (K mở -> đóng)
     let d2SchematicMode = 'after'; // 'before' | 'after'
     let d2ShowSteps = true;
     let d2Last = null;
 
-    function loadD2Preset(type) {
+    function loadD2Preset(type, action = 'open') {
       d2Type = type;
-      document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === type ? 'true' : 'false'));
+      d2Action = action;
+      const presetKey = `${type}-${action}`;
+      document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === presetKey ? 'true' : 'false'));
       if (type === 'rc') {
         document.getElementById('d2-r1').value = 60;
         document.getElementById('d2-r2').value = 20;
@@ -1758,7 +1763,7 @@
         document.getElementById('d2-lc').value = 100;
         document.getElementById('d2-e1').value = 24;
         document.getElementById('d2-e2').value = 8;
-        document.getElementById('d2-badge').textContent = 'Bài 2.1 · RC';
+        document.getElementById('d2-badge').textContent = action === 'open' ? 'Bài 2.1 · RC (Mở K)' : 'Bài 2.1b · RC (Đóng K)';
       } else {
         document.getElementById('d2-r1').value = 6;
         document.getElementById('d2-r2').value = 12;
@@ -1766,7 +1771,7 @@
         document.getElementById('d2-lc').value = 0.3;
         document.getElementById('d2-e1').value = 18;
         document.getElementById('d2-e2').value = 12;
-        document.getElementById('d2-badge').textContent = 'Bài 2.2 · RL';
+        document.getElementById('d2-badge').textContent = action === 'open' ? 'Bài 2.2 · RL (Mở K)' : 'Bài 2.2b · RL (Đóng K)';
       }
       renderD2();
     }
@@ -1774,7 +1779,9 @@
     function loadD2Random() {
       const pick = a => a[Math.floor(Math.random() * a.length)];
       d2Type = pick(['rc', 'rl']);
+      d2Action = pick(['open', 'close']);
       document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === 'random' ? 'true' : 'false'));
+      const actLabel = d2Action === 'open' ? 'Mở K' : 'Đóng K';
       if (d2Type === 'rc') {
         document.getElementById('d2-r1').value = pick([20, 40, 50, 60, 100]);
         document.getElementById('d2-r2').value = pick([20, 30, 40, 50]);
@@ -1782,7 +1789,7 @@
         document.getElementById('d2-lc').value = pick([50, 100, 200, 250]);
         document.getElementById('d2-e1').value = pick([12, 18, 24, 30]);
         document.getElementById('d2-e2').value = pick([6, 8, 10, 12]);
-        document.getElementById('d2-badge').textContent = 'Ngẫu nhiên · RC';
+        document.getElementById('d2-badge').textContent = `Ngẫu nhiên · RC (${actLabel})`;
       } else {
         document.getElementById('d2-r1').value = pick([4, 5, 6, 8, 10]);
         document.getElementById('d2-r2').value = pick([6, 8, 10, 12, 15]);
@@ -1790,7 +1797,7 @@
         document.getElementById('d2-lc').value = pick([0.2, 0.25, 0.3, 0.4, 0.5]);
         document.getElementById('d2-e1').value = pick([12, 16, 18, 20, 24]);
         document.getElementById('d2-e2').value = pick([6, 8, 12, 15]);
-        document.getElementById('d2-badge').textContent = 'Ngẫu nhiên · RL';
+        document.getElementById('d2-badge').textContent = `Ngẫu nhiên · RL (${actLabel})`;
       }
       renderD2();
     }
@@ -1824,32 +1831,44 @@
       const LC = Math.max(0.001, +document.getElementById('d2-lc').value || 100);
       const E1 = +document.getElementById('d2-e1').value || 24;
       const E2 = +document.getElementById('d2-e2').value || 8;
+      const Req = (R1 * R2) / (R1 + R2);
+      const Uth = Req * (E1 / R1 + E2 / R2);
+      const isClose = d2Action === 'close';
+
+      document.getElementById('d2-mode-before').textContent = isClose ? 't < 0 (K mở)' : 't < 0 (K đóng)';
+      document.getElementById('d2-mode-after').textContent = isClose ? 't ≥ 0 (K đóng · Miền s)' : 't ≥ 0 (K mở · Miền s)';
+
+      const switchDesc = isClose
+        ? 'Ban đầu K mở, mạch đã xác lập. Tại $t = 0$, <strong>đóng K</strong>.'
+        : 'Ban đầu K đóng, mạch đã xác lập. Tại $t = 0$, <strong>mở K</strong>.';
 
       if (d2Type === 'rc') {
         const Cfarad = LC * 1e-6;
-        const u0 = (E1 / R1 + E2 / R2) / (1 / R1 + 1 / R2);
-        const uInf = E1;
-        const tau = R1 * Cfarad;
+        const u0 = isClose ? E1 : Uth;
+        const uInf = isClose ? Uth : E1;
+        const Rafter = isClose ? Req : R1;
+        const tau = Rafter * Cfarad;
         const alpha = 1 / tau;
-        const i0p = (E1 - u0) / R1;
-        d2Last = { type: 'rc', R1, R2, Cfarad, CuF: LC, E1, E2, u0, uInf, tau, alpha, i0p };
+        const i0p = (uInf - u0) / Rafter;
+        d2Last = { type: 'rc', action: d2Action, R1, R2, Req, Uth, Cfarad, CuF: LC, E1, E2, u0, uInf, tau, alpha, i0p };
         document.getElementById('d2-tau-badge').textContent = `τ = ${fmt(tau * 1000, 2)} ms`;
         document.getElementById('d2-problem-text').innerHTML = `
-          <div class="math">Cho mạch RC với R₁ = ${R1} Ω; R₂ = ${R2} Ω; C = ${LC} µF; E₁ = ${E1} V; E₂ = ${E2} V. Ban đầu K đóng, mạch đã xác lập. Tại t = 0, mở K. Quy ước u<sub>C</sub> dương ở bản trên, i<sub>C</sub> hướng xuống.</div>
-          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm u<sub>C</sub>(0⁻), i<sub>C</sub>(0⁻); b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm u<sub>C</sub>(t), t ≥ 0.</div>
+          <div>Cho mạch RC với $R_1 = ${R1}\\,\\Omega;\\; R_2 = ${R2}\\,\\Omega;\\; C = ${LC}\\,\\mu\\text{F};\\; E_1 = ${E1}\\text{ V};\\; E_2 = ${E2}\\text{ V}$. ${switchDesc} Quy ước $u_C$ dương ở bản trên, $i_C$ hướng xuống.</div>
+          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm $u_C(0^-), i_C(0^-)$; b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm $u_C(t),\\; t \\ge 0$.</div>
         `;
       } else {
         const L = LC;
-        const i0 = E1 / R1 + E2 / R2;
-        const iInf = E1 / R1;
-        const tau = L / R1;
+        const i0 = isClose ? (E1 / R1) : (E1 / R1 + E2 / R2);
+        const iInf = isClose ? (E1 / R1 + E2 / R2) : (E1 / R1);
+        const Rafter = isClose ? Req : R1;
+        const tau = L / Rafter;
         const alpha = 1 / tau;
         const u0p = -L * alpha * (i0 - iInf);
-        d2Last = { type: 'rl', R1, R2, L, E1, E2, i0, iInf, tau, alpha, u0p };
+        d2Last = { type: 'rl', action: d2Action, R1, R2, Req, Uth, L, E1, E2, i0, iInf, tau, alpha, u0p };
         document.getElementById('d2-tau-badge').textContent = `τ = ${fmt(tau * 1000, 2)} ms`;
         document.getElementById('d2-problem-text').innerHTML = `
-          <div class="math">Cho mạch RL với R₁ = ${R1} Ω; R₂ = ${R2} Ω; L = ${L} H; E₁ = ${E1} V; E₂ = ${E2} V. Ban đầu K đóng, mạch đã xác lập. Tại t = 0, mở K. Quy ước i<sub>L</sub> hướng xuống, u<sub>L</sub> dương ở đầu trên.</div>
-          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm i<sub>L</sub>(0⁻), u<sub>L</sub>(0⁻); b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm i<sub>L</sub>(t), t ≥ 0.</div>
+          <div>Cho mạch RL với $R_1 = ${R1}\\,\\Omega;\\; R_2 = ${R2}\\,\\Omega;\\; L = ${L}\\text{ H};\\; E_1 = ${E1}\\text{ V};\\; E_2 = ${E2}\\text{ V}$. ${switchDesc} Quy ước $i_L$ hướng xuống, $u_L$ dương ở đầu trên.</div>
+          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm $i_L(0^-), u_L(0^-)$; b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm $i_L(t),\\; t \\ge 0$.</div>
         `;
       }
 
@@ -1862,8 +1881,13 @@
     function drawD2Svg(d) {
       const svg = document.getElementById('d2-svg');
       const title = document.getElementById('d2-schematic-title');
+      const isClose = d.action === 'close';
+
       if (d2SchematicMode === 'before') {
-        title.textContent = `Mạch trước chuyển mạch t < 0 (K đóng · Xác lập DC)`;
+        const kClosedBefore = !isClose;
+        title.textContent = kClosedBefore
+          ? 'Mạch trước chuyển mạch t < 0 (K đóng · Xác lập DC)'
+          : 'Mạch trước chuyển mạch t < 0 (K mở · Xác lập DC)';
         const midComp = d.type === 'rc'
           ? `
             <line class="wire" x1="270" y1="45" x2="270" y2="105" />
@@ -1880,43 +1904,55 @@
             <text x="292" y="118" font-weight="600">L = ${d.L} H</text>
             <text class="label-accent" x="292" y="136">(Ngắn mạch DC)</text>
           `;
+        const rightBranch = kClosedBefore
+          ? `
+            <line class="wire" x1="270" y1="185" x2="475" y2="185" />
+            <line class="wire" x1="270" y1="45" x2="345" y2="45" />
+            <line class="accent-wire" x1="345" y1="45" x2="395" y2="45" />
+            <circle class="node-dot" cx="345" cy="45" r="3.5" />
+            <circle class="node-dot" cx="395" cy="45" r="3.5" />
+            <text class="label-accent" x="370" y="30" text-anchor="middle">K đóng (t &lt; 0)</text>
+            <line class="wire" x1="395" y1="45" x2="475" y2="45" />
+            <line class="wire" x1="475" y1="45" x2="475" y2="62" />
+            <rect class="comp" x="464" y="62" width="22" height="46" rx="2" />
+            <text x="456" y="90" text-anchor="end" font-weight="600">R₂ = ${d.R2} Ω</text>
+            <line class="wire" x1="475" y1="108" x2="475" y2="125" />
+            <circle class="comp" cx="475" cy="146" r="20" />
+            <text x="475" y="142" text-anchor="middle" font-weight="700">+</text>
+            <text x="475" y="159" text-anchor="middle" font-weight="700">−</text>
+            <text x="448" y="150" text-anchor="end" font-weight="600">E₂ = ${d.E2} V</text>
+            <line class="wire" x1="475" y1="166" x2="475" y2="185" />
+          `
+          : `
+            <line class="muted-wire" x1="270" y1="185" x2="475" y2="185" />
+            <line class="muted-wire" x1="270" y1="45" x2="345" y2="45" />
+            <line class="wire" x1="345" y1="45" x2="390" y2="25" />
+            <text class="label-muted" x="372" y="65" text-anchor="middle">K mở (tách nhánh phải)</text>
+            <line class="muted-wire" x1="395" y1="45" x2="475" y2="45" />
+            <line class="muted-wire" x1="475" y1="45" x2="475" y2="185" />
+          `;
         svg.innerHTML = `
-          <line class="wire" x1="65" y1="185" x2="475" y2="185" />
+          <line class="wire" x1="65" y1="185" x2="270" y2="185" />
           <line class="wire" x1="65" y1="45" x2="120" y2="45" />
           <rect class="comp" x="120" y="34" width="56" height="22" rx="2" />
           <text x="148" y="25" text-anchor="middle" font-weight="600">R₁ = ${d.R1} Ω</text>
-          <line class="wire" x1="176" y1="45" x2="345" y2="45" />
-          <!-- Closed Switch K -->
-          <line class="accent-wire" x1="345" y1="45" x2="395" y2="45" />
-          <circle class="node-dot" cx="345" cy="45" r="3.5" />
-          <circle class="node-dot" cx="395" cy="45" r="3.5" />
-          <text class="label-accent" x="370" y="30" text-anchor="middle">K đóng (t &lt; 0)</text>
-          <line class="wire" x1="395" y1="45" x2="475" y2="45" />
-          <!-- Left E1 -->
+          <line class="wire" x1="176" y1="45" x2="270" y2="45" />
           <line class="wire" x1="65" y1="45" x2="65" y2="92" />
           <circle class="comp" cx="65" cy="115" r="22" />
           <text x="65" y="111" text-anchor="middle" font-weight="700">+</text>
           <text x="65" y="129" text-anchor="middle" font-weight="700">−</text>
           <text x="95" y="120" font-weight="600">E₁ = ${d.E1} V</text>
           <line class="wire" x1="65" y1="137" x2="65" y2="185" />
-          <!-- Middle -->
           <circle class="node-dot" cx="270" cy="45" r="4" />
           <circle class="node-dot" cx="270" cy="185" r="4" />
           ${midComp}
-          <!-- Right R2 & E2 -->
-          <line class="wire" x1="475" y1="45" x2="475" y2="62" />
-          <rect class="comp" x="464" y="62" width="22" height="46" rx="2" />
-          <text x="456" y="90" text-anchor="end" font-weight="600">R₂ = ${d.R2} Ω</text>
-          <line class="wire" x1="475" y1="108" x2="475" y2="125" />
-          <circle class="comp" cx="475" cy="146" r="20" />
-          <text x="475" y="142" text-anchor="middle" font-weight="700">+</text>
-          <text x="475" y="159" text-anchor="middle" font-weight="700">−</text>
-          <text x="448" y="150" text-anchor="end" font-weight="600">E₂ = ${d.E2} V</text>
-          <line class="wire" x1="475" y1="166" x2="475" y2="185" />
+          ${rightBranch}
         `;
       } else {
-        title.textContent = `Sơ đồ toán tử Laplace sau chuyển mạch t ≥ 0 (K mở)`;
-        const invC = fmt(1 / d.Cfarad, 0);
+        title.textContent = isClose
+          ? 'Sơ đồ toán tử Laplace sau chuyển mạch t ≥ 0 (K đóng)'
+          : 'Sơ đồ toán tử Laplace sau chuyển mạch t ≥ 0 (K mở)';
+        const invC = d.type === 'rc' ? fmt(1 / d.Cfarad, 0) : '';
         const midOp = d.type === 'rc'
           ? `
             <line class="wire" x1="270" y1="45" x2="270" y2="68" />
@@ -1925,7 +1961,6 @@
             <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
             <text x="292" y="92" font-weight="600">${invC}/s</text>
             <line class="wire" x1="270" y1="108" x2="270" y2="124" />
-            <!-- Initial condition source for C: + on top (where current enters!) -->
             <circle class="comp" cx="270" cy="145" r="20" />
             <text class="label-accent" x="270" y="141" text-anchor="middle">+</text>
             <text class="label-accent" x="270" y="158" text-anchor="middle">−</text>
@@ -1939,37 +1974,55 @@
             <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
             <text x="292" y="92" font-weight="600">${d.L}s</text>
             <line class="wire" x1="270" y1="108" x2="270" y2="124" />
-            <!-- Initial condition source for L: - on top (opposes voltage drop!) -->
             <circle class="comp" cx="270" cy="145" r="20" />
             <text class="label-accent" x="270" y="141" text-anchor="middle">−</text>
             <text class="label-accent" x="270" y="158" text-anchor="middle">+</text>
             <text class="label-accent" x="296" y="150">L·i₀ = ${fmt(d.L * d.i0, 3)}</text>
             <line class="wire" x1="270" y1="165" x2="270" y2="185" />
           `;
+        const rightOp = isClose
+          ? `
+            <line class="wire" x1="270" y1="185" x2="475" y2="185" />
+            <line class="wire" x1="270" y1="45" x2="345" y2="45" />
+            <line class="accent-wire" x1="345" y1="45" x2="395" y2="45" />
+            <circle class="node-dot" cx="345" cy="45" r="3.5" />
+            <circle class="node-dot" cx="395" cy="45" r="3.5" />
+            <text class="label-accent" x="370" y="30" text-anchor="middle">K đóng (t ≥ 0)</text>
+            <line class="wire" x1="395" y1="45" x2="475" y2="45" />
+            <line class="wire" x1="475" y1="45" x2="475" y2="62" />
+            <rect class="comp" x="464" y="62" width="22" height="46" rx="2" />
+            <text x="456" y="90" text-anchor="end" font-weight="600">R₂ = ${d.R2} Ω</text>
+            <line class="wire" x1="475" y1="108" x2="475" y2="125" />
+            <circle class="comp" cx="475" cy="146" r="20" />
+            <text x="475" y="142" text-anchor="middle" font-weight="700">+</text>
+            <text x="475" y="159" text-anchor="middle" font-weight="700">−</text>
+            <text x="448" y="150" text-anchor="end" font-weight="600">${d.E2}/s</text>
+            <line class="wire" x1="475" y1="166" x2="475" y2="185" />
+          `
+          : `
+            <line class="muted-wire" x1="270" y1="185" x2="475" y2="185" />
+            <line class="muted-wire" x1="270" y1="45" x2="345" y2="45" />
+            <line class="wire" x1="345" y1="45" x2="390" y2="25" />
+            <text class="label-muted" x="372" y="65" text-anchor="middle">K mở (tách nhánh phải)</text>
+            <line class="muted-wire" x1="395" y1="45" x2="475" y2="45" />
+            <line class="muted-wire" x1="475" y1="45" x2="475" y2="185" />
+          `;
         svg.innerHTML = `
           <line class="wire" x1="65" y1="185" x2="270" y2="185" />
-          <line class="muted-wire" x1="270" y1="185" x2="475" y2="185" />
           <line class="wire" x1="65" y1="45" x2="120" y2="45" />
           <rect class="comp" x="120" y="34" width="56" height="22" rx="2" />
           <text x="148" y="25" text-anchor="middle" font-weight="600">R₁ = ${d.R1} Ω</text>
           <line class="wire" x1="176" y1="45" x2="270" y2="45" />
-          <!-- Open Switch K -->
-          <line class="muted-wire" x1="270" y1="45" x2="345" y2="45" />
-          <line class="wire" x1="345" y1="45" x2="390" y2="25" />
-          <text class="label-muted" x="372" y="65" text-anchor="middle">K mở (tách nhánh phải)</text>
-          <line class="muted-wire" x1="395" y1="45" x2="475" y2="45" />
-          <line class="muted-wire" x1="475" y1="45" x2="475" y2="185" />
-          <!-- Left E1/s -->
           <line class="wire" x1="65" y1="45" x2="65" y2="92" />
           <circle class="comp" cx="65" cy="115" r="22" />
           <text x="65" y="111" text-anchor="middle" font-weight="700">+</text>
           <text x="65" y="129" text-anchor="middle" font-weight="700">−</text>
           <text x="95" y="120" font-weight="600">${d.E1}/s</text>
           <line class="wire" x1="65" y1="137" x2="65" y2="185" />
-          <!-- Middle operator branch -->
           <circle class="node-dot" cx="270" cy="45" r="4" />
           <circle class="node-dot" cx="270" cy="185" r="4" />
           ${midOp}
+          ${rightOp}
         `;
       }
     }
@@ -1981,70 +2034,137 @@
         box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] italic">Lời giải đang ẩn. Hãy tự giải ra giấy rồi bấm "Hiện lời giải" để đối chiếu.</div>`;
         return;
       }
+      const isClose = d.action === 'close';
       let steps = [];
       if (d.type === 'rc') {
         const invC = fmt(1 / d.Cfarad, 0);
         const diff = d.u0 - d.uInf;
-        steps = [
-          {
-            title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
-            html: `
-              <div class="math">Ở xác lập DC, tụ C hở mạch → <strong>i<sub>C</sub>(0⁻) = 0 A</strong>.</div>
-              <div>$$\\frac{u_C(0^-) - ${d.E1}}{${d.R1}} + \\frac{u_C(0^-) - ${d.E2}}{${d.R2}} = 0 \\implies u_C(0^-) = u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$$</div>
-            `
-          },
-          {
-            title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch (t ≥ 0, K mở)',
-            html: `
-              <div class="math">Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn ${d.E1}/s, điện trở R₁ = ${d.R1} Ω, tổng trở tụ 1/(sC) = ${invC}/s và nguồn điều kiện đầu u<sub>C</sub>(0⁻)/s = ${fmt(d.u0, 4)}/s nối tiếp (cực dương ở phía dòng I<sub>C</sub>(s) đi vào).</div>
-            `
-          },
-          {
-            title: 'Bước 4 — Viết KVL trong miền s',
-            html: `
-              <div>$$\\frac{${d.E1}}{s} = ${d.R1}I_C(s) + \\frac{${invC}}{s}I_C(s) + \\frac{${fmt(d.u0, 4)}}{s} \\implies I_C(s) = \\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
-              <div>$$U_C(s) = \\frac{${d.E1}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
-            `
-          },
-          {
-            title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
-            html: `
-              <div>$$u_C(t) = ${d.uInf} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad i_C(t) = ${fmt(d.i0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad t \\ge 0$$</div>
-              <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = R₁C = ${fmt(d.tau * 1000, 3)} ms; &nbsp; u<sub>C</sub>(0⁺) = ${fmt(d.u0, 4)} V (khớp); &nbsp; u<sub>C</sub>(∞) = ${d.uInf} V (khớp).</div>
-            `
-          }
-        ];
+        if (!isClose) {
+          steps = [
+            {
+              title: 'Bước 1 — Điều kiện đầu trước chuyển mạch ($t = 0^-$, K đóng)',
+              html: `
+                <div>Ở xác lập DC, tụ $C$ hở mạch $\\Rightarrow i_C(0^-) = 0\\text{ A}$.</div>
+                <div>$$\\frac{u_C(0^-) - ${d.E1}}{${d.R1}} + \\frac{u_C(0^-) - ${d.E2}}{${d.R2}} = 0 \\implies u_C(0^-) = u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$$</div>
+              `
+            },
+            {
+              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
+              html: `
+                <div>Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn $\\frac{${d.E1}}{s}$, điện trở $R_1 = ${d.R1}\\,\\Omega$, tổng trở tụ $\\frac{1}{sC} = \\frac{${invC}}{s}$ và nguồn điều kiện đầu $\\frac{u_C(0^-)}{s} = \\frac{${fmt(d.u0, 4)}}{s}$ nối tiếp (cực $+$ ở phía dòng $I_C(s)$ đi vào).</div>
+              `
+            },
+            {
+              title: 'Bước 4 — Viết KVL trong miền $s$',
+              html: `
+                <div>$$\\frac{${d.E1}}{s} = ${d.R1}I_C(s) + \\frac{${invC}}{s}I_C(s) + \\frac{${fmt(d.u0, 4)}}{s} \\implies I_C(s) = \\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+                <div>$$U_C(s) = \\frac{${d.E1}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+              `
+            },
+            {
+              title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+              html: `
+                <div>$$u_C(t) = ${fmt(d.uInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad i_C(t) = ${fmt(d.i0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad t \\ge 0$$</div>
+                <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: $\\tau = R_1 C = ${fmt(d.tau * 1000, 3)}\\text{ ms}$; $u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$ (khớp); $u_C(\\infty) = ${fmt(d.uInf, 4)}\\text{ V}$ (khớp).</div>
+              `
+            }
+          ];
+        } else {
+          steps = [
+            {
+              title: 'Bước 1 — Điều kiện đầu trước chuyển mạch ($t = 0^-$, K mở)',
+              html: `
+                <div>Khi K mở, nhánh phải ($R_2, E_2$) bị tách khỏi mạch. Ở xác lập DC, tụ $C$ hở mạch $\\Rightarrow i_C(0^-) = 0\\text{ A}$, không có sụt áp trên $R_1$.</div>
+                <div>$$u_C(0^+) = u_C(0^-) = E_1 = ${fmt(d.u0, 4)}\\text{ V}$$</div>
+              `
+            },
+            {
+              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
+              html: `
+                <div>Khi đóng K, cả 3 nhánh nối song song vào nút trên tụ: nhánh trái ($\\frac{${d.E1}}{s}, R_1 = ${d.R1}\\,\\Omega$), nhánh giữa ($\\frac{${invC}}{s}$ nối tiếp nguồn $\\frac{${fmt(d.u0, 4)}}{s}$ cực $+$ ở trên) và nhánh phải ($\\frac{${d.E2}}{s}, R_2 = ${d.R2}\\,\\Omega$).</div>
+                <div>Rút gọn phần nguồn ngoài bằng Thevenin: $R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega$; $U_{\\text{th}} = R_{\\text{eq}}\\left(\\frac{E_1}{R_1} + \\frac{E_2}{R_2}\\right) = ${fmt(d.Uth, 4)}\\text{ V}$.</div>
+              `
+            },
+            {
+              title: 'Bước 4 — Viết KCL nút trên tụ (hoặc KVL mạch Thevenin) trong miền $s$',
+              html: `
+                <div>$$\\frac{U_C(s) - ${d.E1}/s}{${d.R1}} + \\frac{U_C(s) - ${d.E2}/s}{${d.R2}} + sC\\,U_C(s) - C\\,u_C(0^-) = 0$$</div>
+                <div>$$\\implies U_C(s) = \\frac{${fmt(d.uInf, 4)}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}, \\qquad I_C(s) = \\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+              `
+            },
+            {
+              title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+              html: `
+                <div>$$u_C(t) = ${fmt(d.uInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad i_C(t) = ${fmt(d.i0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad t \\ge 0$$</div>
+                <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: $\\tau = (R_1 \\parallel R_2)C = ${fmt(d.tau * 1000, 3)}\\text{ ms}$; $u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$ (khớp); $u_C(\\infty) = ${fmt(d.uInf, 4)}\\text{ V}$ (khớp).</div>
+              `
+            }
+          ];
+        }
       } else {
         const Li0 = d.L * d.i0;
         const diff = d.i0 - d.iInf;
-        steps = [
-          {
-            title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
-            html: `
-              <div class="math">Ở xác lập DC, cuộn cảm L ngắn mạch → <strong>u<sub>L</sub>(0⁻) = 0 V</strong>.</div>
-              <div>$$i_L(0^+) = i_L(0^-) = \\frac{${d.E1}}{${d.R1}} + \\frac{${d.E2}}{${d.R2}} = ${fmt(d.i0, 4)}\\text{ A}$$</div>
-            `
-          },
-          {
-            title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch (t ≥ 0, K mở)',
-            html: `
-              <div class="math">Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn ${d.E1}/s, điện trở R₁ = ${d.R1} Ω, tổng trở sL = ${d.L}s và nguồn điều kiện đầu L·i<sub>L</sub>(0⁻) = ${fmt(Li0, 4)} nối tiếp (cực âm ở phía dòng I<sub>L</sub>(s) đi vào).</div>
-            `
-          },
-          {
-            title: 'Bước 4 — Viết KVL trong miền s',
-            html: `
-              <div>$$\\frac{${d.E1}}{s} + ${fmt(Li0, 4)} = (${d.R1} + ${d.L}s)I_L(s) \\implies I_L(s) = \\frac{${fmt(d.iInf, 4)}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
-            `
-          },
-          {
-            title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
-            html: `
-              <div>$$i_L(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad u_L(t) = ${fmt(d.u0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad t \\ge 0$$</div>
-              <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = L/R₁ = ${fmt(d.tau * 1000, 3)} ms; &nbsp; i<sub>L</sub>(0⁺) = ${fmt(d.i0, 4)} A (khớp); &nbsp; i<sub>L</sub>(∞) = ${fmt(d.iInf, 4)} A (khớp).</div>
-            `
-          }
-        ];
+        if (!isClose) {
+          steps = [
+            {
+              title: 'Bước 1 — Điều kiện đầu trước chuyển mạch ($t = 0^-$, K đóng)',
+              html: `
+                <div>Ở xác lập DC, cuộn cảm $L$ ngắn mạch $\\Rightarrow u_L(0^-) = 0\\text{ V}$.</div>
+                <div>$$i_L(0^+) = i_L(0^-) = \\frac{${d.E1}}{${d.R1}} + \\frac{${d.E2}}{${d.R2}} = ${fmt(d.i0, 4)}\\text{ A}$$</div>
+              `
+            },
+            {
+              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
+              html: `
+                <div>Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn $\\frac{${d.E1}}{s}$, điện trở $R_1 = ${d.R1}\\,\\Omega$, tổng trở $sL = ${d.L}s$ và nguồn điều kiện đầu $L i_L(0^-) = ${fmt(Li0, 4)}$ nối tiếp (cực $-$ ở phía dòng $I_L(s)$ đi vào).</div>
+              `
+            },
+            {
+              title: 'Bước 4 — Viết KVL trong miền $s$',
+              html: `
+                <div>$$\\frac{${d.E1}}{s} + ${fmt(Li0, 4)} = (${d.R1} + ${d.L}s)I_L(s) \\implies I_L(s) = \\frac{${fmt(d.iInf, 4)}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+              `
+            },
+            {
+              title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+              html: `
+                <div>$$i_L(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad u_L(t) = ${fmt(d.u0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad t \\ge 0$$</div>
+                <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: $\\tau = L/R_1 = ${fmt(d.tau * 1000, 3)}\\text{ ms}$; $i_L(0^+) = ${fmt(d.i0, 4)}\\text{ A}$ (khớp); $i_L(\\infty) = ${fmt(d.iInf, 4)}\\text{ A}$ (khớp).</div>
+              `
+            }
+          ];
+        } else {
+          steps = [
+            {
+              title: 'Bước 1 — Điều kiện đầu trước chuyển mạch ($t = 0^-$, K mở)',
+              html: `
+                <div>Khi K mở, nhánh phải bị tách khỏi mạch. Ở xác lập DC, cuộn cảm $L$ ngắn mạch $\\Rightarrow u_L(0^-) = 0\\text{ V}$.</div>
+                <div>$$i_L(0^+) = i_L(0^-) = \\frac{E_1}{R_1} = \\frac{${d.E1}}{${d.R1}} = ${fmt(d.i0, 4)}\\text{ A}$$</div>
+              `
+            },
+            {
+              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
+              html: `
+                <div>Khi đóng K, cả 3 nhánh nối song song. Thu gọn 2 nhánh nguồn bên ngoài bằng Thevenin nhìn từ cuộn cảm $L$:</div>
+                <div>$$R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega, \\qquad U_{\\text{th}} = R_{\\text{eq}}\\left(\\frac{E_1}{R_1} + \\frac{E_2}{R_2}\\right) = ${fmt(d.Uth, 4)}\\text{ V}$$</div>
+                <div>Sơ đồ toán tử gồm nguồn $\\frac{${fmt(d.Uth, 4)}}{s}$, $R_{\\text{eq}} = ${fmt(d.Req, 4)}\\,\\Omega$, tổng trở $sL = ${d.L}s$ và nguồn điều kiện đầu $L i_L(0^-) = ${fmt(Li0, 4)}$ (cực $-$ đón dòng $I_L(s)$).</div>
+              `
+            },
+            {
+              title: 'Bước 4 — Viết KVL trong miền $s$',
+              html: `
+                <div>$$\\frac{${fmt(d.Uth, 4)}}{s} + ${fmt(Li0, 4)} = (${fmt(d.Req, 4)} + ${d.L}s)I_L(s) \\implies I_L(s) = \\frac{${fmt(d.iInf, 4)}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+              `
+            },
+            {
+              title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+              html: `
+                <div>$$i_L(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad u_L(t) = ${fmt(d.u0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad t \\ge 0$$</div>
+                <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: $\\tau = L/(R_1 \\parallel R_2) = ${fmt(d.tau * 1000, 3)}\\text{ ms}$; $i_L(0^+) = ${fmt(d.i0, 4)}\\text{ A}$ (khớp); $i_L(\\infty) = ${fmt(d.iInf, 4)}\\text{ A}$ (khớp).</div>
+              `
+            }
+          ];
+        }
       }
       box.innerHTML = steps.map(st => `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
