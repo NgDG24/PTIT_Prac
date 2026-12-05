@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prac_LTM — Ôn thi cuối kỳ Lý thuyết mạch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+      --chart-5: #0891b2;
+      --success: #059669;
+      --error: #dc2626;
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #161f33;
+      --border: #263248;
+      --card-border: #263248;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #f87171;
+      --chart-5: #22d3ee;
+      --success: #34d399;
+      --error: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      line-height: 1.55;
+    }
+    .math {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      font-size: 1.02em;
+      letter-spacing: 0.01em;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+    .matrix {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 4px 14px;
+      padding: 4px 10px;
+      border-left: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      border-radius: 5px;
+      vertical-align: middle;
+      text-align: center;
+    }
+    .tab-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .step-card {
+      border-left: 3px solid var(--primary);
+    }
+    input[type="number"], input[type="text"], select {
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.875rem;
+      width: 100%;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+    svg.circuit text {
+      fill: var(--foreground);
+      font-size: 13px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    svg.circuit .wire {
+      stroke: var(--foreground);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    svg.circuit .comp {
+      stroke: var(--foreground);
+      stroke-width: 2;
+      fill: var(--card);
+    }
+    svg.circuit .accent-wire {
+      stroke: var(--primary);
+      stroke-width: 2.2;
+      fill: none;
+    }
+    svg.circuit .muted-wire {
+      stroke: var(--muted-foreground);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 4;
+      fill: none;
+    }
+    svg.circuit .node-dot {
+      fill: var(--foreground);
+    }
+    svg.circuit .label-accent {
+      fill: var(--primary);
+      font-weight: 600;
+    }
+    svg.circuit .label-muted {
+      fill: var(--muted-foreground);
+      font-size: 12px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-card { border: 1px solid #333 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
+          LTM
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Prac_LTM — Ôn thi cuối kỳ Lý thuyết mạch</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Bám sát Đề cương V2 · Tự luận 90 phút · 1 tờ A4 viết tay</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="../" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">← PTIT_Prac</a>
+        <button id="ltm-theme-btn" onclick="toggleStandaloneTheme()" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" title="Đổi giao diện sáng/tối">🌙</button>
+        <div class="text-right">
+          <div class="text-xs text-[var(--muted-foreground)]">Tiến độ ôn tập</div>
+          <div id="header-progress-text" class="text-xs font-semibold mono">0 / 10 mục</div>
+        </div>
+        <div class="w-24 h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">
+        Tổng quan
+      </button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang1" aria-selected="false">
+        Dạng 1 · Xác lập AC (4đ)
+      </button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang2" aria-selected="false">
+        Dạng 2 · Quá độ RC/RL (3đ)
+      </button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang3" aria-selected="false">
+        Dạng 3 · Mạng 4 cực (3đ)
+      </button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">
+        Thi thử 90p & Tờ A4
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- ==================== TAB 0: OVERVIEW ==================== -->
+    <section id="tab-overview" class="space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Câu 1 · Chương 1, 2</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] mono">4 điểm</span>
+            </div>
+            <h2 class="text-base font-bold mb-1">Mạch xác lập điều hòa</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Đổi nguồn phức hiệu dụng, lập hệ KCL/KVL hoặc Điện áp nút, tìm dòng tức thời & công suất tác dụng P.</p>
+          </div>
+          <button onclick="switchTab('dang1')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Luyện Dạng 1 (Bài 1.1 & 1.2) →
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Câu 2 · Chương 3</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] mono">3 điểm</span>
+            </div>
+            <h2 class="text-base font-bold mb-1">Quá trình quá độ RC / RL</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Tìm điều kiện đầu uC(0⁻), iL(0⁻), vẽ sơ đồ toán tử miền s, biến đổi Laplace ngược & kiểm tra theo τ.</p>
+          </div>
+          <button onclick="switchTab('dang2')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Luyện Dạng 2 (Bài 2.1 & 2.2) →
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Câu 3 · Chương 5</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] mono">3 điểm</span>
+            </div>
+            <h2 class="text-base font-bold mb-1">Mạng bốn cực & Hàm truyền</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Nhân ma trận truyền đạt A cho mạng 2 tầng RL/RC, kiểm tra AD − BC = 1, vẽ đặc tuyến biên độ & pha.</p>
+          </div>
+          <button onclick="switchTab('dang3')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Luyện Dạng 3 (Bài 3.1 & 3.2) →
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <!-- Checklist -->
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Checklist ôn thi bám sát Đề cương V2</h2>
+            <button onclick="resetChecklist()" class="text-xs text-[var(--muted-foreground)] underline cursor-pointer">Đặt lại</button>
+          </div>
+          <div id="checklist-container" class="space-y-2 text-sm"></div>
+        </div>
+
+        <!-- Exam Rules & Pitfalls -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Những lỗi sai kinh điển cần tránh</h2>
+          <ul class="space-y-2.5 text-xs text-[var(--foreground)]">
+            <li class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <strong class="block mb-0.5">1. Quên chia √2 khi tính công suất P</strong>
+              <span class="text-[var(--muted-foreground)]">Công thức P = Σ Rₖ|İₖ|² dùng <strong>trị hiệu dụng</strong>, tuyệt đối không thay biên độ đỉnh Iₘ vào.</span>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <strong class="block mb-0.5">2. Nhầm dấu nguồn điều kiện đầu miền s</strong>
+              <span class="text-[var(--muted-foreground)]">Với dòng đi vào cực dương: tụ C có nguồn uC(0⁻)/s <strong>cùng chiều sụt áp</strong> (+ ở phía dòng vào); cuộn L có nguồn L·iL(0⁻) <strong>ngược chiều sụt áp</strong> (− ở phía dòng vào).</span>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <strong class="block mb-0.5">3. Quên xét góc phần tư khi tìm pha φ</strong>
+              <span class="text-[var(--muted-foreground)]">Khi đổi İ = a + jb sang góc pha hoặc tìm pha của Kᵤ = 1/(a + jb), luôn xét dấu của cả a và b (hàm atan2), không bấm atan(b/a) mù quáng.</span>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <strong class="block mb-0.5">4. Quên kiểm tra AD − BC = 1</strong>
+              <span class="text-[var(--muted-foreground)]">Mạng 4 cực tương hỗ luôn thỏa det(A) = AD − BC = 1. Kiểm tra ngay sau khi nhân ma trận để tránh sai dây chuyền.</span>
+            </li>
+          </ul>
+          <button onclick="switchTab('exam')" class="w-full py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            Mở Tờ A4 Công thức & Đề thi thử 90 phút →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: DANG 1 (AC STEADY STATE) ==================== -->
+    <section id="tab-dang1" class="hidden space-y-4">
+      <!-- Top Control Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.1" data-active="true" onclick="loadD1Preset('1.1')">Bài 1.1 (Đề cương)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.2" data-active="false" onclick="loadD1Preset('1.2')">Bài 1.2 (Đề cương)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="random" data-active="false" onclick="loadD1Preset('random')">🎲 Sinh bài mới</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="custom" data-active="false" onclick="toggleD1Custom()">✏️ Tự nhập số</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-[var(--muted-foreground)]">Cách giải:</span>
+          <select id="d1-method" onchange="renderD1()" class="!w-auto text-xs">
+            <option value="kcl">Hệ phương trình KCL / KVL</option>
+            <option value="node">Phương pháp Điện áp nút</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Custom Inputs (Collapsible) -->
+      <div id="d1-custom-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">E₁ hiệu dụng (V)</label>
+            <input id="d1-e1m" type="number" step="1" value="20" oninput="renderD1()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Góc φ₁ (độ)</label>
+            <input id="d1-p1" type="number" step="5" value="0" oninput="renderD1()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">E₂ hiệu dụng (V)</label>
+            <input id="d1-e2m" type="number" step="1" value="10" oninput="renderD1()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Góc φ₂ (độ)</label>
+            <input id="d1-p2" type="number" step="5" value="30" oninput="renderD1()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Tần số góc ω (rad/s)</label>
+            <input id="d1-w" type="number" step="10" value="100" oninput="renderD1()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Z₁ = R₁ + jX₁</label>
+            <div class="flex gap-1">
+              <input id="d1-r1" type="number" step="1" value="3" placeholder="R1" oninput="renderD1()" />
+              <input id="d1-x1" type="number" step="1" value="4" placeholder="X1" oninput="renderD1()" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Z₂ = R₂ + jX₂</label>
+            <div class="flex gap-1">
+              <input id="d1-r2" type="number" step="1" value="4" placeholder="R2" oninput="renderD1()" />
+              <input id="d1-x2" type="number" step="1" value="-3" placeholder="X2" oninput="renderD1()" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Z₃ = R₃ + jX₃</label>
+            <div class="flex gap-1">
+              <input id="d1-r3" type="number" step="1" value="0" placeholder="R3" oninput="renderD1()" />
+              <input id="d1-x3" type="number" step="1" value="5" placeholder="X3" oninput="renderD1()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic + Phasor Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Sơ đồ mạch (Hình 1) & Đề bài</h2>
+            <span id="d1-badge" class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Bài 1.1</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="d1-svg" class="circuit w-full max-w-[560px] mx-auto block" viewBox="0 0 540 235"></svg>
+          </div>
+          <div id="d1-problem-text" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1"></div>
+        </div>
+
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Đồ thị vectơ phức (Phasor)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Mặt phẳng phức</span>
+          </div>
+          <canvas id="d1-phasor" class="w-full rounded-lg bg-[var(--content)] border border-[var(--border)]" height="230"></canvas>
+          <!-- Self-check box -->
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-semibold">Tự kiểm tra kết quả (sai số cho phép ±2%)</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="text-[var(--muted-foreground)]">|İ₁| hiệu dụng (A)</label>
+                <input id="d1-chk-i1" type="number" step="0.01" placeholder="VD: 2.279" />
+              </div>
+              <div>
+                <label class="text-[var(--muted-foreground)]">Công suất P (W)</label>
+                <input id="d1-chk-p" type="number" step="0.01" placeholder="VD: 16.35" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="checkD1Answer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Kiểm tra</button>
+              <span id="d1-chk-feedback" class="text-xs"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Solution -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Lời giải chi tiết từng bước</h2>
+          <div class="flex gap-2">
+            <button onclick="d1RevealNext()" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">Hiện thêm 1 bước</button>
+            <button onclick="d1ToggleAll()" id="d1-toggle-btn" class="px-3 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Ẩn lời giải</button>
+          </div>
+        </div>
+        <div id="d1-steps" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DANG 2 (TRANSIENT RC/RL) ==================== -->
+    <section id="tab-dang2" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc" data-active="true" onclick="loadD2Preset('rc')">Bài 2.1 · Mạch RC</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl" data-active="false" onclick="loadD2Preset('rl')">Bài 2.2 · Mạch RL</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="random" data-active="false" onclick="loadD2Random()">🎲 Sinh bài mới</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" onclick="toggleD2Custom()">✏️ Tự nhập số</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-[var(--muted-foreground)]">Chế độ sơ đồ:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+            <button id="d2-mode-before" onclick="setD2SchematicMode('before')" class="px-2.5 py-1 bg-[var(--content)] cursor-pointer">t &lt; 0 (K đóng)</button>
+            <button id="d2-mode-after" onclick="setD2SchematicMode('after')" class="px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">t ≥ 0 (Miền s)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Inputs D2 -->
+      <div id="d2-custom-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">R₁ (Ω)</label>
+            <input id="d2-r1" type="number" step="1" value="60" oninput="renderD2()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">R₂ (Ω)</label>
+            <input id="d2-r2" type="number" step="1" value="20" oninput="renderD2()" />
+          </div>
+          <div>
+            <label id="d2-lc-label" class="block text-[var(--muted-foreground)] mb-1">C (µF)</label>
+            <input id="d2-lc" type="number" step="10" value="100" oninput="renderD2()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">E₁ (V)</label>
+            <input id="d2-e1" type="number" step="1" value="24" oninput="renderD2()" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">E₂ (V)</label>
+            <input id="d2-e2" type="number" step="1" value="8" oninput="renderD2()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic + Transient Plot -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="d2-schematic-title" class="text-sm font-bold">Sơ đồ toán tử sau chuyển mạch (t ≥ 0)</h2>
+            <span id="d2-badge" class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Bài 2.1 · RC</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="d2-svg" class="circuit w-full max-w-[560px] mx-auto block" viewBox="0 0 540 230"></svg>
+          </div>
+          <div id="d2-problem-text" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1"></div>
+        </div>
+
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Đồ thị đáp ứng quá độ (0 → 5τ)</h2>
+            <span id="d2-tau-badge" class="text-xs mono text-[var(--primary)] font-semibold">τ = 6 ms</span>
+          </div>
+          <canvas id="d2-chart" class="w-full rounded-lg bg-[var(--content)] border border-[var(--border)]" height="220"></canvas>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label class="text-[var(--muted-foreground)]">Kéo thời điểm t / τ:</label>
+              <span id="d2-t-readout" class="mono font-semibold">t = 1.0 τ</span>
+            </div>
+            <input id="d2-t-slider" type="range" min="0" max="5" step="0.05" value="1" oninput="drawD2Chart()" class="w-full accent-[var(--primary)]" />
+            <div id="d2-t-values" class="text-xs mono bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Laplace Solution -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Lời giải chi tiết theo Toán tử Laplace</h2>
+          <button onclick="d2ToggleAll()" id="d2-toggle-btn" class="px-3 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Ẩn lời giải</button>
+        </div>
+        <div id="d2-steps" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DANG 3 (TWO-PORT NETWORK) ==================== -->
+    <section id="tab-dang3" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rl" data-active="true" onclick="loadD3Preset('rl')">Bài 3.1 · Mạng RL (Hở mạch)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rc" data-active="false" onclick="loadD3Preset('rc')">Bài 3.2 · Mạng RC (Tải Rt = R)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="text-[var(--muted-foreground)]">Tải cửa 2:</label>
+          <select id="d3-load" onchange="renderD3()" class="!w-auto text-xs">
+            <option value="open">Hở mạch (Zt = ∞)</option>
+            <option value="R">Tải thuần trở Rt = R</option>
+            <option value="2R">Tải thuần trở Rt = 2R</option>
+            <option value="0.5R">Tải thuần trở Rt = 0.5R</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Schematic + Frequency Response -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Mạng 4 cực 2 tầng ghép dây chuyền</h2>
+            <span id="d3-badge" class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Bài 3.1</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="d3-svg" class="circuit w-full max-w-[420px] mx-auto block" viewBox="0 0 430 190"></svg>
+          </div>
+          <div id="d3-summary-box" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Đặc tuyến Biên độ |Kᵤ(x)| & Pha φ(x)</h2>
+            <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+              <button id="d3-plot-mag" onclick="setD3PlotMode('mag')" class="px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Biên độ |Kᵤ|</button>
+              <button id="d3-plot-phase" onclick="setD3PlotMode('phase')" class="px-2.5 py-1 bg-[var(--content)] cursor-pointer">Pha φ (độ)</button>
+              <button id="d3-plot-both" onclick="setD3PlotMode('both')" class="px-2.5 py-1 bg-[var(--content)] cursor-pointer">Cả hai</button>
+            </div>
+          </div>
+          <canvas id="d3-chart" class="w-full rounded-lg bg-[var(--content)] border border-[var(--border)]" height="230"></canvas>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label id="d3-x-label" class="text-[var(--muted-foreground)]">Tần số chuẩn hóa x = ωL/R:</label>
+              <span id="d3-x-readout" class="mono font-semibold text-[var(--primary)]">x = 1.00</span>
+            </div>
+            <input id="d3-x-slider" type="range" min="0" max="5" step="0.05" value="1" oninput="drawD3Chart()" class="w-full accent-[var(--primary)]" />
+            <div id="d3-x-values" class="text-xs mono bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrix & Derivation Steps -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-bold">Triển khai Ma trận truyền đạt A & Hàm truyền Kᵤ</h2>
+        <div id="d3-steps" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MOCK EXAM & A4 CHEAT SHEET ==================== -->
+    <section id="tab-exam" class="hidden space-y-5">
+      <!-- Sub-toggle -->
+      <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button id="exam-sub-mock" onclick="setExamSub('mock')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">⏱️ Đề thi thử 90 phút</button>
+          <button id="exam-sub-a4" onclick="setExamSub('a4')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📄 Tờ A4 Công thức</button>
+        </div>
+        <div id="exam-timer-controls" class="flex items-center gap-2">
+          <span id="exam-timer-display" class="mono text-base font-bold px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">90:00</span>
+          <button id="exam-timer-btn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Bắt đầu</button>
+          <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">Đặt lại</button>
+          <button onclick="generateMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">🎲 Đề mới</button>
+        </div>
+        <div id="a4-print-controls" class="hidden">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🖨️ In / Lưu PDF tờ A4</button>
+        </div>
+      </div>
+
+      <!-- Mock Exam Panel -->
+      <div id="exam-mock-panel" class="space-y-4">
+        <div id="mock-questions" class="space-y-4"></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold">Chấm điểm bài thi thử</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Nhập đáp án số (dấu chấm thập phân) rồi bấm chấm để xem điểm & đáp án chi tiết.</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="mock-score-display" class="mono text-sm font-bold"></span>
+            <button onclick="gradeMockExam()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Chấm điểm & Xem đáp án</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 Cheat Sheet Panel -->
+      <div id="exam-a4-panel" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- A4 Block 1 -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">1. Mạch Xác Lập Điều Hòa (Câu 1 · 4đ)</h3>
+            <p class="math">• Nguồn phức hiệu dụng: e(t) = Eₘ cos(ωt + φ) → <strong>Ė = (Eₘ/√2)∠φ = E(cos φ + j sin φ)</strong></p>
+            <p class="math">• Tổng trở: Z<sub>R</sub> = R; &nbsp; Z<sub>L</sub> = jωL; &nbsp; Z<sub>C</sub> = 1/(jωC) = −j/(ωC)</p>
+            <p class="math">• KCL nút a: İ₁ − İ₂ − İ₃ = 0</p>
+            <p class="math">• KVL 2 vòng: Z₁İ₁ + Z₂İ₂ = Ė₁ − Ė₂; &nbsp; −Z₂İ₂ + Z₃İ₃ = Ė₂</p>
+            <p class="math">• Điện áp nút (chọn b làm chuẩn, U = U̇<sub>ab</sub>):</p>
+            <p class="math pl-3">U = (Ė₁/Z₁ + Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃)</p>
+            <p class="math pl-3">İ₁ = (Ė₁ − U)/Z₁; &nbsp; İ₂ = (U − Ė₂)/Z₂; &nbsp; İ₃ = U/Z₃</p>
+            <p class="math">• Dạng tức thời: İ = a + jb → I = √(a² + b²), φ = atan2(b, a) → <strong>i(t) = √2·I·cos(ωt + φ)</strong></p>
+            <p class="math">• Công suất tác dụng: <strong>P = Σ Rₖ|İₖ|²</strong> (Rₖ = Re(Zₖ), |İₖ| là trị hiệu dụng!)</p>
+          </div>
+
+          <!-- A4 Block 2 -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">2. Quá Độ RC / RL & Laplace (Câu 2 · 3đ)</h3>
+            <p>• Xác lập DC (t = 0⁻): <strong>Tụ C hở mạch</strong> (i<sub>C</sub> = 0); <strong>Cuộn L ngắn mạch</strong> (u<sub>L</sub> = 0).</p>
+            <p>• Luật đóng mở: <strong>u<sub>C</sub>(0⁺) = u<sub>C</sub>(0⁻)</strong>; &nbsp; <strong>i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻)</strong>.</p>
+            <table class="w-full border-collapse text-xs mt-1">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1">Phần tử</th>
+                  <th class="py-1">Quan hệ miền s (quy ước thụ động)</th>
+                </tr>
+              </thead>
+              <tbody class="math">
+                <tr class="border-b border-[var(--border)]"><td class="py-1">R</td><td>U(s) = R·I(s)</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1">L</td><td>U<sub>L</sub>(s) = sL·I<sub>L</sub>(s) − L·i<sub>L</sub>(0⁻)</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1">C</td><td>U<sub>C</sub>(s) = I<sub>C</sub>(s)/(sC) + u<sub>C</sub>(0⁻)/s</td></tr>
+                <tr><td class="py-1">Nguồn DC</td><td>E(s) = E/s</td></tr>
+              </tbody>
+            </table>
+            <p class="math pt-1">• Bảng Laplace ngược hay dùng: 1/s ↔ 1(t); &nbsp; 1/(s + a) ↔ e<sup>−at</sup></p>
+            <p class="math">• Công thức kiểm tra nhanh bậc 1 (kích thích DC):</p>
+            <p class="math pl-3"><strong>x(t) = x(∞) + [x(0⁺) − x(∞)]·e<sup>−t/τ</sup></strong> &nbsp; (τ<sub>RC</sub> = R<sub>eq</sub>C; τ<sub>RL</sub> = L/R<sub>eq</sub>)</p>
+          </div>
+
+          <!-- A4 Block 3 -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">3. Mạng Bốn Cực & Hàm Truyền (Câu 3 · 3đ)</h3>
+            <p class="math">• Quy ước I₁, I₂ đều hướng vào mạng: <strong>U₁ = A·U₂ − B·I₂; &nbsp; I₁ = C·U₂ − D·I₂</strong></p>
+            <p class="math">• Nối tiếp Z: <span class="matrix"><span>1</span><span>Z</span><span>0</span><span>1</span></span> &nbsp; Song song Y: <span class="matrix"><span>1</span><span>0</span><span>Y</span><span>1</span></span></p>
+            <p class="math">• Một tầng (Z nối tiếp + Y song song): <span class="matrix"><span>1+ZY</span><span>Z</span><span>Y</span><span>1</span></span></p>
+            <p class="math">• Hai tầng giống nhau ghép dây chuyền (nhân từ cửa 1 → cửa 2):</p>
+            <p class="math pl-3">A = 1 + 3ZY + Z²Y²; &nbsp; B = 2Z + Z²Y; &nbsp; C = 2Y + ZY²; &nbsp; D = 1 + ZY</p>
+            <p class="math">• Kiểm tra tương hỗ: <strong>AD − BC = 1</strong></p>
+            <p class="math">• Hàm truyền áp: Cửa 2 hở mạch: <strong>Kᵤ = 1/A</strong>; &nbsp; Có tải Z<sub>t</sub>: <strong>Kᵤ = 1/(A + B/Z<sub>t</sub>)</strong></p>
+            <p class="math">• Biên độ & Pha: Kᵤ = 1/(a + jb) → <strong>|Kᵤ| = 1/√(a² + b²)</strong>; &nbsp; <strong>φ = −atan2(b, a)</strong></p>
+          </div>
+
+          <!-- A4 Block 4 -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">4. Mẹo Bấm Máy Tính (Casio fx-580VN X)</h3>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li>• <strong>Chế độ số phức (MODE 2 - CMPLX):</strong> Bấm <span class="mono">SHIFT + ENG</span> để nhập <span class="mono">i</span>, bấm <span class="mono">SHIFT + (−)</span> để nhập dấu góc <span class="mono">∠</span>.</li>
+              <li>• <strong>Đổi a + jb ↔ r∠φ:</strong> Bấm <span class="mono">OPTN → ▼ → 1 (r∠θ)</span> hoặc <span class="mono">2 (a+bi)</span>. Luôn kiểm tra máy đang ở chế độ <strong>Deg (D)</strong> hay <strong>Rad (R)</strong>!</li>
+              <li>• <strong>Tính nhanh Điện áp nút U:</strong> Nhập thẳng phân số phức <span class="mono">(E1/Z1 + E2/Z2) / (1/Z1 + 1/Z2 + 1/Z3)</span> rồi lưu vào biến <span class="mono">A</span> (<span class="mono">STO A</span>), sau đó tính ngay <span class="mono">I1, I2, I3</span> không bị sai số làm tròn!</li>
+              <li>• <strong>Tính nhanh |İ|²:</strong> Bấm <span class="mono">Abs(I1)²</span> (<span class="mono">SHIFT + (</span>) trong chế độ CMPLX.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== COMPLEX NUMBER UTILS ====================
+    const C = {
+      add: (a, b) => ({ re: a.re + b.re, im: a.im + b.im }),
+      sub: (a, b) => ({ re: a.re - b.re, im: a.im - b.im }),
+      mul: (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }),
+      div: (a, b) => {
+        const d = b.re * b.re + b.im * b.im;
+        return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d };
+      },
+      abs: (a) => Math.hypot(a.re, a.im),
+      argDeg: (a) => Math.atan2(a.im, a.re) * 180 / Math.PI,
+      fromPolar: (r, deg) => {
+        const rad = deg * Math.PI / 180;
+        return { re: r * Math.cos(rad), im: r * Math.sin(rad) };
+      }
+    };
+
+    function fmt(n, d = 4) {
+      if (Math.abs(n) < 1e-9) return '0';
+      return Number(n.toFixed(d)).toString();
+    }
+    function fmtC(z, d = 4) {
+      const r = Math.abs(z.re) < 1e-9 ? 0 : z.re;
+      const i = Math.abs(z.im) < 1e-9 ? 0 : z.im;
+      if (i === 0) return fmt(r, d);
+      if (r === 0) return (i < 0 ? '−j' : 'j') + fmt(Math.abs(i), d);
+      return `${fmt(r, d)} ${i < 0 ? '−' : '+'} j${fmt(Math.abs(i), d)}`;
+    }
+    function fmtZ(r, x) {
+      if (r === 0 && x === 0) return '0';
+      if (x === 0) return `${r}`;
+      if (r === 0) return x < 0 ? `−j${Math.abs(x)}` : `j${x}`;
+      return `${r} ${x < 0 ? '−' : '+'} j${Math.abs(x)}`;
+    }
+    function fmtAngle(deg) {
+      const d = Number(deg.toFixed(3));
+      if (d === 0) return '';
+      return d > 0 ? ` + ${d}°` : ` − ${Math.abs(d)}°`;
+    }
+
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v, fb) => s.getPropertyValue(v).trim() || fb;
+      return {
+        bg: get('--content', '#1e1e1e'),
+        fg: get('--foreground', '#e5e5e5'),
+        muted: get('--muted-foreground', '#9ca3af'),
+        border: get('--border', '#374151'),
+        primary: get('--primary', '#3b82f6'),
+        c1: get('--chart-1', '#3b82f6'),
+        c2: get('--chart-2', '#10b981'),
+        c3: get('--chart-3', '#f59e0b'),
+        c4: get('--chart-4', '#ef4444'),
+        c5: get('--chart-5', '#06b6d4'),
+        success: get('--success', '#10b981'),
+        error: get('--error', '#ef4444')
+      };
+    }
+
+    // ==================== NAVIGATION ====================
+    let activeTab = 'overview';
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('[role="tab"]').forEach(btn => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === tab ? 'true' : 'false');
+      });
+      ['overview', 'dang1', 'dang2', 'dang3', 'exam'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+      });
+      if (tab === 'dang1') { renderD1(); }
+      if (tab === 'dang2') { renderD2(); }
+      if (tab === 'dang3') { renderD3(); }
+    }
+    document.querySelectorAll('[role="tab"]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== CHECKLIST ====================
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', label: 'Nắm quy đổi nguồn phức hiệu dụng & tổng trở ZR, ZL, ZC' },
+      { id: 'c2', label: 'Tự giải đúng Bài 1.1 (Mạch xác lập điều hòa)' },
+      { id: 'c3', label: 'Tự giải đúng Bài 1.2 & thành thạo phương pháp Điện áp nút' },
+      { id: 'c4', label: 'Thuộc dấu nguồn điều kiện đầu miền s của C và L' },
+      { id: 'c5', label: 'Tự giải đúng Bài 2.1 (Quá độ RC, τ = 6 ms)' },
+      { id: 'c6', label: 'Tự giải đúng Bài 2.2 (Quá độ RL, τ = 50 ms)' },
+      { id: 'c7', label: 'Nhân đúng ma trận truyền đạt A hai tầng & kiểm tra AD − BC = 1' },
+      { id: 'c8', label: 'Tự giải đúng Bài 3.1 (Mạng 4 cực RL hở mạch) & vẽ |Kᵤ|, φ' },
+      { id: 'c9', label: 'Tự giải đúng Bài 3.2 (Mạng 4 cực RC tải Rt = R) & vẽ |Kᵤ|, φ' },
+      { id: 'c10', label: 'Hoàn thành ít nhất 1 đề thi thử 90 phút & chuẩn bị tờ A4 viết tay' }
+    ];
+    let checkState = JSON.parse(localStorage.getItem('prac_ltm_check') || '{}');
+
+    function renderChecklist() {
+      const box = document.getElementById('checklist-container');
+      let done = 0;
+      box.innerHTML = CHECKLIST_ITEMS.map(it => {
+        const checked = !!checkState[it.id];
+        if (checked) done++;
+        return `
+          <label class="flex items-start gap-2.5 p-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer select-none">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${it.id}')" class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
+            <span class="text-xs ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${it.label}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('header-progress-text').textContent = `${done} / ${CHECKLIST_ITEMS.length} mục`;
+      document.getElementById('header-progress-bar').style.width = `${(done / CHECKLIST_ITEMS.length) * 100}%`;
+    }
+    function toggleCheck(id) {
+      checkState[id] = !checkState[id];
+      localStorage.setItem('prac_ltm_check', JSON.stringify(checkState));
+      renderChecklist();
+    }
+    function resetChecklist() {
+      checkState = {};
+      localStorage.setItem('prac_ltm_check', '{}');
+      renderChecklist();
+    }
+
+    // ==================== DANG 1: AC STEADY STATE ====================
+    const D1_PRESETS = {
+      '1.1': { title: 'Bài 1.1 (Đề cương)', e1: 20, p1: 0, e2: 10, p2: 30, w: 100, r1: 3, x1: 4, r2: 4, x2: -3, r3: 0, x3: 5 },
+      '1.2': { title: 'Bài 1.2 (Đề cương)', e1: 25, p1: 30, e2: 15, p2: -30, w: 100, r1: 6, x1: 8, r2: 8, x2: -6, r3: 0, x3: -5 }
+    };
+    let d1Title = 'Bài 1.1 (Đề cương)';
+    let d1VisibleSteps = 6;
+    let d1LastResult = null;
+
+    function loadD1Preset(key) {
+      document.querySelectorAll('[data-d1-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d1-preset') === key ? 'true' : 'false'));
+      let p;
+      if (key === 'random') {
+        const angles = [-60, -45, -30, 0, 30, 45, 60];
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        p = {
+          title: 'Bài tự sinh ngẫu nhiên',
+          e1: pick([10, 15, 20, 25, 30]),
+          p1: pick(angles),
+          e2: pick([10, 12, 15, 20]),
+          p2: pick(angles),
+          w: pick([100, 200, 314]),
+          r1: pick([2, 3, 4, 5, 6]),
+          x1: pick([3, 4, 6, 8]),
+          r2: pick([3, 4, 6, 8]),
+          x2: pick([-6, -4, -3, -2]),
+          r3: pick([0, 0, 2]),
+          x3: pick([-6, -5, 4, 5, 6])
+        };
+      } else {
+        p = D1_PRESETS[key];
+      }
+      d1Title = p.title;
+      document.getElementById('d1-e1m').value = p.e1;
+      document.getElementById('d1-p1').value = p.p1;
+      document.getElementById('d1-e2m').value = p.e2;
+      document.getElementById('d1-p2').value = p.p2;
+      document.getElementById('d1-w').value = p.w;
+      document.getElementById('d1-r1').value = p.r1;
+      document.getElementById('d1-x1').value = p.x1;
+      document.getElementById('d1-r2').value = p.r2;
+      document.getElementById('d1-x2').value = p.x2;
+      document.getElementById('d1-r3').value = p.r3;
+      document.getElementById('d1-x3').value = p.x3;
+      document.getElementById('d1-chk-feedback').textContent = '';
+      document.getElementById('d1-chk-i1').value = '';
+      document.getElementById('d1-chk-p').value = '';
+      renderD1();
+    }
+
+    function toggleD1Custom() {
+      const panel = document.getElementById('d1-custom-panel');
+      panel.classList.toggle('hidden');
+      d1Title = 'Bài tự nhập thông số';
+      renderD1();
+    }
+
+    function solveD1(p) {
+      const E1 = C.fromPolar(p.e1, p.p1);
+      const E2 = C.fromPolar(p.e2, p.p2);
+      const Z1 = { re: p.r1, im: p.x1 };
+      const Z2 = { re: p.r2, im: p.x2 };
+      const Z3 = { re: p.r3, im: p.x3 };
+      const one = { re: 1, im: 0 };
+      const Y1 = C.div(one, Z1), Y2 = C.div(one, Z2), Y3 = C.div(one, Z3);
+      const Ysum = C.add(C.add(Y1, Y2), Y3);
+      const rhs = C.add(C.div(E1, Z1), C.div(E2, Z2));
+      const Uab = C.div(rhs, Ysum);
+      const I1 = C.div(C.sub(E1, Uab), Z1);
+      const I2 = C.div(C.sub(Uab, E2), Z2);
+      const I3 = C.div(Uab, Z3);
+      const absI1 = C.abs(I1), absI2 = C.abs(I2), absI3 = C.abs(I3);
+      const P = p.r1 * absI1 * absI1 + p.r2 * absI2 * absI2 + p.r3 * absI3 * absI3;
+      return { E1, E2, Z1, Z2, Z3, Uab, I1, I2, I3, absI1, absI2, absI3, P };
+    }
+
+    function renderD1() {
+      const p = {
+        e1: +document.getElementById('d1-e1m').value || 20,
+        p1: +document.getElementById('d1-p1').value || 0,
+        e2: +document.getElementById('d1-e2m').value || 10,
+        p2: +document.getElementById('d1-p2').value || 0,
+        w: +document.getElementById('d1-w').value || 100,
+        r1: +document.getElementById('d1-r1').value || 0,
+        x1: +document.getElementById('d1-x1').value || 0,
+        r2: +document.getElementById('d1-r2').value || 0,
+        x2: +document.getElementById('d1-x2').value || 0,
+        r3: +document.getElementById('d1-r3').value || 0,
+        x3: +document.getElementById('d1-x3').value || 0
+      };
+      if (p.r1 === 0 && p.x1 === 0) p.r1 = 1;
+      if (p.r2 === 0 && p.x2 === 0) p.r2 = 1;
+      if (p.r3 === 0 && p.x3 === 0) p.x3 = 1;
+
+      const res = solveD1(p);
+      d1LastResult = { p, res };
+      document.getElementById('d1-badge').textContent = d1Title;
+
+      // Render SVG (Hình 1 exact topology)
+      document.getElementById('d1-svg').innerHTML = `
+        <!-- Bottom rail -->
+        <line class="wire" x1="60" y1="195" x2="480" y2="195" />
+        <!-- Top rail -->
+        <line class="wire" x1="60" y1="45" x2="145" y2="45" />
+        <line class="wire" x1="185" y1="45" x2="480" y2="45" />
+        <!-- Left branch Z1 -->
+        <line class="wire" x1="60" y1="45" x2="60" y2="100" />
+        <rect class="comp" x="48" y="100" width="24" height="52" rx="2" />
+        <line class="wire" x1="60" y1="152" x2="60" y2="195" />
+        <text x="80" y="131" font-weight="600">Z₁ = ${fmtZ(p.r1, p.x1)} Ω</text>
+        <!-- Arrow i1 UP -->
+        <path class="accent-wire" d="M60 88 L60 66 M55 73 L60 66 L65 73" />
+        <text class="label-accent" x="72" y="80">i₁</text>
+        <!-- Voltage source e1(t) (- on left, + on right) -->
+        <circle class="comp" cx="165" cy="45" r="20" />
+        <text x="155" y="50" text-anchor="middle" font-weight="700">−</text>
+        <text x="175" y="50" text-anchor="middle" font-weight="700">+</text>
+        <text x="165" y="82" text-anchor="middle" font-weight="600">e₁(t)</text>
+        <!-- Node a & b -->
+        <circle class="node-dot" cx="270" cy="45" r="4" />
+        <text x="270" y="30" text-anchor="middle" font-weight="700">a</text>
+        <circle class="node-dot" cx="270" cy="195" r="4" />
+        <text x="270" y="216" text-anchor="middle" font-weight="700">b</text>
+        <!-- Middle branch e2(t) (+ top, - bottom) & Z2 -->
+        <line class="wire" x1="270" y1="45" x2="270" y2="60" />
+        <circle class="comp" cx="270" cy="80" r="19" />
+        <text x="270" y="76" text-anchor="middle" font-weight="700">+</text>
+        <text x="270" y="93" text-anchor="middle" font-weight="700">−</text>
+        <text x="296" y="84" font-weight="600">e₂(t)</text>
+        <line class="wire" x1="270" y1="99" x2="270" y2="124" />
+        <!-- Arrow i2 DOWN -->
+        <path class="accent-wire" d="M270 102 L270 120 M265 113 L270 120 L275 113" />
+        <text class="label-accent" x="284" y="116">i₂</text>
+        <rect class="comp" x="258" y="124" width="24" height="48" rx="2" />
+        <line class="wire" x1="270" y1="172" x2="270" y2="195" />
+        <text x="290" y="153" font-weight="600">Z₂ = ${fmtZ(p.r2, p.x2)} Ω</text>
+        <!-- Right branch Z3 -->
+        <circle class="node-dot" cx="480" cy="45" r="3.5" />
+        <circle class="node-dot" cx="480" cy="195" r="3.5" />
+        <line class="wire" x1="480" y1="45" x2="480" y2="100" />
+        <!-- Arrow i3 DOWN -->
+        <path class="accent-wire" d="M480 65 L480 87 M475 80 L480 87 L485 80" />
+        <text class="label-accent" x="494" y="80">i₃</text>
+        <rect class="comp" x="468" y="100" width="24" height="52" rx="2" />
+        <line class="wire" x1="480" y1="152" x2="480" y2="195" />
+        <text x="415" y="131" text-anchor="end" font-weight="600">Z₃ = ${fmtZ(p.r3, p.x3)} Ω</text>
+      `;
+
+      // Problem statement
+      document.getElementById('d1-problem-text').innerHTML = `
+        <div class="math">Cho mạch Hình 1 với: <strong>e₁(t) = ${p.e1}√2 cos(${p.w}t${fmtAngle(p.p1)}) V</strong>; &nbsp; <strong>e₂(t) = ${p.e2}√2 cos(${p.w}t${fmtAngle(p.p2)}) V</strong>;</div>
+        <div class="math">Z₁ = ${fmtZ(p.r1, p.x1)} Ω; &nbsp; Z₂ = ${fmtZ(p.r2, p.x2)} Ω; &nbsp; Z₃ = ${fmtZ(p.r3, p.x3)} Ω.</div>
+        <div class="text-[var(--muted-foreground)] pt-1">Yêu cầu: a) Biểu diễn nguồn phức hiệu dụng; b) Tính İ₁, İ₂, İ₃; c) Tính U̇<sub>ab</sub>; d) Viết i₁(t), i₂(t), i₃(t) và tính công suất tác dụng P.</div>
+      `;
+
+      // Steps
+      const method = document.getElementById('d1-method').value;
+      const E1mE2 = C.sub(res.E1, res.E2);
+      const steps = [];
+      steps.push({
+        title: 'Bước 1 — Đổi hai nguồn về dạng phức hiệu dụng',
+        html: `
+          <div class="math">Ė₁ = (${p.e1}√2 / √2)∠${p.p1}° = ${p.e1}∠${p.p1}° = <strong>${fmtC(res.E1)} V</strong></div>
+          <div class="math">Ė₂ = (${p.e2}√2 / √2)∠${p.p2}° = ${p.e2}∠${p.p2}° = <strong>${fmtC(res.E2)} V</strong></div>
+        `
+      });
+
+      if (method === 'kcl') {
+        steps.push({
+          title: 'Bước 2 — Viết KCL tại nút a',
+          html: `<div class="math">İ₁ − İ₂ − İ₃ = 0 &nbsp; (dòng đi vào nút a bằng tổng dòng đi ra)</div>`
+        });
+        steps.push({
+          title: 'Bước 3 — Viết KVL cho hai vòng độc lập',
+          html: `
+            <div class="math">Vòng trái: Z₁İ₁ + Z₂İ₂ = Ė₁ − Ė₂ &nbsp;⇔&nbsp; (${fmtZ(p.r1, p.x1)})İ₁ + (${fmtZ(p.r2, p.x2)})İ₂ = ${fmtC(E1mE2)}</div>
+            <div class="math">Vòng phải: −Z₂İ₂ + Z₃İ₃ = Ė₂ &nbsp;⇔&nbsp; −(${fmtZ(p.r2, p.x2)})İ₂ + (${fmtZ(p.r3, p.x3)})İ₃ = ${fmtC(res.E2)}</div>
+          `
+        });
+        steps.push({
+          title: 'Bước 4 — Giải hệ ba phương trình tìm dòng điện phức',
+          html: `
+            <div class="math">İ₁ = <strong>${fmtC(res.I1)} A</strong> &nbsp; (|İ₁| = ${fmt(res.absI1)} A, φ₁ = ${fmt(C.argDeg(res.I1), 3)}°)</div>
+            <div class="math">İ₂ = <strong>${fmtC(res.I2)} A</strong> &nbsp; (|İ₂| = ${fmt(res.absI2)} A, φ₂ = ${fmt(C.argDeg(res.I2), 3)}°)</div>
+            <div class="math">İ₃ = <strong>${fmtC(res.I3)} A</strong> &nbsp; (|İ₃| = ${fmt(res.absI3)} A, φ₃ = ${fmt(C.argDeg(res.I3), 3)}°)</div>
+          `
+        });
+        steps.push({
+          title: 'Bước 5 — Tính điện áp phức giữa a và b',
+          html: `<div class="math">U̇<sub>ab</sub> = Z₃·İ₃ = (${fmtZ(p.r3, p.x3)})·(${fmtC(res.I3)}) = <strong>${fmtC(res.Uab)} V</strong> &nbsp; (|U̇<sub>ab</sub>| = ${fmt(C.abs(res.Uab))} V)</div>`
+        });
+      } else {
+        steps.push({
+          title: 'Bước 2 — Biểu diễn dòng nhánh theo điện áp nút U = U̇ab (chọn b làm chuẩn)',
+          html: `
+            <div class="math">İ₁ = (Ė₁ − U)/Z₁; &nbsp; İ₂ = (U − Ė₂)/Z₂; &nbsp; İ₃ = U/Z₃</div>
+          `
+        });
+        steps.push({
+          title: 'Bước 3 — Thay vào KCL tại nút a để tính thẳng U̇ab',
+          html: `
+            <div class="math">U̇<sub>ab</sub> = (Ė₁/Z₁ + Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃) = <strong>${fmtC(res.Uab)} V</strong></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Mẹo: Phương pháp này bấm 1 dòng duy nhất trên Casio fx-580VN X và lưu vào biến A.</div>
+          `
+        });
+        steps.push({
+          title: 'Bước 4 — Suy ra ba dòng điện nhánh từ U̇ab',
+          html: `
+            <div class="math">İ₁ = (Ė₁ − U̇<sub>ab</sub>)/Z₁ = <strong>${fmtC(res.I1)} A</strong> &nbsp; (|İ₁| = ${fmt(res.absI1)} A, φ₁ = ${fmt(C.argDeg(res.I1), 3)}°)</div>
+            <div class="math">İ₂ = (U̇<sub>ab</sub> − Ė₂)/Z₂ = <strong>${fmtC(res.I2)} A</strong> &nbsp; (|İ₂| = ${fmt(res.absI2)} A, φ₂ = ${fmt(C.argDeg(res.I2), 3)}°)</div>
+            <div class="math">İ₃ = U̇<sub>ab</sub>/Z₃ = <strong>${fmtC(res.I3)} A</strong> &nbsp; (|İ₃| = ${fmt(res.absI3)} A, φ₃ = ${fmt(C.argDeg(res.I3), 3)}°)</div>
+          `
+        });
+      }
+
+      const im1 = Math.SQRT2 * res.absI1, im2 = Math.SQRT2 * res.absI2, im3 = Math.SQRT2 * res.absI3;
+      const pTerms = [];
+      if (p.r1 > 0) pTerms.push(`${p.r1}|İ₁|²`);
+      if (p.r2 > 0) pTerms.push(`${p.r2}|İ₂|²`);
+      if (p.r3 > 0) pTerms.push(`${p.r3}|İ₃|²`);
+      steps.push({
+        title: `Bước ${steps.length + 1} — Biểu thức tức thời & Công suất tác dụng P`,
+        html: `
+          <div class="math">i₁(t) = <strong>${fmt(im1)} cos(${p.w}t${fmtAngle(C.argDeg(res.I1))}) A</strong></div>
+          <div class="math">i₂(t) = <strong>${fmt(im2)} cos(${p.w}t${fmtAngle(C.argDeg(res.I2))}) A</strong></div>
+          <div class="math">i₃(t) = <strong>${fmt(im3)} cos(${p.w}t${fmtAngle(C.argDeg(res.I3))}) A</strong></div>
+          <div class="math pt-1">P = ${pTerms.join(' + ')} = <strong>${fmt(res.P)} W</strong></div>
+        `
+      });
+
+      const container = document.getElementById('d1-steps');
+      container.innerHTML = steps.map((st, idx) => `
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] ${idx >= d1VisibleSteps ? 'hidden' : ''}">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">${st.title}</div>
+          <div class="text-xs sm:text-sm space-y-0.5">${st.html}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('d1-toggle-btn').textContent = d1VisibleSteps >= steps.length ? 'Ẩn lời giải' : 'Hiện toàn bộ';
+      drawD1Phasor(res);
+    }
+
+    function d1RevealNext() {
+      d1VisibleSteps = Math.min(d1VisibleSteps + 1, 6);
+      renderD1();
+    }
+    function d1ToggleAll() {
+      d1VisibleSteps = d1VisibleSteps >= 5 ? 0 : 6;
+      renderD1();
+    }
+
+    function checkD1Answer() {
+      if (!d1LastResult) return;
+      const uI1 = parseFloat(document.getElementById('d1-chk-i1').value);
+      const uP = parseFloat(document.getElementById('d1-chk-p').value);
+      const fb = document.getElementById('d1-chk-feedback');
+      const { absI1, P } = d1LastResult.res;
+      if (isNaN(uI1) && isNaN(uP)) {
+        fb.textContent = 'Nhập ít nhất một giá trị để kiểm tra.';
+        fb.style.color = 'var(--muted-foreground)';
+        return;
+      }
+      const okI1 = isNaN(uI1) || Math.abs(uI1 - absI1) / Math.max(absI1, 0.01) <= 0.02;
+      const okP = isNaN(uP) || Math.abs(uP - P) / Math.max(P, 0.01) <= 0.02;
+      if (okI1 && okP) {
+        fb.textContent = '✓ Chính xác! Kết quả khớp với đáp án chuẩn.';
+        fb.style.color = 'var(--success)';
+      } else {
+        const msgs = [];
+        if (!okI1) msgs.push(`|İ₁| đúng ≈ ${fmt(absI1, 3)} A`);
+        if (!okP) msgs.push(`P đúng ≈ ${fmt(P, 2)} W`);
+        fb.textContent = '✗ Chưa khớp: ' + msgs.join('; ');
+        fb.style.color = 'var(--error)';
+      }
+    }
+
+    function drawD1Phasor(res) {
+      const canvas = document.getElementById('d1-phasor');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 320;
+      const h = 230;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const tc = getThemeColors();
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2;
+      // Axes
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy);
+      ctx.moveTo(cx, 12); ctx.lineTo(cx, h - 12);
+      ctx.stroke();
+      ctx.fillStyle = tc.muted;
+      ctx.font = '11px ui-sans-serif, system-ui';
+      ctx.fillText('+Re', w - 30, cy - 5);
+      ctx.fillText('+jIm', cx + 5, 20);
+
+      const maxV = Math.max(C.abs(res.E1), C.abs(res.E2), C.abs(res.Uab), 1);
+      const maxI = Math.max(res.absI1, res.absI2, res.absI3, 0.1);
+      const rV = Math.min(w, h) * 0.38;
+      const rI = Math.min(w, h) * 0.30;
+
+      function drawVec(z, scale, color, label, dashed = false) {
+        const x2 = cx + z.re * scale;
+        const y2 = cy - z.im * scale;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2;
+        if (dashed) ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const ang = Math.atan2(y2 - cy, x2 - cx);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 8 * Math.cos(ang - 0.4), y2 - 8 * Math.sin(ang - 0.4));
+        ctx.lineTo(x2 - 8 * Math.cos(ang + 0.4), y2 - 8 * Math.sin(ang + 0.4));
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = 'bold 11px ui-sans-serif, system-ui';
+        ctx.fillText(label, x2 + (z.re >= 0 ? 5 : -24), y2 + (z.im >= 0 ? -4 : 12));
+        ctx.restore();
+      }
+
+      drawVec(res.E1, rV / maxV, tc.muted, 'Ė₁', true);
+      drawVec(res.Uab, rV / maxV, tc.c3, 'U̇ab', true);
+      drawVec(res.I1, rI / maxI, tc.c1, 'İ₁');
+      drawVec(res.I2, rI / maxI, tc.c2, 'İ₂');
+      drawVec(res.I3, rI / maxI, tc.c4, 'İ₃');
+    }
+
+    // ==================== DANG 2: TRANSIENT RC/RL ====================
+    let d2Type = 'rc'; // 'rc' | 'rl'
+    let d2SchematicMode = 'after'; // 'before' | 'after'
+    let d2ShowSteps = true;
+    let d2Last = null;
+
+    function loadD2Preset(type) {
+      d2Type = type;
+      document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === type ? 'true' : 'false'));
+      if (type === 'rc') {
+        document.getElementById('d2-r1').value = 60;
+        document.getElementById('d2-r2').value = 20;
+        document.getElementById('d2-lc-label').textContent = 'C (µF)';
+        document.getElementById('d2-lc').value = 100;
+        document.getElementById('d2-e1').value = 24;
+        document.getElementById('d2-e2').value = 8;
+        document.getElementById('d2-badge').textContent = 'Bài 2.1 · RC';
+      } else {
+        document.getElementById('d2-r1').value = 6;
+        document.getElementById('d2-r2').value = 12;
+        document.getElementById('d2-lc-label').textContent = 'L (H)';
+        document.getElementById('d2-lc').value = 0.3;
+        document.getElementById('d2-e1').value = 18;
+        document.getElementById('d2-e2').value = 12;
+        document.getElementById('d2-badge').textContent = 'Bài 2.2 · RL';
+      }
+      renderD2();
+    }
+
+    function loadD2Random() {
+      const pick = a => a[Math.floor(Math.random() * a.length)];
+      d2Type = pick(['rc', 'rl']);
+      document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === 'random' ? 'true' : 'false'));
+      if (d2Type === 'rc') {
+        document.getElementById('d2-r1').value = pick([20, 40, 50, 60, 100]);
+        document.getElementById('d2-r2').value = pick([20, 30, 40, 50]);
+        document.getElementById('d2-lc-label').textContent = 'C (µF)';
+        document.getElementById('d2-lc').value = pick([50, 100, 200, 250]);
+        document.getElementById('d2-e1').value = pick([12, 18, 24, 30]);
+        document.getElementById('d2-e2').value = pick([6, 8, 10, 12]);
+        document.getElementById('d2-badge').textContent = 'Ngẫu nhiên · RC';
+      } else {
+        document.getElementById('d2-r1').value = pick([4, 5, 6, 8, 10]);
+        document.getElementById('d2-r2').value = pick([6, 8, 10, 12, 15]);
+        document.getElementById('d2-lc-label').textContent = 'L (H)';
+        document.getElementById('d2-lc').value = pick([0.2, 0.25, 0.3, 0.4, 0.5]);
+        document.getElementById('d2-e1').value = pick([12, 16, 18, 20, 24]);
+        document.getElementById('d2-e2').value = pick([6, 8, 12, 15]);
+        document.getElementById('d2-badge').textContent = 'Ngẫu nhiên · RL';
+      }
+      renderD2();
+    }
+
+    function toggleD2Custom() {
+      document.getElementById('d2-custom-panel').classList.toggle('hidden');
+    }
+
+    function setD2SchematicMode(mode) {
+      d2SchematicMode = mode;
+      const b1 = document.getElementById('d2-mode-before');
+      const b2 = document.getElementById('d2-mode-after');
+      if (mode === 'before') {
+        b1.className = 'px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+        b2.className = 'px-2.5 py-1 bg-[var(--content)] cursor-pointer';
+      } else {
+        b2.className = 'px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+        b1.className = 'px-2.5 py-1 bg-[var(--content)] cursor-pointer';
+      }
+      renderD2();
+    }
+
+    function d2ToggleAll() {
+      d2ShowSteps = !d2ShowSteps;
+      renderD2();
+    }
+
+    function renderD2() {
+      const R1 = Math.max(0.1, +document.getElementById('d2-r1').value || 60);
+      const R2 = Math.max(0.1, +document.getElementById('d2-r2').value || 20);
+      const LC = Math.max(0.001, +document.getElementById('d2-lc').value || 100);
+      const E1 = +document.getElementById('d2-e1').value || 24;
+      const E2 = +document.getElementById('d2-e2').value || 8;
+
+      if (d2Type === 'rc') {
+        const Cfarad = LC * 1e-6;
+        const u0 = (E1 / R1 + E2 / R2) / (1 / R1 + 1 / R2);
+        const uInf = E1;
+        const tau = R1 * Cfarad;
+        const alpha = 1 / tau;
+        const i0p = (E1 - u0) / R1;
+        d2Last = { type: 'rc', R1, R2, Cfarad, CuF: LC, E1, E2, u0, uInf, tau, alpha, i0p };
+        document.getElementById('d2-tau-badge').textContent = `τ = ${fmt(tau * 1000, 2)} ms`;
+        document.getElementById('d2-problem-text').innerHTML = `
+          <div class="math">Cho mạch RC với R₁ = ${R1} Ω; R₂ = ${R2} Ω; C = ${LC} µF; E₁ = ${E1} V; E₂ = ${E2} V. Ban đầu K đóng, mạch đã xác lập. Tại t = 0, mở K. Quy ước u<sub>C</sub> dương ở bản trên, i<sub>C</sub> hướng xuống.</div>
+          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm u<sub>C</sub>(0⁻), i<sub>C</sub>(0⁻); b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm u<sub>C</sub>(t), t ≥ 0.</div>
+        `;
+      } else {
+        const L = LC;
+        const i0 = E1 / R1 + E2 / R2;
+        const iInf = E1 / R1;
+        const tau = L / R1;
+        const alpha = 1 / tau;
+        const u0p = -L * alpha * (i0 - iInf);
+        d2Last = { type: 'rl', R1, R2, L, E1, E2, i0, iInf, tau, alpha, u0p };
+        document.getElementById('d2-tau-badge').textContent = `τ = ${fmt(tau * 1000, 2)} ms`;
+        document.getElementById('d2-problem-text').innerHTML = `
+          <div class="math">Cho mạch RL với R₁ = ${R1} Ω; R₂ = ${R2} Ω; L = ${L} H; E₁ = ${E1} V; E₂ = ${E2} V. Ban đầu K đóng, mạch đã xác lập. Tại t = 0, mở K. Quy ước i<sub>L</sub> hướng xuống, u<sub>L</sub> dương ở đầu trên.</div>
+          <div class="text-[var(--muted-foreground)]">Yêu cầu: a) Tìm i<sub>L</sub>(0⁻), u<sub>L</sub>(0⁻); b) Vẽ sơ đồ toán tử sau chuyển mạch; c) Tìm i<sub>L</sub>(t), t ≥ 0.</div>
+        `;
+      }
+
+      drawD2Svg(d2Last);
+      renderD2Steps(d2Last);
+      drawD2Chart();
+    }
+
+    function drawD2Svg(d) {
+      const svg = document.getElementById('d2-svg');
+      const title = document.getElementById('d2-schematic-title');
+      if (d2SchematicMode === 'before') {
+        title.textContent = `Mạch trước chuyển mạch t < 0 (K đóng · Xác lập DC)`;
+        const midComp = d.type === 'rc'
+          ? `
+            <line class="wire" x1="270" y1="45" x2="270" y2="105" />
+            <line class="wire" x1="252" y1="105" x2="288" y2="105" />
+            <line class="wire" x1="252" y1="120" x2="288" y2="120" />
+            <line class="wire" x1="270" y1="120" x2="270" y2="185" />
+            <text x="296" y="118" font-weight="600">C = ${d.CuF} µF</text>
+            <text class="label-accent" x="296" y="136">(Hở mạch DC)</text>
+          `
+          : `
+            <line class="wire" x1="270" y1="45" x2="270" y2="85" />
+            <path class="wire" d="M270 85 C284 85,284 100,270 100 C284 100,284 115,270 115 C284 115,284 130,270 130 C284 130,284 145,270 145" />
+            <line class="wire" x1="270" y1="145" x2="270" y2="185" />
+            <text x="292" y="118" font-weight="600">L = ${d.L} H</text>
+            <text class="label-accent" x="292" y="136">(Ngắn mạch DC)</text>
+          `;
+        svg.innerHTML = `
+          <line class="wire" x1="65" y1="185" x2="475" y2="185" />
+          <line class="wire" x1="65" y1="45" x2="120" y2="45" />
+          <rect class="comp" x="120" y="34" width="56" height="22" rx="2" />
+          <text x="148" y="25" text-anchor="middle" font-weight="600">R₁ = ${d.R1} Ω</text>
+          <line class="wire" x1="176" y1="45" x2="345" y2="45" />
+          <!-- Closed Switch K -->
+          <line class="accent-wire" x1="345" y1="45" x2="395" y2="45" />
+          <circle class="node-dot" cx="345" cy="45" r="3.5" />
+          <circle class="node-dot" cx="395" cy="45" r="3.5" />
+          <text class="label-accent" x="370" y="30" text-anchor="middle">K đóng (t &lt; 0)</text>
+          <line class="wire" x1="395" y1="45" x2="475" y2="45" />
+          <!-- Left E1 -->
+          <line class="wire" x1="65" y1="45" x2="65" y2="92" />
+          <circle class="comp" cx="65" cy="115" r="22" />
+          <text x="65" y="111" text-anchor="middle" font-weight="700">+</text>
+          <text x="65" y="129" text-anchor="middle" font-weight="700">−</text>
+          <text x="95" y="120" font-weight="600">E₁ = ${d.E1} V</text>
+          <line class="wire" x1="65" y1="137" x2="65" y2="185" />
+          <!-- Middle -->
+          <circle class="node-dot" cx="270" cy="45" r="4" />
+          <circle class="node-dot" cx="270" cy="185" r="4" />
+          ${midComp}
+          <!-- Right R2 & E2 -->
+          <line class="wire" x1="475" y1="45" x2="475" y2="62" />
+          <rect class="comp" x="464" y="62" width="22" height="46" rx="2" />
+          <text x="456" y="90" text-anchor="end" font-weight="600">R₂ = ${d.R2} Ω</text>
+          <line class="wire" x1="475" y1="108" x2="475" y2="125" />
+          <circle class="comp" cx="475" cy="146" r="20" />
+          <text x="475" y="142" text-anchor="middle" font-weight="700">+</text>
+          <text x="475" y="159" text-anchor="middle" font-weight="700">−</text>
+          <text x="448" y="150" text-anchor="end" font-weight="600">E₂ = ${d.E2} V</text>
+          <line class="wire" x1="475" y1="166" x2="475" y2="185" />
+        `;
+      } else {
+        title.textContent = `Sơ đồ toán tử Laplace sau chuyển mạch t ≥ 0 (K mở)`;
+        const invC = fmt(1 / d.Cfarad, 0);
+        const midOp = d.type === 'rc'
+          ? `
+            <line class="wire" x1="270" y1="45" x2="270" y2="68" />
+            <path class="accent-wire" d="M270 50 L270 65 M265 59 L270 65 L275 59" />
+            <text class="label-accent" x="282" y="62">I_C(s)</text>
+            <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
+            <text x="292" y="92" font-weight="600">${invC}/s</text>
+            <line class="wire" x1="270" y1="108" x2="270" y2="124" />
+            <!-- Initial condition source for C: + on top (where current enters!) -->
+            <circle class="comp" cx="270" cy="145" r="20" />
+            <text class="label-accent" x="270" y="141" text-anchor="middle">+</text>
+            <text class="label-accent" x="270" y="158" text-anchor="middle">−</text>
+            <text class="label-accent" x="296" y="150">${fmt(d.u0, 2)}/s</text>
+            <line class="wire" x1="270" y1="165" x2="270" y2="185" />
+          `
+          : `
+            <line class="wire" x1="270" y1="45" x2="270" y2="68" />
+            <path class="accent-wire" d="M270 50 L270 65 M265 59 L270 65 L275 59" />
+            <text class="label-accent" x="282" y="62">I_L(s)</text>
+            <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
+            <text x="292" y="92" font-weight="600">${d.L}s</text>
+            <line class="wire" x1="270" y1="108" x2="270" y2="124" />
+            <!-- Initial condition source for L: - on top (opposes voltage drop!) -->
+            <circle class="comp" cx="270" cy="145" r="20" />
+            <text class="label-accent" x="270" y="141" text-anchor="middle">−</text>
+            <text class="label-accent" x="270" y="158" text-anchor="middle">+</text>
+            <text class="label-accent" x="296" y="150">L·i₀ = ${fmt(d.L * d.i0, 3)}</text>
+            <line class="wire" x1="270" y1="165" x2="270" y2="185" />
+          `;
+        svg.innerHTML = `
+          <line class="wire" x1="65" y1="185" x2="270" y2="185" />
+          <line class="muted-wire" x1="270" y1="185" x2="475" y2="185" />
+          <line class="wire" x1="65" y1="45" x2="120" y2="45" />
+          <rect class="comp" x="120" y="34" width="56" height="22" rx="2" />
+          <text x="148" y="25" text-anchor="middle" font-weight="600">R₁ = ${d.R1} Ω</text>
+          <line class="wire" x1="176" y1="45" x2="270" y2="45" />
+          <!-- Open Switch K -->
+          <line class="muted-wire" x1="270" y1="45" x2="345" y2="45" />
+          <line class="wire" x1="345" y1="45" x2="390" y2="25" />
+          <text class="label-muted" x="372" y="65" text-anchor="middle">K mở (tách nhánh phải)</text>
+          <line class="muted-wire" x1="395" y1="45" x2="475" y2="45" />
+          <line class="muted-wire" x1="475" y1="45" x2="475" y2="185" />
+          <!-- Left E1/s -->
+          <line class="wire" x1="65" y1="45" x2="65" y2="92" />
+          <circle class="comp" cx="65" cy="115" r="22" />
+          <text x="65" y="111" text-anchor="middle" font-weight="700">+</text>
+          <text x="65" y="129" text-anchor="middle" font-weight="700">−</text>
+          <text x="95" y="120" font-weight="600">${d.E1}/s</text>
+          <line class="wire" x1="65" y1="137" x2="65" y2="185" />
+          <!-- Middle operator branch -->
+          <circle class="node-dot" cx="270" cy="45" r="4" />
+          <circle class="node-dot" cx="270" cy="185" r="4" />
+          ${midOp}
+        `;
+      }
+    }
+
+    function renderD2Steps(d) {
+      document.getElementById('d2-toggle-btn').textContent = d2ShowSteps ? 'Ẩn lời giải' : 'Hiện lời giải';
+      const box = document.getElementById('d2-steps');
+      if (!d2ShowSteps) {
+        box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] italic">Lời giải đang ẩn. Hãy tự giải ra giấy rồi bấm "Hiện lời giải" để đối chiếu.</div>`;
+        return;
+      }
+      let steps = [];
+      if (d.type === 'rc') {
+        const invC = fmt(1 / d.Cfarad, 0);
+        const diff = d.u0 - d.uInf;
+        steps = [
+          {
+            title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
+            html: `
+              <div class="math">Ở xác lập DC, tụ C hở mạch → <strong>i<sub>C</sub>(0⁻) = 0 A</strong>.</div>
+              <div class="math">KCL tại nút trên tụ: [u<sub>C</sub>(0⁻) − ${d.E1}]/${d.R1} + [u<sub>C</sub>(0⁻) − ${d.E2}]/${d.R2} = 0</div>
+              <div class="math">⇒ <strong>u<sub>C</sub>(0⁻) = u<sub>C</sub>(0⁺) = ${fmt(d.u0, 4)} V</strong>.</div>
+            `
+          },
+          {
+            title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch (t ≥ 0, K mở)',
+            html: `
+              <div class="math">Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn ${d.E1}/s, điện trở R₁ = ${d.R1} Ω, tổng trở tụ 1/(sC) = ${invC}/s và nguồn điều kiện đầu u<sub>C</sub>(0⁻)/s = ${fmt(d.u0, 4)}/s nối tiếp (cực dương ở phía dòng I<sub>C</sub>(s) đi vào).</div>
+            `
+          },
+          {
+            title: 'Bước 4 — Viết KVL trong miền s',
+            html: `
+              <div class="math">${d.E1}/s = ${d.R1}·I<sub>C</sub>(s) + (${invC}/s)·I<sub>C</sub>(s) + ${fmt(d.u0, 4)}/s</div>
+              <div class="math">⇒ I<sub>C</sub>(s) = <strong>${fmt(d.i0p, 4)} / (s + ${fmt(d.alpha, 4)})</strong></div>
+              <div class="math">⇒ U<sub>C</sub>(s) = ${d.E1}/s − ${d.R1}·I<sub>C</sub>(s) = <strong>${d.E1}/s ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)} / (s + ${fmt(d.alpha, 4)})</strong></div>
+            `
+          },
+          {
+            title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+            html: `
+              <div class="math"><strong>u<sub>C</sub>(t) = ${d.uInf} ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (V)</strong>, &nbsp; t ≥ 0</div>
+              <div class="math"><strong>i<sub>C</sub>(t) = ${fmt(d.i0p, 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (A)</strong></div>
+              <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = R₁C = ${fmt(d.tau * 1000, 3)} ms; &nbsp; u<sub>C</sub>(0⁺) = ${fmt(d.u0, 4)} V (khớp); &nbsp; u<sub>C</sub>(∞) = ${d.uInf} V (khớp).</div>
+            `
+          }
+        ];
+      } else {
+        const Li0 = d.L * d.i0;
+        const diff = d.i0 - d.iInf;
+        steps = [
+          {
+            title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
+            html: `
+              <div class="math">Ở xác lập DC, cuộn cảm L ngắn mạch → <strong>u<sub>L</sub>(0⁻) = 0 V</strong>.</div>
+              <div class="math">Dòng qua cuộn cảm: i<sub>L</sub>(0⁻) = ${d.E1}/${d.R1} + ${d.E2}/${d.R2} = <strong>${fmt(d.i0, 4)} A</strong>.</div>
+              <div class="math">⇒ <strong>i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻) = ${fmt(d.i0, 4)} A</strong>.</div>
+            `
+          },
+          {
+            title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch (t ≥ 0, K mở)',
+            html: `
+              <div class="math">Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn ${d.E1}/s, điện trở R₁ = ${d.R1} Ω, tổng trở sL = ${d.L}s và nguồn điều kiện đầu L·i<sub>L</sub>(0⁻) = ${fmt(Li0, 4)} nối tiếp (cực âm ở phía dòng I<sub>L</sub>(s) đi vào).</div>
+            `
+          },
+          {
+            title: 'Bước 4 — Viết KVL trong miền s',
+            html: `
+              <div class="math">${d.E1}/s + ${fmt(Li0, 4)} = (${d.R1} + ${d.L}s)·I<sub>L</sub>(s)</div>
+              <div class="math">⇒ I<sub>L</sub>(s) = (${fmt(d.i0, 4)}s + ${fmt(d.E1 / d.L, 4)}) / [s(s + ${fmt(d.alpha, 4)})] = <strong>${fmt(d.iInf, 4)}/s ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}/(s + ${fmt(d.alpha, 4)})</strong></div>
+            `
+          },
+          {
+            title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
+            html: `
+              <div class="math"><strong>i<sub>L</sub>(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (A)</strong>, &nbsp; t ≥ 0</div>
+              <div class="math"><strong>u<sub>L</sub>(t) = L·di<sub>L</sub>/dt = ${fmt(d.u0p, 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (V)</strong></div>
+              <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = L/R₁ = ${fmt(d.tau * 1000, 3)} ms; &nbsp; i<sub>L</sub>(0⁺) = ${fmt(d.i0, 4)} A (khớp); &nbsp; i<sub>L</sub>(∞) = ${fmt(d.iInf, 4)} A (khớp).</div>
+            `
+          }
+        ];
+      }
+      box.innerHTML = steps.map(st => `
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">${st.title}</div>
+          <div class="text-xs sm:text-sm space-y-0.5">${st.html}</div>
+        </div>
+      `).join('');
+    }
+
+    function drawD2Chart() {
+      if (!d2Last) return;
+      const d = d2Last;
+      const canvas = document.getElementById('d2-chart');
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 320;
+      const h = 220;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const tc = getThemeColors();
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 44, r: 16, t: 18, b: 30 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      const xVal = (k) => d.type === 'rc'
+        ? d.uInf + (d.u0 - d.uInf) * Math.exp(-k)
+        : d.iInf + (d.i0 - d.iInf) * Math.exp(-k);
+      const yMin = Math.min(0, xVal(0), xVal(5)) * 1.1;
+      const yMax = Math.max(xVal(0), xVal(5), 1) * 1.15;
+
+      const toX = k => pad.l + (k / 5) * pw;
+      const toY = v => pad.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      // Grid
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const gx = toX(i);
+        ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke();
+        ctx.fillStyle = tc.muted; ctx.font = '11px ui-monospace';
+        ctx.fillText(`${i}τ`, gx - 6, h - 10);
+      }
+      // Steady state dashed line
+      const yInf = toY(d.type === 'rc' ? d.uInf : d.iInf);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = tc.muted;
+      ctx.beginPath(); ctx.moveTo(pad.l, yInf); ctx.lineTo(pad.l + pw, yInf); ctx.stroke();
+      ctx.restore();
+
+      // Curve
+      ctx.strokeStyle = tc.c1;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const k = (i / 100) * 5;
+        const px = toX(k), py = toY(xVal(k));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Y axis labels
+      ctx.fillStyle = tc.muted; ctx.font = '11px ui-monospace';
+      ctx.fillText(fmt(yMax, 1), 4, pad.t + 8);
+      ctx.fillText(fmt(d.type === 'rc' ? d.u0 : d.i0, 1), 4, toY(d.type === 'rc' ? d.u0 : d.i0) + 4);
+      ctx.fillText(fmt(yMin, 1), 4, pad.t + ph);
+
+      // Interactive point
+      const kSel = +document.getElementById('d2-t-slider').value;
+      const vSel = xVal(kSel);
+      const sx = toX(kSel), sy = toY(vSel);
+      ctx.strokeStyle = tc.primary;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, pad.t); ctx.lineTo(sx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = tc.primary;
+      ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+
+      const tMs = kSel * d.tau * 1000;
+      document.getElementById('d2-t-readout').textContent = `t = ${kSel.toFixed(2)}τ = ${fmt(tMs, 2)} ms`;
+      if (d.type === 'rc') {
+        const iSel = d.i0p * Math.exp(-kSel);
+        document.getElementById('d2-t-values').textContent = `uC(t) = ${fmt(vSel, 3)} V   |   iC(t) = ${fmt(iSel, 4)} A`;
+      } else {
+        const uSel = d.u0p * Math.exp(-kSel);
+        document.getElementById('d2-t-values').textContent = `iL(t) = ${fmt(vSel, 3)} A   |   uL(t) = ${fmt(uSel, 3)} V`;
+      }
+    }
+
+    // ==================== DANG 3: TWO-PORT NETWORK ====================
+    let d3Type = 'rl'; // 'rl' | 'rc'
+    let d3PlotMode = 'mag'; // 'mag' | 'phase' | 'both'
+
+    function loadD3Preset(type) {
+      d3Type = type;
+      document.querySelectorAll('[data-d3-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d3-preset') === type ? 'true' : 'false'));
+      document.getElementById('d3-load').value = (type === 'rl') ? 'open' : 'R';
+      document.getElementById('d3-badge').textContent = (type === 'rl') ? 'Bài 3.1 · RL' : 'Bài 3.2 · RC';
+      renderD3();
+    }
+
+    function setD3PlotMode(mode) {
+      d3PlotMode = mode;
+      ['mag', 'phase', 'both'].forEach(m => {
+        const btn = document.getElementById('d3-plot-' + m);
+        btn.className = (m === mode)
+          ? 'px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-2.5 py-1 bg-[var(--content)] cursor-pointer';
+      });
+      drawD3Chart();
+    }
+
+    function evalD3(x) {
+      const load = document.getElementById('d3-load').value;
+      // For RL: Z = jwL, Y = 1/R, ZY = jx (x = wL/R)
+      //   A = (1 - x^2) + j(3x), B = jwL(2 + jx) = R * (-x^2 + j2x)
+      //   If load is Rt = k*R: B/Rt = (-x^2 + j2x)/k
+      // For RC: Z = R, Y = jwC, ZY = jx (x = wRC)
+      //   A = (1 - x^2) + j(3x), B = R(2 + jx)
+      //   If load is Rt = k*R: B/Rt = (2 + jx)/k
+      let k = Infinity;
+      if (load === 'R') k = 1;
+      else if (load === '2R') k = 2;
+      else if (load === '0.5R') k = 0.5;
+
+      let aRe = 1 - x * x;
+      let aIm = 3 * x;
+      if (isFinite(k)) {
+        if (d3Type === 'rl') {
+          aRe += (-x * x) / k;
+          aIm += (2 * x) / k;
+        } else {
+          aRe += 2 / k;
+          aIm += x / k;
+        }
+      }
+      const mag = 1 / Math.hypot(aRe, aIm);
+      // Continuous phase of 1 / (aRe + j aIm) = -atan2(aIm, aRe)
+      const phaseDeg = -Math.atan2(aIm, aRe) * 180 / Math.PI;
+      return { aRe, aIm, mag, phaseDeg, k };
+    }
+
+    function renderD3() {
+      const load = document.getElementById('d3-load').value;
+      const xVar = d3Type === 'rl' ? 'x = ωL/R' : 'x = ωRC';
+      document.getElementById('d3-x-label').textContent = `Tần số chuẩn hóa ${xVar}:`;
+
+      // Draw SVG (Hình 4 or Hình 6)
+      const ser1 = d3Type === 'rl'
+        ? `<path class="wire" d="M68 45 C68 31,82 31,82 45 C82 31,96 31,96 45 C96 31,110 31,110 45 C110 31,124 31,124 45" /><text x="96" y="25" text-anchor="middle" font-weight="600">L</text>`
+        : `<rect class="comp" x="68" y="35" width="56" height="20" rx="2" /><text x="96" y="25" text-anchor="middle" font-weight="600">R</text>`;
+      const ser2 = d3Type === 'rl'
+        ? `<path class="wire" d="M210 45 C210 31,224 31,224 45 C224 31,238 31,238 45 C238 31,252 31,252 45 C252 31,266 31,266 45" /><text x="238" y="25" text-anchor="middle" font-weight="600">L</text>`
+        : `<rect class="comp" x="210" y="35" width="56" height="20" rx="2" /><text x="238" y="25" text-anchor="middle" font-weight="600">R</text>`;
+      const sh1 = d3Type === 'rl'
+        ? `<line class="wire" x1="168" y1="45" x2="168" y2="75" /><rect class="comp" x="158" y="75" width="20" height="46" rx="2" /><line class="wire" x1="168" y1="121" x2="168" y2="155" /><text x="186" y="103" font-weight="600">R</text>`
+        : `<line class="wire" x1="168" y1="45" x2="168" y2="93" /><line class="wire" x1="152" y1="93" x2="184" y2="93" /><line class="wire" x1="152" y1="106" x2="184" y2="106" /><line class="wire" x1="168" y1="106" x2="168" y2="155" /><text x="190" y="105" font-weight="600">C</text>`;
+      const sh2 = d3Type === 'rl'
+        ? `<line class="wire" x1="310" y1="45" x2="310" y2="75" /><rect class="comp" x="300" y="75" width="20" height="46" rx="2" /><line class="wire" x1="310" y1="121" x2="310" y2="155" /><text x="328" y="103" font-weight="600">R</text>`
+        : `<line class="wire" x1="310" y1="45" x2="310" y2="93" /><line class="wire" x1="294" y1="93" x2="326" y2="93" /><line class="wire" x1="294" y1="106" x2="326" y2="106" /><line class="wire" x1="310" y1="106" x2="310" y2="155" /><text x="332" y="105" font-weight="600">C</text>`;
+      const loadSvg = load === 'open'
+        ? `<text x="380" y="105" font-weight="700">U₂</text><text class="label-muted" x="380" y="122">(hở mạch)</text>`
+        : `<line class="accent-wire" x1="378" y1="45" x2="378" y2="75" /><rect class="comp" x="368" y="75" width="20" height="46" rx="2" /><line class="accent-wire" x1="378" y1="121" x2="378" y2="155" /><text class="label-accent" x="394" y="103">Rt=${load}</text>`;
+
+      document.getElementById('d3-svg').innerHTML = `
+        <line class="wire" x1="24" y1="45" x2="68" y2="45" />
+        ${ser1}
+        <line class="wire" x1="124" y1="45" x2="210" y2="45" />
+        ${ser2}
+        <line class="wire" x1="266" y1="45" x2="378" y2="45" />
+        <line class="wire" x1="24" y1="155" x2="378" y2="155" />
+        <circle class="node-dot" cx="168" cy="45" r="3.5" /><circle class="node-dot" cx="168" cy="155" r="3.5" />
+        <circle class="node-dot" cx="310" cy="45" r="3.5" /><circle class="node-dot" cx="310" cy="155" r="3.5" />
+        ${sh1}
+        ${sh2}
+        ${loadSvg}
+        <text x="20" y="105" font-weight="700">U₁</text>
+        <path class="accent-wire" d="M30 35 L52 35 M46 31 L52 35 L46 39" />
+        <text class="label-accent" x="34" y="27">I₁</text>
+        <path class="accent-wire" d="M366 35 L344 35 M350 31 L344 35 L350 39" />
+        <text class="label-accent" x="346" y="27">I₂</text>
+      `;
+
+      const at0 = evalD3(0);
+      const is31 = d3Type === 'rl' && load === 'open';
+      const is32 = d3Type === 'rc' && load === 'R';
+      let kuFormula = '', magFormula = '';
+      if (is31) {
+        kuFormula = '1 / (1 − x² + j3x)';
+        magFormula = '1 / √(x⁴ + 7x² + 1)';
+      } else if (is32) {
+        kuFormula = '1 / (3 − x² + j4x)';
+        magFormula = '1 / √(x⁴ + 10x² + 9)';
+      } else {
+        const k = at0.k;
+        if (d3Type === 'rl') {
+          const c2 = 1 + 1 / k, c1 = 3 + 2 / k;
+          kuFormula = `1 / (1 − ${fmt(c2, 2)}x² + j${fmt(c1, 2)}x)`;
+          magFormula = `1 / √[(1 − ${fmt(c2, 2)}x²)² + (${fmt(c1, 2)}x)²]`;
+        } else {
+          const c0 = isFinite(k) ? 1 + 2 / k : 1;
+          const c1 = isFinite(k) ? 3 + 1 / k : 3;
+          kuFormula = `1 / (${fmt(c0, 2)} − x² + j${fmt(c1, 2)}x)`;
+          magFormula = `1 / √[(${fmt(c0, 2)} − x²)² + (${fmt(c1, 2)}x)²]`;
+        }
+      }
+
+      document.getElementById('d3-summary-box').innerHTML = `
+        <div class="math"><strong>Hàm truyền áp:</strong> Kᵤ(jx) = ${kuFormula}</div>
+        <div class="math"><strong>Đặc tuyến biên độ:</strong> |Kᵤ(x)| = ${magFormula}</div>
+        <div class="math"><strong>Giới hạn:</strong> x = 0 ⇒ |Kᵤ| = ${fmt(at0.mag, 4)}, φ = 0°; &nbsp; x → ∞ ⇒ |Kᵤ| → 0, φ → −180° (mạch lọc thông thấp bậc 2).</div>
+      `;
+
+      const Zstr = d3Type === 'rl' ? 'jωL' : 'R';
+      const Ystr = d3Type === 'rl' ? '1/R' : 'jωC';
+      const Aexpr = d3Type === 'rl' ? '1 + 3jωL/R − (ωL/R)²' : '1 + 3jωRC − ω²R²C²';
+      const Bexpr = d3Type === 'rl' ? '2jωL − ω²L²/R' : '2R + jωR²C';
+      const Cexpr = d3Type === 'rl' ? '2/R + jωL/R²' : '2jωC − ω²RC²';
+      const Dexpr = d3Type === 'rl' ? '1 + jωL/R' : '1 + jωRC';
+
+      document.getElementById('d3-steps').innerHTML = `
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 1 — Ma trận truyền đạt của một tầng (Z = ${Zstr}, Y = ${Ystr})</div>
+          <div class="math text-xs sm:text-sm">
+            A<sub>1 tầng</sub> = <span class="matrix"><span>1</span><span>Z</span><span>0</span><span>1</span></span> · <span class="matrix"><span>1</span><span>0</span><span>Y</span><span>1</span></span> = <span class="matrix"><span>1 + ZY</span><span>Z</span><span>Y</span><span>1</span></span>
+          </div>
+        </div>
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 2 — Nhân ma trận 2 tầng ghép dây chuyền (A = A<sub>1 tầng</sub> · A<sub>1 tầng</sub>)</div>
+          <div class="math text-xs sm:text-sm space-y-1">
+            <div>A = 1 + 3ZY + Z²Y² = <strong>${Aexpr}</strong></div>
+            <div>B = 2Z + Z²Y = <strong>${Bexpr}</strong></div>
+            <div>C = 2Y + ZY² = <strong>${Cexpr}</strong></div>
+            <div>D = 1 + ZY = <strong>${Dexpr}</strong></div>
+            <div class="text-xs text-[var(--muted-foreground)]">Kiểm tra điều kiện tương hỗ: AD − BC = (1 + 3ZY + Z²Y²)(1 + ZY) − (2Z + Z²Y)(2Y + ZY²) = <strong>1 ✓</strong></div>
+          </div>
+        </div>
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 3 — Hàm truyền điện áp Kᵤ, Biên độ |Kᵤ| và Pha φ</div>
+          <div class="math text-xs sm:text-sm space-y-1">
+            <div>Đặt ${xVar}. ${load === 'open' ? 'Cửa 2 hở mạch ⇒ Kᵤ = 1/A' : `Cửa 2 có tải Rt = ${load} ⇒ Kᵤ = 1/(A + B/Rt)`} = <strong>${kuFormula}</strong>.</div>
+            <div>|Kᵤ(x)| = <strong>${magFormula}</strong> — giảm đơn điệu từ ${fmt(at0.mag, 4)} (x = 0) về 0 (x → ∞).</div>
+            <div>Pha φ(x) = −atan2(Im, Re): giảm liên tục từ 0° (x = 0), qua −90° tại điểm phần thực mẫu số bằng 0, tiến về −180° khi x → ∞.</div>
+          </div>
+        </div>
+      `;
+
+      drawD3Chart();
+    }
+
+    function drawD3Chart() {
+      const canvas = document.getElementById('d3-chart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 360;
+      const h = 230;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const tc = getThemeColors();
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 44, r: 44, t: 18, b: 30 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const toX = x => pad.l + (x / 5) * pw;
+
+      const maxMag = Math.max(evalD3(0).mag * 1.1, 0.36);
+      const toYMag = m => pad.t + ph - (m / maxMag) * ph;
+      const toYPhase = deg => pad.t + (-deg / 180) * ph; // 0° top, -180° bottom
+
+      // Grid
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const gx = toX(i);
+        ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke();
+        ctx.fillStyle = tc.muted; ctx.font = '11px ui-monospace';
+        ctx.fillText(String(i), gx - 3, h - 10);
+      }
+      for (let j = 0; j <= 4; j++) {
+        const gy = pad.t + (j / 4) * ph;
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(pad.l + pw, gy); ctx.stroke();
+      }
+
+      if (d3PlotMode === 'mag' || d3PlotMode === 'both') {
+        ctx.strokeStyle = tc.c1;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 150; i++) {
+          const x = (i / 150) * 5;
+          const px = toX(x), py = toYMag(evalD3(x).mag);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = tc.c1; ctx.font = '11px ui-monospace';
+        ctx.fillText(fmt(maxMag, 2), 4, pad.t + 8);
+        ctx.fillText(fmt(maxMag / 2, 2), 4, pad.t + ph / 2 + 4);
+        ctx.fillText('0.00', 4, pad.t + ph);
+      }
+
+      if (d3PlotMode === 'phase' || d3PlotMode === 'both') {
+        ctx.strokeStyle = tc.c3;
+        ctx.lineWidth = 2.2;
+        if (d3PlotMode === 'both') ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        for (let i = 0; i <= 150; i++) {
+          const x = (i / 150) * 5;
+          const px = toX(x), py = toYPhase(evalD3(x).phaseDeg);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = tc.c3; ctx.font = '11px ui-monospace';
+        const lx = d3PlotMode === 'phase' ? 4 : w - 40;
+        ctx.fillText('0°', lx, pad.t + 8);
+        ctx.fillText('-90°', lx, pad.t + ph / 2 + 4);
+        ctx.fillText('-180°', lx, pad.t + ph);
+      }
+
+      const xSel = +document.getElementById('d3-x-slider').value;
+      const ev = evalD3(xSel);
+      const sx = toX(xSel);
+      ctx.strokeStyle = tc.primary;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, pad.t); ctx.lineTo(sx, pad.t + ph); ctx.stroke();
+
+      if (d3PlotMode === 'mag' || d3PlotMode === 'both') {
+        ctx.fillStyle = tc.c1;
+        ctx.beginPath(); ctx.arc(sx, toYMag(ev.mag), 5, 0, Math.PI * 2); ctx.fill();
+      }
+      if (d3PlotMode === 'phase' || d3PlotMode === 'both') {
+        ctx.fillStyle = tc.c3;
+        ctx.beginPath(); ctx.arc(sx, toYPhase(ev.phaseDeg), 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      document.getElementById('d3-x-readout').textContent = `x = ${xSel.toFixed(2)}`;
+      const quad = ev.aRe > 0 ? 'Góc phần tư I (Re > 0, Im ≥ 0)' : (ev.aRe < 0 ? 'Góc phần tư II (Re < 0, Im > 0)' : 'Trục ảo dương (Re = 0)');
+      document.getElementById('d3-x-values').innerHTML = `|Kᵤ(${xSel.toFixed(2)})| = <strong>${fmt(ev.mag, 4)}</strong> &nbsp;|&nbsp; φ = <strong>${fmt(ev.phaseDeg, 2)}°</strong> &nbsp;|&nbsp; Mẫu số: ${fmt(ev.aRe, 3)} + j${fmt(ev.aIm, 3)} (${quad})`;
+    }
+
+    // ==================== MOCK EXAM & TIMER ====================
+    let timerSeconds = 90 * 60;
+    let timerInterval = null;
+    let mockExamData = null;
+
+    function setExamSub(sub) {
+      document.getElementById('exam-sub-mock').setAttribute('data-active', sub === 'mock' ? 'true' : 'false');
+      document.getElementById('exam-sub-a4').setAttribute('data-active', sub === 'a4' ? 'true' : 'false');
+      document.getElementById('exam-mock-panel').classList.toggle('hidden', sub !== 'mock');
+      document.getElementById('exam-a4-panel').classList.toggle('hidden', sub !== 'a4');
+      document.getElementById('exam-timer-controls').classList.toggle('hidden', sub !== 'mock');
+      document.getElementById('a4-print-controls').classList.toggle('hidden', sub !== 'a4');
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('exam-timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('exam-timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Tiếp tục';
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
+          else { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Hết giờ'; }
+        }, 1000);
+        btn.textContent = 'Tạm dừng';
+      }
+    }
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerSeconds = 90 * 60;
+      updateTimerDisplay();
+      document.getElementById('exam-timer-btn').textContent = 'Bắt đầu';
+    }
+
+    function generateMockExam() {
+      const pick = a => a[Math.floor(Math.random() * a.length)];
+      // Q1: AC
+      const q1p = {
+        e1: pick([15, 20, 25, 30]), p1: pick([0, 30, -30]),
+        e2: pick([10, 15, 20]), p2: pick([30, -30, 60]),
+        w: 100,
+        r1: pick([3, 4, 6]), x1: pick([4, 6, 8]),
+        r2: pick([4, 6, 8]), x2: pick([-3, -4, -6]),
+        r3: 0, x3: pick([5, -5, 4, -4])
+      };
+      const q1res = solveD1(q1p);
+
+      // Q2: RC or RL
+      const q2Type = pick(['rc', 'rl']);
+      let q2;
+      if (q2Type === 'rc') {
+        const R1 = pick([40, 50, 60, 80]), R2 = pick([20, 30, 40]), CuF = pick([100, 200]), E1 = pick([20, 24, 30]), E2 = pick([6, 8, 12]);
+        const u0 = (E1 / R1 + E2 / R2) / (1 / R1 + 1 / R2);
+        const tauMs = R1 * CuF * 1e-3;
+        q2 = { type: 'rc', R1, R2, CuF, E1, E2, init: u0, steady: E1, tauMs, unit: 'V', sym: 'uC' };
+      } else {
+        const R1 = pick([4, 6, 8, 10]), R2 = pick([6, 10, 12]), L = pick([0.2, 0.3, 0.4, 0.5]), E1 = pick([12, 18, 24]), E2 = pick([6, 12, 18]);
+        const i0 = E1 / R1 + E2 / R2;
+        const iInf = E1 / R1;
+        const tauMs = (L / R1) * 1000;
+        q2 = { type: 'rl', R1, R2, L, E1, E2, init: i0, steady: iInf, tauMs, unit: 'A', sym: 'iL' };
+      }
+
+      // Q3: Two-port
+      const q3Type = pick(['rl', 'rc']);
+      const q3Load = q3Type === 'rl' ? 'open' : pick(['open', 'R', '2R']);
+      const xTest = 1;
+      let aRe = 1 - xTest * xTest, aIm = 3 * xTest;
+      if (q3Load === 'R') { aRe += 2; aIm += xTest; }
+      if (q3Load === '2R') { aRe += 1; aIm += 0.5 * xTest; }
+      const ku1 = 1 / Math.hypot(aRe, aIm);
+      const ku0 = q3Load === 'open' ? 1 : (q3Load === 'R' ? 1 / 3 : 0.5);
+      const q3 = { type: q3Type, load: q3Load, ku0, ku1 };
+
+      mockExamData = { q1p, q1res, q2, q3 };
+      document.getElementById('mock-score-display').textContent = '';
+
+      document.getElementById('mock-questions').innerHTML = `
+        <!-- Câu 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Câu 1 (4 điểm) — Mạch xác lập điều hòa (Sơ đồ Hình 1)</h3>
+            <span class="text-xs mono text-[var(--muted-foreground)]">Chương 1, 2</span>
+          </div>
+          <p class="text-xs sm:text-sm math">Cho mạch Hình 1 với e₁(t) = ${q1p.e1}√2 cos(100t${fmtAngle(q1p.p1)}) V; e₂(t) = ${q1p.e2}√2 cos(100t${fmtAngle(q1p.p2)}) V; Z₁ = ${fmtZ(q1p.r1, q1p.x1)} Ω; Z₂ = ${fmtZ(q1p.r2, q1p.x2)} Ω; Z₃ = ${fmtZ(q1p.r3, q1p.x3)} Ω. Tìm các dòng điện phức, U̇<sub>ab</sub> và công suất tác dụng P.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Đáp án |İ₁| hiệu dụng (A):</label><input id="m-q1-i1" type="number" step="0.01" placeholder="VD: 2.28" /></div>
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Đáp án Công suất tác dụng P (W):</label><input id="m-q1-p" type="number" step="0.01" placeholder="VD: 16.35" /></div>
+          </div>
+          <div id="m-q1-ans" class="hidden text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] math"></div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Câu 2 (3 điểm) — Quá độ ${q2.type.toUpperCase()} bằng toán tử Laplace</h3>
+            <span class="text-xs mono text-[var(--muted-foreground)]">Chương 3</span>
+          </div>
+          <p class="text-xs sm:text-sm math">Cho mạch ${q2.type.toUpperCase()} (sơ đồ chuẩn đề cương) với R₁ = ${q2.R1} Ω; R₂ = ${q2.R2} Ω; ${q2.type === 'rc' ? `C = ${q2.CuF} µF` : `L = ${q2.L} H`}; E₁ = ${q2.E1} V; E₂ = ${q2.E2} V. Ban đầu K đóng xác lập, tại t = 0 mở K. Tìm ${q2.sym}(0⁺) và hằng số thời gian τ (ms).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Giá trị đầu ${q2.sym}(0⁺) (${q2.unit}):</label><input id="m-q2-init" type="number" step="0.01" /></div>
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Hằng số thời gian τ (ms):</label><input id="m-q2-tau" type="number" step="0.01" /></div>
+          </div>
+          <div id="m-q2-ans" class="hidden text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] math"></div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Câu 3 (3 điểm) — Mạng bốn cực ${q3.type.toUpperCase()} hai tầng</h3>
+            <span class="text-xs mono text-[var(--muted-foreground)]">Chương 5</span>
+          </div>
+          <p class="text-xs sm:text-sm math">Mạng bốn cực gồm hai tầng ${q3.type === 'rl' ? 'L nối tiếp, R song song' : 'R nối tiếp, C song song'} ghép dây chuyền. Cửa 2 ${q3.load === 'open' ? 'hở mạch' : `nối thêm tải thuần trở Rt = ${q3.load}`}. Đặt ${q3.type === 'rl' ? 'x = ωL/R' : 'x = ωRC'}. Tính |Kᵤ(0)| và |Kᵤ(1)|.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Giá trị |Kᵤ(x = 0)|:</label><input id="m-q3-k0" type="number" step="0.01" placeholder="VD: 1 hoặc 0.333" /></div>
+            <div><label class="block text-[var(--muted-foreground)] mb-1">Giá trị |Kᵤ(x = 1)|:</label><input id="m-q3-k1" type="number" step="0.001" placeholder="VD: 0.333" /></div>
+          </div>
+          <div id="m-q3-ans" class="hidden text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] math"></div>
+        </div>
+      `;
+    }
+
+    function gradeMockExam() {
+      if (!mockExamData) return;
+      const { q1res, q2, q3 } = mockExamData;
+      const near = (u, t) => !isNaN(u) && Math.abs(u - t) / Math.max(Math.abs(t), 0.05) <= 0.03;
+
+      let score = 0;
+      const u1a = parseFloat(document.getElementById('m-q1-i1').value);
+      const u1b = parseFloat(document.getElementById('m-q1-p').value);
+      if (near(u1a, q1res.absI1)) score += 2;
+      if (near(u1b, q1res.P)) score += 2;
+
+      const u2a = parseFloat(document.getElementById('m-q2-init').value);
+      const u2b = parseFloat(document.getElementById('m-q2-tau').value);
+      if (near(u2a, q2.init)) score += 1.5;
+      if (near(u2b, q2.tauMs)) score += 1.5;
+
+      const u3a = parseFloat(document.getElementById('m-q3-k0').value);
+      const u3b = parseFloat(document.getElementById('m-q3-k1').value);
+      if (near(u3a, q3.ku0)) score += 1.5;
+      if (near(u3b, q3.ku1)) score += 1.5;
+
+      document.getElementById('mock-score-display').textContent = `Điểm tự chấm: ${score.toFixed(1)} / 10`;
+
+      const a1 = document.getElementById('m-q1-ans');
+      a1.classList.remove('hidden');
+      a1.innerHTML = `<strong>Đáp án chuẩn Câu 1:</strong> İ₁ = ${fmtC(q1res.I1)} A (|İ₁| = <strong>${fmt(q1res.absI1, 4)} A</strong>); İ₂ = ${fmtC(q1res.I2)} A; İ₃ = ${fmtC(q1res.I3)} A; U̇<sub>ab</sub> = ${fmtC(q1res.Uab)} V; <strong>P = ${fmt(q1res.P, 4)} W</strong>.`;
+
+      const a2 = document.getElementById('m-q2-ans');
+      a2.classList.remove('hidden');
+      const alpha = 1000 / q2.tauMs;
+      const diff = q2.init - q2.steady;
+      a2.innerHTML = `<strong>Đáp án chuẩn Câu 2:</strong> ${q2.sym}(0⁺) = <strong>${fmt(q2.init, 4)} ${q2.unit}</strong>; ${q2.sym}(∞) = ${fmt(q2.steady, 4)} ${q2.unit}; <strong>τ = ${fmt(q2.tauMs, 3)} ms</strong> ⇒ ${q2.sym}(t) = ${fmt(q2.steady, 4)} ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}·e<sup>−${fmt(alpha, 3)}t</sup> ${q2.unit}.`;
+
+      const a3 = document.getElementById('m-q3-ans');
+      a3.classList.remove('hidden');
+      a3.innerHTML = `<strong>Đáp án chuẩn Câu 3:</strong> |Kᵤ(0)| = <strong>${fmt(q3.ku0, 4)}</strong>; |Kᵤ(1)| = <strong>${fmt(q3.ku1, 4)}</strong>.`;
+    }
+
+    // ==================== THEME & RESIZE SYNC ====================
+    function redrawAllCanvases() {
+      if (activeTab === 'dang1' && d1LastResult) drawD1Phasor(d1LastResult.res);
+      if (activeTab === 'dang2' && d2Last) drawD2Chart();
+      if (activeTab === 'dang3') drawD3Chart();
+    }
+    window.addEventListener('themechange', redrawAllCanvases);
+    window.addEventListener('resize', redrawAllCanvases);
+
+        function applyStandaloneTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ptit_prac_theme', theme);
+      const btn = document.getElementById('ltm-theme-btn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      window.dispatchEvent(new Event('themechange'));
+    }
+    function toggleStandaloneTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyStandaloneTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    applyStandaloneTheme(localStorage.getItem('ptit_prac_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+// ==================== INIT ====================
+    renderChecklist();
+    loadD1Preset('1.1');
+    loadD2Preset('rc');
+    loadD3Preset('rl');
+    generateMockExam();
+  </script>
+</body>
+</html>
