@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prac_LTM — Ôn thi cuối kỳ Lý thuyết mạch</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+
   <style>
     :root {
       --background: #f8fafc; --content: #f1f5f9; --card: #ffffff; --border: #e2e8f0; --card-border: #e2e8f0;
@@ -134,6 +138,8 @@
       body { background: #fff !important; color: #000 !important; }
       .print-card { border: 1px solid #333 !important; break-inside: avoid; }
     }
+      .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .katex { font-size: 1.03em; }
   </style>
 </head>
 <body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -302,23 +308,23 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">1. Tại sao phải đổi mạch xoay chiều sang Số phức (Phasor)?</h3>
-            <p>Trong miền thời gian, điện áp và dòng điện trên cuộn cảm và tụ điện liên hệ qua <strong>đạo hàm và tích phân</strong> (<span class="math">u<sub>L</sub> = L·di/dt</span>, <span class="math">i<sub>C</sub> = C·du/dt</span>). Nếu giải trực tiếp với mạch nhiều nhánh sẽ thành hệ phương trình vi phân rất khó.</p>
-            <p>Khi nguồn là hàm điều hòa cùng tần số góc <span class="math">ω</span>, mọi dòng/áp trong mạch xác lập cũng dao động đúng tần số <span class="math">ω</span> — chỉ khác nhau về <strong>biên độ</strong> và <strong>góc pha</strong>. Nhờ công thức Euler <span class="math">e<sup>j(ωt+φ)</sup></span>:</p>
+            <p>Trong miền thời gian, điện áp và dòng điện trên cuộn cảm và tụ điện liên hệ qua <strong>đạo hàm và tích phân</strong> ($u_L = L\frac{di}{dt}$, $i_C = C\frac{du}{dt}$). Nếu giải trực tiếp với mạch nhiều nhánh sẽ thành hệ phương trình vi phân rất khó.</p>
+            <p>Khi nguồn là hàm điều hòa cùng tần số góc $\omega$, mọi dòng/áp trong mạch xác lập cũng dao động đúng tần số $\omega$ — chỉ khác nhau về <strong>biên độ</strong> và <strong>góc pha</strong>. Nhờ công thức Euler $e^{j(\omega t + \varphi)}$:</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
-              <div>• Đạo hàm <span class="mono">d/dt</span> biến thành phép <strong>nhân jω</strong> → <span class="math">Z<sub>L</sub> = jωL</span></div>
-              <div>• Tích phân <span class="mono">∫dt</span> biến thành phép <strong>chia jω</strong> → <span class="math">Z<sub>C</sub> = 1/(jωC) = −j/(ωC)</span></div>
+              <div>• Đạo hàm $\frac{d}{dt}$ biến thành phép <strong>nhân $j\omega$</strong> $\Rightarrow Z_L = j\omega L$</div>
+              <div>• Tích phân $\int dt$ biến thành phép <strong>chia $j\omega$</strong> $\Rightarrow Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$</div>
               <div>⇒ Toàn bộ hệ vi phân biến thành <strong>hệ phương trình đại số bậc nhất</strong> giải như mạch một chiều!</div>
             </div>
           </div>
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">2. Trị hiệu dụng vs Biên độ đỉnh — Tại sao phải chia √2?</h3>
-            <p>Với nguồn <span class="math">e(t) = E<sub>m</sub> cos(ωt + φ)</span>, <span class="math">E<sub>m</sub></span> là <strong>biên độ đỉnh</strong> (giá trị cao nhất tức thời), còn <strong>trị hiệu dụng</strong> là <span class="math">E = E<sub>m</sub> / √2</span>.</p>
-            <p><strong>Ý nghĩa vật lý:</strong> Dòng xoay chiều có trị hiệu dụng <span class="math">I</span> tỏa ra trên điện trở <span class="math">R</span> đúng bằng nhiệt lượng của dòng một chiều có cường độ <span class="math">I</span>.</p>
+            <p>Với nguồn $e(t) = E_m\cos(\omega t + \varphi)$, $E_m$ là <strong>biên độ đỉnh</strong> (giá trị cao nhất tức thời), còn <strong>trị hiệu dụng</strong> là $E = \frac{E_m}{\sqrt{2}}$.</p>
+            <p><strong>Ý nghĩa vật lý:</strong> Dòng xoay chiều có trị hiệu dụng $I$ tỏa ra trên điện trở $R$ đúng bằng nhiệt lượng của dòng một chiều có cường độ $I$.</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
-              <div>• Đề cương chuẩn hóa: <strong>Ė = (E<sub>m</sub> / √2)∠φ</strong> (phức hiệu dụng).</div>
-              <div>• Khi tính công suất tác dụng: <strong>P = Σ R<sub>k</sub>|İ<sub>k</sub>|²</strong> (chỉ phần thực R<sub>k</sub> tiêu thụ công suất thực; L và C chỉ trao đổi công suất phản kháng).</div>
-              <div>• Khi viết ngược lại biểu thức tức thời <span class="math">i(t)</span>: nhớ <strong>nhân lại √2</strong>: <span class="math">i(t) = √2·I·cos(ωt + φ)</span>.</div>
+              <div>• Đề cương chuẩn hóa: $\dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi$ (phức hiệu dụng).</div>
+              <div>• Khi tính công suất tác dụng: $P = \sum R_k |\dot{I}_k|^2$ (chỉ phần thực $R_k$ tiêu thụ công suất thực; $L, C$ chỉ trao đổi công suất phản kháng).</div>
+              <div>• Khi viết ngược lại biểu thức tức thời $i(t)$: nhớ <strong>nhân lại $\sqrt{2}$</strong>: $i(t) = \sqrt{2}\,I\cos(\omega t + \varphi)$.</div>
             </div>
           </div>
 
@@ -338,17 +344,17 @@
                   <td class="py-1.5 font-semibold">Điện trở R</td>
                   <td class="math">R</td>
                   <td>Cùng pha (0°)</td>
-                  <td>Có (R|İ|²)</td>
+                  <td>Có ($R|\dot{I}|^2$)</td>
                 </tr>
                 <tr class="border-b border-[var(--border)]">
                   <td class="py-1.5 font-semibold">Cuộn cảm L</td>
-                  <td class="math">jωL</td>
+                  <td>$j\omega L$</td>
                   <td>Áp sớm pha hơn dòng +90°</td>
                   <td>Không (0 W)</td>
                 </tr>
                 <tr>
                   <td class="py-1.5 font-semibold">Tụ điện C</td>
-                  <td class="math">−j/(ωC)</td>
+                  <td>$-\frac{j}{\omega C}$</td>
                   <td>Áp trễ pha hơn dòng −90°</td>
                   <td>Không (0 W)</td>
                 </tr>
@@ -358,9 +364,9 @@
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">4. KCL, KVL &amp; Tại sao Điện áp nút giải nhanh gấp đôi?</h3>
-            <p>• <strong>KCL (Định luật nút):</strong> Dòng điện không tự sinh ra hay mất đi tại nút → tổng dòng vào bằng tổng dòng ra (<span class="math">İ₁ − İ₂ − İ₃ = 0</span>).</p>
+            <p>• <strong>KCL (Định luật nút):</strong> Dòng điện không tự sinh ra hay mất đi tại nút → tổng dòng vào bằng tổng dòng ra ($\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$).</p>
             <p>• <strong>KVL (Định luật vòng):</strong> Đi hết một vòng kín trở về điểm xuất phát thì tổng độ giảm điện áp bằng tổng sức điện động.</p>
-            <p>• <strong>Mẹo hiểu Điện áp nút:</strong> Mạch Hình 1 chỉ có <strong>2 nút (a và b)</strong>. Chọn <span class="math">b</span> làm gốc (0 V) thì cả mạch chỉ còn đúng <strong>1 ẩn duy nhất</strong> là <span class="math">U = U̇<sub>ab</sub></span>. Thay <span class="math">İ₁, İ₂, İ₃</span> theo <span class="math">U</span> vào KCL là ra thẳng đáp án thay vì phải giải hệ 3 ẩn!</p>
+            <p>• <strong>Mẹo hiểu Điện áp nút:</strong> Mạch Hình 1 chỉ có <strong>2 nút (a và b)</strong>. Chọn <span class="math">b</span> làm gốc (0 V) thì cả mạch chỉ còn đúng <strong>1 ẩn duy nhất</strong> là $U = \dot{U}_{ab}$. Thay $\dot{I}_1, \dot{I}_2, \dot{I}_3$ theo <span class="math">U</span> vào KCL là ra thẳng đáp án thay vì phải giải hệ 3 ẩn!</p>
             <button onclick="switchTab('dang1')" class="mt-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 1 →</button>
           </div>
         </div>
@@ -373,24 +379,20 @@
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">1. Bản chất Quá trình quá độ &amp; Luật đóng mở</h3>
             <p>Khi đóng hoặc mở khóa K, mạch chuyển từ trạng thái xác lập cũ sang trạng thái xác lập mới. Quá trình chuyển tiếp đó gọi là <strong>quá trình quá độ</strong>.</p>
-            <p>Vì năng lượng điện trường trong tụ (<span class="math">W<sub>C</sub> = ½Cu<sub>C</sub>²</span>) và năng lượng từ trường trong cuộn cảm (<span class="math">W<sub>L</sub> = ½Li<sub>L</sub>²</span>) <strong>không thể thay đổi nhảy vọt trong thời gian bằng 0</strong> (nếu không công suất sẽ vô hạn), nên ta có 2 định luật sống còn:</p>
+            <p>Vì năng lượng điện trường trong tụ ($W_C = \frac{1}{2}Cu_C^2$) và năng lượng từ trường trong cuộn cảm ($W_L = \frac{1}{2}Li_L^2$) <strong>không thể thay đổi nhảy vọt trong thời gian bằng 0</strong> (nếu không công suất sẽ vô hạn), nên ta có 2 định luật sống còn:</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
-              <div>• Điện áp trên tụ liên tục: <strong>u<sub>C</sub>(0⁺) = u<sub>C</sub>(0⁻)</strong></div>
-              <div>• Dòng điện qua cuộn cảm liên tục: <strong>i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻)</strong></div>
-              <div>• Ở xác lập DC (<span class="math">t = 0⁻</span>): mọi đại lượng không đổi ⇒ <span class="math">i<sub>C</sub> = C·du/dt = 0</span> (<strong>tụ hở mạch</strong>) và <span class="math">u<sub>L</sub> = L·di/dt = 0</span> (<strong>cuộn cảm ngắn mạch</strong>).</div>
+              <div>• Điện áp trên tụ liên tục: $u_C(0^+) = u_C(0^-)$</div>
+              <div>• Dòng điện qua cuộn cảm liên tục: $i_L(0^+) = i_L(0^-)$</div>
+              <div>• Ở xác lập DC ($t = 0^-$): mọi đại lượng không đổi $\Rightarrow i_C = C\frac{du_C}{dt} = 0$ (<strong>tụ hở mạch</strong>) và $u_L = L\frac{di_L}{dt} = 0$ (<strong>cuộn cảm ngắn mạch</strong>).</div>
             </div>
           </div>
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">2. Cách suy ra dấu nguồn điều kiện đầu miền s (không bao giờ nhầm!)</h3>
-            <p>Chỉ cần nhớ 1 công thức duy nhất của biến đổi Laplace đạo hàm: <strong class="math">ℒ{f'(t)} = s·F(s) − f(0⁻)</strong>.</p>
+            <p>Chỉ cần nhớ 1 công thức duy nhất của biến đổi Laplace đạo hàm: $\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)$.</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1.5">
-              <div><strong>Với cuộn cảm L:</strong> <span class="math">u<sub>L</sub>(t) = L·di<sub>L</sub>/dt</span><br/>
-              ⇒ <span class="math">U<sub>L</sub>(s) = sL·I<sub>L</sub>(s) <strong>− L·i<sub>L</sub>(0⁻)</strong></span><br/>
-              Dấu <strong>TRỪ (−)</strong> nghĩa là nguồn áp <span class="math">L·i<sub>L</sub>(0⁻)</span> <strong>ngược chiều sụt áp</strong> → vẽ cực <strong>(−) đón dòng đi vào</strong>.</div>
-              <div class="pt-1 border-t border-[var(--border)]"><strong>Với tụ điện C:</strong> <span class="math">i<sub>C</sub>(t) = C·du<sub>C</sub>/dt</span> ⇒ <span class="math">I<sub>C</sub>(s) = sC·U<sub>C</sub>(s) − C·u<sub>C</sub>(0⁻)</span><br/>
-              ⇒ rút ra <span class="math">U<sub>C</sub>(s) = I<sub>C</sub>(s)/(sC) <strong>+ u<sub>C</sub>(0⁻)/s</strong></span><br/>
-              Dấu <strong>CỘNG (+)</strong> nghĩa là nguồn áp <span class="math">u<sub>C</sub>(0⁻)/s</span> <strong>cùng chiều sụt áp</strong> → vẽ cực <strong>(+) đón dòng đi vào</strong>.</div>
+              <div><strong>Với cuộn cảm $L$:</strong> $u_L(t) = L\frac{di_L}{dt} \Rightarrow U_L(s) = sL I_L(s) - L i_L(0^-)$<br/>Dấu <strong>TRỪ ($-$)</strong> nghĩa là nguồn áp $L i_L(0^-)$ <strong>ngược chiều sụt áp</strong> $\rightarrow$ vẽ cực <strong>($-$) đón dòng đi vào</strong>.</div>
+              <div class="pt-1 border-t border-[var(--border)]"><strong>Với tụ điện $C$:</strong> $i_C(t) = C\frac{du_C}{dt} \Rightarrow U_C(s) = \frac{I_C(s)}{sC} + \frac{u_C(0^-)}{s}$<br/>Dấu <strong>CỘNG ($+$)</strong> nghĩa là nguồn áp $\frac{u_C(0^-)}{s}$ <strong>cùng chiều sụt áp</strong> $\rightarrow$ vẽ cực <strong>($+$) đón dòng đi vào</strong>.</div>
             </div>
           </div>
 
@@ -398,7 +400,7 @@
             <h3 class="text-sm font-bold text-[var(--primary)]">3. Ý nghĩa hằng số thời gian τ và nghiệm bậc nhất</h3>
             <p>Mọi mạch chỉ chứa 1 phần tử tích trữ năng lượng (1 tụ C hoặc 1 cuộn L) kích thích DC đều có nghiệm dạng mũ duy nhất:</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs">
-              <strong>x(t) = x(∞) + [x(0⁺) − x(∞)] · e<sup>−t/τ</sup></strong> &nbsp; (với τ<sub>RC</sub> = R<sub>eq</sub>C; &nbsp; τ<sub>RL</sub> = L/R<sub>eq</sub>)
+              $$x(t) = x(\infty) + \big[x(0^+) - x(\infty)\big]e^{-t/\tau}, \quad \tau_{RC} = R_{\text{eq}}C, \quad \tau_{RL} = \frac{L}{R_{\text{eq}}}$$
             </div>
             <p class="text-xs text-[var(--muted-foreground)]">• <span class="math">τ</span> càng nhỏ, mạch chuyển sang trạng thái mới càng nhanh. Sau <span class="math">1τ</span> đi được 63.2% quãng đường; sau <span class="math">3τ</span> đạt 95%; sau <span class="math">5τ</span> đạt 99.3% (coi như xác lập).</p>
           </div>
@@ -413,9 +415,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-b border-[var(--border)]"><td class="py-1.5">K / s</td><td>K (hằng số DC)</td></tr>
-                <tr class="border-b border-[var(--border)]"><td class="py-1.5">K / (s + α)</td><td>K · e<sup>−αt</sup></td></tr>
-                <tr><td class="py-1.5">(As + B) / [s(s + α)]</td><td>Tách thành C₁/s + C₂/(s + α) → C₁ + C₂·e<sup>−αt</sup></td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1.5">$\frac{K}{s}$</td><td>$K$ (hằng số DC)</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1.5">$\frac{K}{s + \alpha}$</td><td>$K e^{-\alpha t}$</td></tr>
+                <tr><td class="py-1.5">$\frac{As + B}{s(s + \alpha)}$</td><td>$\frac{C_1}{s} + \frac{C_2}{s + \alpha} \leftrightarrow C_1 + C_2 e^{-\alpha t}$</td></tr>
               </tbody>
             </table>
             <button onclick="switchTab('dang2')" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 2 →</button>
@@ -431,7 +433,7 @@
             <h3 class="text-sm font-bold text-[var(--primary)]">1. Tại sao dùng Ma trận truyền đạt A (ABCD)?</h3>
             <p>Mạng bốn cực (2 cửa) coi cả mạch như một "hộp đen" có cửa vào (<span class="math">U₁, I₁</span>) và cửa ra (<span class="math">U₂, I₂</span>). Hệ phương trình truyền đạt biểu diễn đầu vào theo đầu ra:</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
-              <div>U₁ = A·U₂ − B·I₂ &nbsp; và &nbsp; I₁ = C·U₂ − D·I₂</div>
+              $$\begin{bmatrix} U_1 \\ I_1 \end{bmatrix} = \begin{bmatrix} A & B \\ C & D \end{bmatrix} \begin{bmatrix} U_2 \\ -I_2 \end{bmatrix} \iff \begin{cases} U_1 = A U_2 - B I_2 \\ I_1 = C U_2 - D I_2 \end{cases}$$
               <div class="text-[var(--muted-foreground)]">Tại sao có dấu trừ (−I₂)? Vì quy ước chuẩn cho cả I₁ và I₂ đều hướng <strong>vào</strong> mạng, nên dòng <strong>đi ra</strong> khỏi cửa 2 sang tầng tiếp theo chính là (−I₂).</div>
             </div>
             <p><strong>Sức mạnh lớn nhất:</strong> Khi ghép nối tiếp nhiều tầng (như mạch lọc 2 tầng trong đề thi), ma trận tổng chỉ việc <strong>nhân các ma trận từng phần tử theo đúng thứ tự từ trái sang phải</strong>!</p>
@@ -439,8 +441,8 @@
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">2. Tại sao luôn phải kiểm tra AD − BC = 1?</h3>
-            <p>Ma trận phần tử nối tiếp <span class="math">[1, Z; 0, 1]</span> có định thức <span class="math">1·1 − Z·0 = 1</span>. Ma trận phần tử song song <span class="math">[1, 0; Y, 1]</span> cũng có định thức <span class="math">1·1 − 0·Y = 1</span>.</p>
-            <p>Theo đại số tuyến tính, định thức của tích các ma trận bằng tích các định thức → dù ghép bao nhiêu tầng thụ động R, L, C đi nữa, ma trận tổng luôn có <strong>det(A) = AD − BC = 1</strong> (tính tương hỗ).</p>
+            <p>Ma trận phần tử nối tiếp $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$ có định thức <span class="math">1·1 − Z·0 = 1</span>. Ma trận phần tử song song $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$ cũng có định thức <span class="math">1·1 − 0·Y = 1</span>.</p>
+            <p>Theo đại số tuyến tính, định thức của tích các ma trận bằng tích các định thức → dù ghép bao nhiêu tầng thụ động R, L, C đi nữa, ma trận tổng luôn có $\det(\mathbf{A}) = AD - BC = 1$ (tính tương hỗ).</p>
             <p class="text-xs text-[var(--muted-foreground)]">→ Nếu bạn nhân xong mà <span class="math">AD − BC ≠ 1</span> thì chắc chắn 100% đã cộng/nhân nhầm ở bước trung gian!</p>
           </div>
 
@@ -457,11 +459,11 @@
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <h3 class="text-sm font-bold text-[var(--primary)]">4. Cách tìm Pha φ(x) chuẩn không bao giờ sai góc phần tư</h3>
-            <p>Khi <span class="math">Kᵤ = 1 / (a + jb)</span> (với <span class="math">b &gt; 0</span> cho cả Bài 3.1 và 3.2), pha của <span class="math">Kᵤ</span> là <strong class="math">φ = −arg(a + jb)</strong>:</p>
+            <p>Khi $K_u = \frac{1}{a + jb}$ (với $b > 0$), pha của $K_u$ là $\varphi = -\arg(a + jb)$:</p>
             <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] math text-xs space-y-1">
-              <div>• Khi <strong>a &gt; 0, b &gt; 0</strong> (góc phần tư I): φ = −arctan(b/a) ∈ (−90°, 0°)</div>
-              <div>• Khi <strong>a = 0, b &gt; 0</strong> (trục ảo dương): φ = <strong>−90°</strong></div>
-              <div>• Khi <strong>a &lt; 0, b &gt; 0</strong> (góc phần tư II): φ = −(180° + arctan(b/a)) ∈ (−180°, −90°)</div>
+              <div>• Khi $a > 0, b > 0$ (góc phần tư I): $\varphi = -\arctan\left(\frac{b}{a}\right) \in (-90^\circ, 0^\circ)$</div>
+              <div>• Khi $a = 0, b > 0$ (trục ảo dương): $\varphi = -90^\circ$</div>
+              <div>• Khi $a < 0, b > 0$ (góc phần tư II): $\varphi = -\left(180^\circ + \arctan\left(\frac{b}{a}\right)\right) \in (-180^\circ, -90^\circ)$</div>
             </div>
             <button onclick="switchTab('dang3')" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 3 →</button>
           </div>
@@ -779,15 +781,15 @@
           <!-- A4 Block 1 -->
           <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
             <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">1. Mạch Xác Lập Điều Hòa (Câu 1 · 4đ)</h3>
-            <p class="math">• Nguồn phức hiệu dụng: e(t) = Eₘ cos(ωt + φ) → <strong>Ė = (Eₘ/√2)∠φ = E(cos φ + j sin φ)</strong></p>
-            <p class="math">• Tổng trở: Z<sub>R</sub> = R; &nbsp; Z<sub>L</sub> = jωL; &nbsp; Z<sub>C</sub> = 1/(jωC) = −j/(ωC)</p>
-            <p class="math">• KCL nút a: İ₁ − İ₂ − İ₃ = 0</p>
-            <p class="math">• KVL 2 vòng: Z₁İ₁ + Z₂İ₂ = Ė₁ − Ė₂; &nbsp; −Z₂İ₂ + Z₃İ₃ = Ė₂</p>
+            <p>• Nguồn phức hiệu dụng: $e(t) = E_m\cos(\omega t + \varphi) \Rightarrow \dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi = E(\cos\varphi + j\sin\varphi)$</p>
+            <p>• Tổng trở: $Z_R = R;\; Z_L = j\omega L;\; Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$</p>
+            <p>• KCL nút $a$: $\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$</p>
+            <p>• KVL 2 vòng: $Z_1\dot{I}_1 + Z_2\dot{I}_2 = \dot{E}_1 - \dot{E}_2;\; -Z_2\dot{I}_2 + Z_3\dot{I}_3 = \dot{E}_2$</p>
             <p class="math">• Điện áp nút (chọn b làm chuẩn, U = U̇<sub>ab</sub>):</p>
-            <p class="math pl-3">U = (Ė₁/Z₁ + Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃)</p>
-            <p class="math pl-3">İ₁ = (Ė₁ − U)/Z₁; &nbsp; İ₂ = (U − Ė₂)/Z₂; &nbsp; İ₃ = U/Z₃</p>
-            <p class="math">• Dạng tức thời: İ = a + jb → I = √(a² + b²), φ = atan2(b, a) → <strong>i(t) = √2·I·cos(ωt + φ)</strong></p>
-            <p class="math">• Công suất tác dụng: <strong>P = Σ Rₖ|İₖ|²</strong> (Rₖ = Re(Zₖ), |İₖ| là trị hiệu dụng!)</p>
+            <p class="pl-3">$$U = \dot{U}_{ab} = \frac{\dot{E}_1/Z_1 + \dot{E}_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_3}$$</p>
+            <p class="pl-3">$\dot{I}_1 = \frac{\dot{E}_1 - U}{Z_1};\; \dot{I}_2 = \frac{U - \dot{E}_2}{Z_2};\; \dot{I}_3 = \frac{U}{Z_3}$</p>
+            <p>• Dạng tức thời: $\dot{I} = a + jb \Rightarrow I = \sqrt{a^2 + b^2},\; \varphi = \operatorname{atan2}(b, a) \Rightarrow i(t) = \sqrt{2}\,I\cos(\omega t + \varphi)$</p>
+            <p>• Công suất tác dụng: $P = \sum R_k |\dot{I}_k|^2$ ($R_k = \operatorname{Re}(Z_k)$, $|\dot{I}_k|$ là trị hiệu dụng!)</p>
           </div>
 
           <!-- A4 Block 2 -->
@@ -803,28 +805,28 @@
                 </tr>
               </thead>
               <tbody class="math">
-                <tr class="border-b border-[var(--border)]"><td class="py-1">R</td><td>U(s) = R·I(s)</td></tr>
-                <tr class="border-b border-[var(--border)]"><td class="py-1">L</td><td>U<sub>L</sub>(s) = sL·I<sub>L</sub>(s) − L·i<sub>L</sub>(0⁻)</td></tr>
-                <tr class="border-b border-[var(--border)]"><td class="py-1">C</td><td>U<sub>C</sub>(s) = I<sub>C</sub>(s)/(sC) + u<sub>C</sub>(0⁻)/s</td></tr>
-                <tr><td class="py-1">Nguồn DC</td><td>E(s) = E/s</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1">$R$</td><td>$U(s) = R I(s)$</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1">$L$</td><td>$U_L(s) = sL I_L(s) - L i_L(0^-)$</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="py-1">$C$</td><td>$U_C(s) = \frac{I_C(s)}{sC} + \frac{u_C(0^-)}{s}$</td></tr>
+                <tr><td class="py-1">Nguồn DC</td><td>$E(s) = \frac{E}{s}$</td></tr>
               </tbody>
             </table>
-            <p class="math pt-1">• Bảng Laplace ngược hay dùng: 1/s ↔ 1(t); &nbsp; 1/(s + a) ↔ e<sup>−at</sup></p>
+            <p class="pt-1">• Laplace ngược: $\frac{1}{s} \leftrightarrow 1(t);\; \frac{1}{s + a} \leftrightarrow e^{-at}$</p>
             <p class="math">• Công thức kiểm tra nhanh bậc 1 (kích thích DC):</p>
-            <p class="math pl-3"><strong>x(t) = x(∞) + [x(0⁺) − x(∞)]·e<sup>−t/τ</sup></strong> &nbsp; (τ<sub>RC</sub> = R<sub>eq</sub>C; τ<sub>RL</sub> = L/R<sub>eq</sub>)</p>
+            <p class="pl-3">$x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$ ($\tau_{RC} = R_{\text{eq}}C;\; \tau_{RL} = L/R_{\text{eq}}$)</p>
           </div>
 
           <!-- A4 Block 3 -->
           <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
             <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">3. Mạng Bốn Cực & Hàm Truyền (Câu 3 · 3đ)</h3>
-            <p class="math">• Quy ước I₁, I₂ đều hướng vào mạng: <strong>U₁ = A·U₂ − B·I₂; &nbsp; I₁ = C·U₂ − D·I₂</strong></p>
-            <p class="math">• Nối tiếp Z: <span class="matrix"><span>1</span><span>Z</span><span>0</span><span>1</span></span> &nbsp; Song song Y: <span class="matrix"><span>1</span><span>0</span><span>Y</span><span>1</span></span></p>
-            <p class="math">• Một tầng (Z nối tiếp + Y song song): <span class="matrix"><span>1+ZY</span><span>Z</span><span>Y</span><span>1</span></span></p>
+            <p>• Quy ước $I_1, I_2$ hướng vào mạng: $U_1 = AU_2 - BI_2;\; I_1 = CU_2 - DI_2$</p>
+            <p>• Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$, Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$</p>
+            <p>• Một tầng ($Z$ nối tiếp + $Y$ song song): $\begin{bmatrix}1+ZY & Z\\ Y & 1\end{bmatrix}$</p>
             <p class="math">• Hai tầng giống nhau ghép dây chuyền (nhân từ cửa 1 → cửa 2):</p>
-            <p class="math pl-3">A = 1 + 3ZY + Z²Y²; &nbsp; B = 2Z + Z²Y; &nbsp; C = 2Y + ZY²; &nbsp; D = 1 + ZY</p>
-            <p class="math">• Kiểm tra tương hỗ: <strong>AD − BC = 1</strong></p>
-            <p class="math">• Hàm truyền áp: Cửa 2 hở mạch: <strong>Kᵤ = 1/A</strong>; &nbsp; Có tải Z<sub>t</sub>: <strong>Kᵤ = 1/(A + B/Z<sub>t</sub>)</strong></p>
-            <p class="math">• Biên độ & Pha: Kᵤ = 1/(a + jb) → <strong>|Kᵤ| = 1/√(a² + b²)</strong>; &nbsp; <strong>φ = −atan2(b, a)</strong></p>
+            <p class="pl-3">$A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$</p>
+            <p>• Kiểm tra tương hỗ: $AD - BC = 1$</p>
+            <p>• Hàm truyền áp: Hở mạch $K_u = \frac{1}{A}$; Có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t}$</p>
+            <p>• Biên độ & Pha: $K_u = \frac{1}{a + jb} \Rightarrow |K_u| = \frac{1}{\sqrt{a^2 + b^2}};\; \varphi = -\operatorname{atan2}(b, a)$</p>
           </div>
 
           <!-- A4 Block 4 -->
@@ -903,6 +905,22 @@
       };
     }
 
+    
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    function renderAllMath() {
+      renderMath(document.body);
+    }
+
     // ==================== NAVIGATION ====================
     let activeTab = 'overview';
     function switchTab(tab) {
@@ -916,6 +934,7 @@
       if (tab === 'dang1') { renderD1(); }
       if (tab === 'dang2') { renderD2(); }
       if (tab === 'dang3') { renderD3(); }
+      renderMath(document.getElementById('tab-' + tab));
     }
     document.querySelectorAll('[role="tab"]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1028,6 +1047,7 @@
       }
     }
     renderTheoryQuizzes();
+    renderMath(document.getElementById('tab-theory'));
 
     // ==================== GUIDED PROBLEM-SOLVING COACH ====================
     const SOLVE_COACH_DATA = {
@@ -1256,6 +1276,7 @@
           </div>
         `;
       }).join('');
+      renderMath(document.getElementById('learn-mode-solve'));
     }
 
     function checkCoachMcq(idx, oi) {
@@ -1298,6 +1319,7 @@
       }
     }
     renderSolveCoach();
+    renderMath(document.getElementById('learn-mode-solve'));
 
     // ==================== CHECKLIST ====================
     const CHECKLIST_ITEMS = [
@@ -1491,8 +1513,8 @@
 
       // Problem statement
       document.getElementById('d1-problem-text').innerHTML = `
-        <div class="math">Cho mạch Hình 1 với: <strong>e₁(t) = ${p.e1}√2 cos(${p.w}t${fmtAngle(p.p1)}) V</strong>; &nbsp; <strong>e₂(t) = ${p.e2}√2 cos(${p.w}t${fmtAngle(p.p2)}) V</strong>;</div>
-        <div class="math">Z₁ = ${fmtZ(p.r1, p.x1)} Ω; &nbsp; Z₂ = ${fmtZ(p.r2, p.x2)} Ω; &nbsp; Z₃ = ${fmtZ(p.r3, p.x3)} Ω.</div>
+        <div>Cho mạch Hình 1 với: $e_1(t) = ${p.e1}\\sqrt{2}\\cos(${p.w}t${fmtAngle(p.p1)})$ V; &nbsp; $e_2(t) = ${p.e2}\\sqrt{2}\\cos(${p.w}t${fmtAngle(p.p2)})$ V;</div>
+        <div>$Z_1 = ${fmtZ(p.r1, p.x1)}\\,\\Omega;\\; Z_2 = ${fmtZ(p.r2, p.x2)}\\,\\Omega;\\; Z_3 = ${fmtZ(p.r3, p.x3)}\\,\\Omega.$</div>
         <div class="text-[var(--muted-foreground)] pt-1">Yêu cầu: a) Biểu diễn nguồn phức hiệu dụng; b) Tính İ₁, İ₂, İ₃; c) Tính U̇<sub>ab</sub>; d) Viết i₁(t), i₂(t), i₃(t) và tính công suất tác dụng P.</div>
       `;
 
@@ -1503,8 +1525,8 @@
       steps.push({
         title: 'Bước 1 — Đổi hai nguồn về dạng phức hiệu dụng',
         html: `
-          <div class="math">Ė₁ = (${p.e1}√2 / √2)∠${p.p1}° = ${p.e1}∠${p.p1}° = <strong>${fmtC(res.E1)} V</strong></div>
-          <div class="math">Ė₂ = (${p.e2}√2 / √2)∠${p.p2}° = ${p.e2}∠${p.p2}° = <strong>${fmtC(res.E2)} V</strong></div>
+          <div>$\\dot{E}_1 = \\frac{${p.e1}\\sqrt{2}}{\\sqrt{2}}\\angle ${p.p1}^\\circ = ${p.e1}\\angle ${p.p1}^\\circ = ${fmtC(res.E1)}\\text{ V}$</div>
+          <div>$\\dot{E}_2 = \\frac{${p.e2}\\sqrt{2}}{\\sqrt{2}}\\angle ${p.p2}^\\circ = ${p.e2}\\angle ${p.p2}^\\circ = ${fmtC(res.E2)}\\text{ V}$</div>
         `
       });
 
@@ -1542,7 +1564,7 @@
         steps.push({
           title: 'Bước 3 — Thay vào KCL tại nút a để tính thẳng U̇ab',
           html: `
-            <div class="math">U̇<sub>ab</sub> = (Ė₁/Z₁ + Ė₂/Z₂) / (1/Z₁ + 1/Z₂ + 1/Z₃) = <strong>${fmtC(res.Uab)} V</strong></div>
+            <div>$$\\dot{U}_{ab} = \\frac{\\dot{E}_1/Z_1 + \\dot{E}_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_3} = ${fmtC(res.Uab)}\\text{ V}$$</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-1">Mẹo: Phương pháp này bấm 1 dòng duy nhất trên Casio fx-580VN X và lưu vào biến A.</div>
           `
         });
@@ -1564,10 +1586,10 @@
       steps.push({
         title: `Bước ${steps.length + 1} — Biểu thức tức thời & Công suất tác dụng P`,
         html: `
-          <div class="math">i₁(t) = <strong>${fmt(im1)} cos(${p.w}t${fmtAngle(C.argDeg(res.I1))}) A</strong></div>
-          <div class="math">i₂(t) = <strong>${fmt(im2)} cos(${p.w}t${fmtAngle(C.argDeg(res.I2))}) A</strong></div>
-          <div class="math">i₃(t) = <strong>${fmt(im3)} cos(${p.w}t${fmtAngle(C.argDeg(res.I3))}) A</strong></div>
-          <div class="math pt-1">P = ${pTerms.join(' + ')} = <strong>${fmt(res.P)} W</strong></div>
+          <div>$i_1(t) = ${fmt(im1)}\\cos(${p.w}t${fmtAngle(C.argDeg(res.I1))})\\text{ A}$</div>
+          <div>$i_2(t) = ${fmt(im2)}\\cos(${p.w}t${fmtAngle(C.argDeg(res.I2))})\\text{ A}$</div>
+          <div>$i_3(t) = ${fmt(im3)}\\cos(${p.w}t${fmtAngle(C.argDeg(res.I3))})\\text{ A}$</div>
+          <div class="pt-1">$$P = ${pTerms.join(' + ').replace(/\|İ₁\|²/g, '|\\dot{I}_1|^2').replace(/\|İ₂\|²/g, '|\\dot{I}_2|^2').replace(/\|İ₃\|²/g, '|\\dot{I}_3|^2')} = ${fmt(res.P)}\\text{ W}$$</div>
         `
       });
 
@@ -1580,6 +1602,7 @@
       `).join('');
 
       document.getElementById('d1-toggle-btn').textContent = d1VisibleSteps >= steps.length ? 'Ẩn lời giải' : 'Hiện toàn bộ';
+      renderMath(document.getElementById('tab-dang1'));
       drawD1Phasor(res);
     }
 
@@ -1793,6 +1816,7 @@
 
       drawD2Svg(d2Last);
       renderD2Steps(d2Last);
+      renderMath(document.getElementById('tab-dang2'));
       drawD2Chart();
     }
 
@@ -1927,8 +1951,7 @@
             title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
             html: `
               <div class="math">Ở xác lập DC, tụ C hở mạch → <strong>i<sub>C</sub>(0⁻) = 0 A</strong>.</div>
-              <div class="math">KCL tại nút trên tụ: [u<sub>C</sub>(0⁻) − ${d.E1}]/${d.R1} + [u<sub>C</sub>(0⁻) − ${d.E2}]/${d.R2} = 0</div>
-              <div class="math">⇒ <strong>u<sub>C</sub>(0⁻) = u<sub>C</sub>(0⁺) = ${fmt(d.u0, 4)} V</strong>.</div>
+              <div>$$\\frac{u_C(0^-) - ${d.E1}}{${d.R1}} + \\frac{u_C(0^-) - ${d.E2}}{${d.R2}} = 0 \\implies u_C(0^-) = u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$$</div>
             `
           },
           {
@@ -1940,16 +1963,14 @@
           {
             title: 'Bước 4 — Viết KVL trong miền s',
             html: `
-              <div class="math">${d.E1}/s = ${d.R1}·I<sub>C</sub>(s) + (${invC}/s)·I<sub>C</sub>(s) + ${fmt(d.u0, 4)}/s</div>
-              <div class="math">⇒ I<sub>C</sub>(s) = <strong>${fmt(d.i0p, 4)} / (s + ${fmt(d.alpha, 4)})</strong></div>
-              <div class="math">⇒ U<sub>C</sub>(s) = ${d.E1}/s − ${d.R1}·I<sub>C</sub>(s) = <strong>${d.E1}/s ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)} / (s + ${fmt(d.alpha, 4)})</strong></div>
+              <div>$$\\frac{${d.E1}}{s} = ${d.R1}I_C(s) + \\frac{${invC}}{s}I_C(s) + \\frac{${fmt(d.u0, 4)}}{s} \\implies I_C(s) = \\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+              <div>$$U_C(s) = \\frac{${d.E1}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
             `
           },
           {
             title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
             html: `
-              <div class="math"><strong>u<sub>C</sub>(t) = ${d.uInf} ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (V)</strong>, &nbsp; t ≥ 0</div>
-              <div class="math"><strong>i<sub>C</sub>(t) = ${fmt(d.i0p, 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (A)</strong></div>
+              <div>$$u_C(t) = ${d.uInf} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad i_C(t) = ${fmt(d.i0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad t \\ge 0$$</div>
               <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = R₁C = ${fmt(d.tau * 1000, 3)} ms; &nbsp; u<sub>C</sub>(0⁺) = ${fmt(d.u0, 4)} V (khớp); &nbsp; u<sub>C</sub>(∞) = ${d.uInf} V (khớp).</div>
             `
           }
@@ -1962,8 +1983,7 @@
             title: 'Bước 1 — Điều kiện đầu trước chuyển mạch (t = 0⁻, K đóng)',
             html: `
               <div class="math">Ở xác lập DC, cuộn cảm L ngắn mạch → <strong>u<sub>L</sub>(0⁻) = 0 V</strong>.</div>
-              <div class="math">Dòng qua cuộn cảm: i<sub>L</sub>(0⁻) = ${d.E1}/${d.R1} + ${d.E2}/${d.R2} = <strong>${fmt(d.i0, 4)} A</strong>.</div>
-              <div class="math">⇒ <strong>i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻) = ${fmt(d.i0, 4)} A</strong>.</div>
+              <div>$$i_L(0^+) = i_L(0^-) = \\frac{${d.E1}}{${d.R1}} + \\frac{${d.E2}}{${d.R2}} = ${fmt(d.i0, 4)}\\text{ A}$$</div>
             `
           },
           {
@@ -1975,15 +1995,13 @@
           {
             title: 'Bước 4 — Viết KVL trong miền s',
             html: `
-              <div class="math">${d.E1}/s + ${fmt(Li0, 4)} = (${d.R1} + ${d.L}s)·I<sub>L</sub>(s)</div>
-              <div class="math">⇒ I<sub>L</sub>(s) = (${fmt(d.i0, 4)}s + ${fmt(d.E1 / d.L, 4)}) / [s(s + ${fmt(d.alpha, 4)})] = <strong>${fmt(d.iInf, 4)}/s ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}/(s + ${fmt(d.alpha, 4)})</strong></div>
+              <div>$$\\frac{${d.E1}}{s} + ${fmt(Li0, 4)} = (${d.R1} + ${d.L}s)I_L(s) \\implies I_L(s) = \\frac{${fmt(d.iInf, 4)}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
             `
           },
           {
             title: 'Bước 5 & 6 — Biến đổi Laplace ngược & Kiểm tra',
             html: `
-              <div class="math"><strong>i<sub>L</sub>(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '−'} ${fmt(Math.abs(diff), 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (A)</strong>, &nbsp; t ≥ 0</div>
-              <div class="math"><strong>u<sub>L</sub>(t) = L·di<sub>L</sub>/dt = ${fmt(d.u0p, 4)}·e<sup>−${fmt(d.alpha, 4)}t</sup> (V)</strong></div>
+              <div>$$i_L(t) = ${fmt(d.iInf, 4)} ${diff >= 0 ? '+' : '-'} ${fmt(Math.abs(diff), 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (A)}, \\quad u_L(t) = ${fmt(d.u0p, 4)}\\,e^{-${fmt(d.alpha, 4)}t}\\text{ (V)}, \\quad t \\ge 0$$</div>
               <div class="text-xs text-[var(--muted-foreground)] pt-1">Kiểm tra: τ = L/R₁ = ${fmt(d.tau * 1000, 3)} ms; &nbsp; i<sub>L</sub>(0⁺) = ${fmt(d.i0, 4)} A (khớp); &nbsp; i<sub>L</sub>(∞) = ${fmt(d.iInf, 4)} A (khớp).</div>
             `
           }
@@ -2213,8 +2231,8 @@
       document.getElementById('d3-steps').innerHTML = `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
           <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 1 — Ma trận truyền đạt của một tầng (Z = ${Zstr}, Y = ${Ystr})</div>
-          <div class="math text-xs sm:text-sm">
-            A<sub>1 tầng</sub> = <span class="matrix"><span>1</span><span>Z</span><span>0</span><span>1</span></span> · <span class="matrix"><span>1</span><span>0</span><span>Y</span><span>1</span></span> = <span class="matrix"><span>1 + ZY</span><span>Z</span><span>Y</span><span>1</span></span>
+          <div class="text-xs sm:text-sm">
+            $$\\mathbf{A}_{1\\text{ tầng}} = \\begin{bmatrix} 1 & Z \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 0 \\\\ Y & 1 \\end{bmatrix} = \\begin{bmatrix} 1 + ZY & Z \\\\ Y & 1 \\end{bmatrix}$$
           </div>
         </div>
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
@@ -2237,6 +2255,7 @@
         </div>
       `;
 
+      renderMath(document.getElementById('tab-dang3'));
       drawD3Chart();
     }
 
@@ -2495,7 +2514,8 @@
 
       const a3 = document.getElementById('m-q3-ans');
       a3.classList.remove('hidden');
-      a3.innerHTML = `<strong>Đáp án chuẩn Câu 3:</strong> |Kᵤ(0)| = <strong>${fmt(q3.ku0, 4)}</strong>; |Kᵤ(1)| = <strong>${fmt(q3.ku1, 4)}</strong>.`;
+      a3.innerHTML = `<strong>Đáp án chuẩn Câu 3:</strong> $|K_u(0)| = ${fmt(q3.ku0, 4)}$; $|K_u(1)| = ${fmt(q3.ku1, 4)}$.`;
+      renderMath(document.getElementById('exam-mock-panel'));
     }
 
     // ==================== THEME & RESIZE SYNC ====================
