@@ -835,7 +835,11 @@
                 <div class="space-y-1.5">
                   <p>• <strong>Hệ phương trình truyền đạt ($I_1, I_2$ hướng vào mạng):</strong> $U_1 = AU_2 - BI_2$; &nbsp; $I_1 = CU_2 - DI_2$.</p>
                   <p>• <strong>Ma trận phần tử cơ bản:</strong> Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$; &nbsp; Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$.</p>
-                  <p>• <strong>Ghép dây chuyền:</strong> Nhân các ma trận thành phần theo đúng thứ tự từ cửa vào đến cửa ra: $\mathbf{A} = \mathbf{A}_1 \cdot \mathbf{A}_2 \cdots \mathbf{A}_n$.</p>
+                  <p>• <strong>Ghép dây chuyền:</strong> Nhân các ma trận theo thứ tự từ cửa vào đến cửa ra: $\mathbf{A} = \mathbf{A}_1 \cdot \mathbf{A}_2 \cdots \mathbf{A}_n$.</p>
+                  <p>• <strong>Nhân nhanh 2 tầng giống nhau ($\mathbf{A} = \mathbf{A}_1^2$):</strong></p>
+                  <p class="pl-3">— Tổng quát $\mathbf{A}_1 = \begin{bmatrix}a & b\\ c & d\end{bmatrix} \Rightarrow \mathbf{A}_1^2 = \begin{bmatrix}a^2 + bc & b(a + d)\\ c(a + d) & bc + d^2\end{bmatrix}$.</p>
+                  <p class="pl-3">— Tầng $Z$ nối tiếp + $Y$ song song ($\mathbf{A}_1 = \begin{bmatrix}1+ZY & Z\\ Y & 1\end{bmatrix}$):<br/>
+                    $A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$.</p>
                 </div>
                 <div class="space-y-1.5">
                   <p>• <strong>Điều kiện mạng tương hỗ:</strong> $\det(\mathbf{A}) = AD - BC = 1$.</p>
