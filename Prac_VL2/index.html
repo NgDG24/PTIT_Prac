@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prac_VL2 — Ôn thi cuối kỳ Vật lý 2 (Trắc nghiệm &amp; Tự luận)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --error: #dc2626;
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #161f33;
+      --border: #263248;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #34d399;
+      --error: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.55;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .katex-display { margin: 0.45em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .katex { font-size: 1.02em; }
+    .tab-btn[aria-selected="true"], .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .step-card { border-left: 3px solid var(--primary); }
+    input[type="number"], select {
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.875rem;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-card { border: 1px solid #333 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
+          VL2
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Prac_VL2 — Ôn thi cuối kỳ Vật lý 2</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">10 Chương (Quang học sóng &amp; Vật lý hiện đại) · Trắc nghiệm + Tự luận</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="../" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">← PTIT_Prac</a>
+        <button id="vl2-theme-btn" onclick="toggleTheme()" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" title="Đổi giao diện sáng/tối">🌙</button>
+        <div class="text-right hidden sm:block">
+          <div class="text-xs text-[var(--muted-foreground)]">Tiến độ ôn tập</div>
+          <div id="vl2-progress-text" class="text-xs font-semibold mono">0 / 10 chương</div>
+        </div>
+      </div>
+    </div>
+    <!-- Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">Tổng quan</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">Học lý thuyết (10 Ch.)</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="mcq" aria-selected="false">Trắc nghiệm (30 câu)</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="essay" aria-selected="false">Tự luận (10 bài)</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">Thi thử 90p &amp; Công thức</button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- ==================== TAB 0: OVERVIEW ==================== -->
+    <section id="tab-overview" class="space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Phần 1 · Chương 1 – 5</div>
+            <h2 class="text-base font-bold mb-1">Dao động, Sóng &amp; Quang học sóng</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Dao động &amp; Doppler, Giao thoa (Young, bản mỏng, Newton), Nhiễu xạ (1 khe, cách tử, Bragg), Tán sắc và Phân cực (Malus, Brewster).</p>
+          </div>
+          <button onclick="openTheory(1)" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Học Chương 1–5 →</button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Phần 2 · Chương 6 – 10</div>
+            <h2 class="text-base font-bold mb-1">Vật lý hiện đại &amp; Chất rắn</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Tương đối hẹp Einstein, Bức xạ nhiệt, Quang điện &amp; Compton, Sóng de Broglie, Giếng thế 1D, Nguyên tử Bohr, Fermi–Dirac &amp; Bán dẫn.</p>
+          </div>
+          <button onclick="openTheory(6)" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Học Chương 6–10 →</button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Đề thi kết hợp · 90 phút</div>
+            <h2 class="text-base font-bold mb-1">Trắc nghiệm (5đ) + Tự luận (5đ)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Luyện đề thi thử tự động rút 10 câu trắc nghiệm + 2 bài tự luận (1 bài Quang học, 1 bài VL Hiện đại), chấm điểm trực tiếp.</p>
+          </div>
+          <button onclick="switchTab('exam')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Làm đề thi thử 90 phút →</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <!-- 10-chapter checklist -->
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Checklist ôn tập 10 chương (theo giáo trình PTIT)</h2>
+            <button onclick="resetProgress()" class="text-xs text-[var(--muted-foreground)] underline cursor-pointer">Đặt lại</button>
+          </div>
+          <div id="vl2-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Physical Constants -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-bold">Bảng hằng số vật lý hay dùng</h2>
+          <div id="vl2-constants-box" class="space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: THEORY ==================== -->
+    <section id="tab-theory" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)]">Chọn chương cần ôn:</div>
+        <div id="theory-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="theory-content" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: MCQ ==================== -->
+    <section id="tab-mcq" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="text-[var(--muted-foreground)]">Lọc chương:</label>
+          <select id="mcq-filter" onchange="renderMcqList()" class="text-xs">
+            <option value="all">Tất cả 10 chương (30 câu)</option>
+            <option value="p1">Phần 1: Chương 1–5 (15 câu)</option>
+            <option value="p2">Phần 2: Chương 6–10 (15 câu)</option>
+            <option value="1">Chương 1 · Dao động &amp; Sóng</option>
+            <option value="2">Chương 2 · Giao thoa ánh sáng</option>
+            <option value="3">Chương 3 · Nhiễu xạ ánh sáng</option>
+            <option value="4">Chương 4 · Tán sắc &amp; Hấp thụ</option>
+            <option value="5">Chương 5 · Phân cực ánh sáng</option>
+            <option value="6">Chương 6 · Tương đối hẹp</option>
+            <option value="7">Chương 7 · Quang học lượng tử</option>
+            <option value="8">Chương 8 · Cơ học lượng tử</option>
+            <option value="9">Chương 9 · Nguyên tử &amp; Thống kê</option>
+            <option value="10">Chương 10 · Chất rắn &amp; Bán dẫn</option>
+          </select>
+          <button onclick="shuffleMcq()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer font-medium">🔀 Xáo trộn</button>
+          <button onclick="resetMcqAnswers()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Làm lại</button>
+        </div>
+        <div id="mcq-score-bar" class="text-xs font-semibold mono text-[var(--primary)]">Đã làm: 0 / 30 · Đúng: 0</div>
+      </div>
+      <div id="mcq-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ESSAY ==================== -->
+    <section id="tab-essay" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-es-filter="all" data-active="true" onclick="setEssayFilter('all')">Tất cả (10 bài)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-es-filter="1" data-active="false" onclick="setEssayFilter('1')">Phần 1 · Quang &amp; Sóng (5 bài)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-es-filter="2" data-active="false" onclick="setEssayFilter('2')">Phần 2 · VL Hiện đại (5 bài)</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Tự giải ra giấy, nhập đáp số để kiểm tra rồi mở lời giải chi tiết.</span>
+      </div>
+      <div id="essay-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: MOCK EXAM & FORMULA SHEET ==================== -->
+    <section id="tab-exam" class="hidden space-y-4">
+      <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button id="ex-btn-mock" onclick="setExamSub('mock')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">⏱️ Thi thử 90 phút (TN + TL)</button>
+          <button id="ex-btn-sheet" onclick="setExamSub('sheet')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📄 Tổng hợp công thức 10 Chương</button>
+        </div>
+        <div id="ex-timer-box" class="flex items-center gap-2">
+          <span id="ex-timer" class="mono text-base font-bold px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">90:00</span>
+          <button id="ex-timer-btn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Bắt đầu</button>
+          <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">Đặt lại</button>
+          <button onclick="generateMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">🎲 Đề mới</button>
+        </div>
+        <div id="ex-print-box" class="hidden">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🖨️ In / Lưu PDF</button>
+        </div>
+      </div>
+
+      <!-- Mock Exam Panel -->
+      <div id="ex-mock-panel" class="space-y-4">
+        <div id="ex-mock-content" class="space-y-4"></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold">Nộp bài &amp; Chấm điểm (Thang 10)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Phần I Trắc nghiệm: 10 câu × 0,5đ = 5đ · Phần II Tự luận: 2 bài × 2,5đ = 5đ.</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="ex-score" class="mono text-sm font-bold"></span>
+            <button onclick="gradeMockExam()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Chấm điểm &amp; Xem đáp án</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formula Sheet Panel -->
+      <div id="ex-sheet-panel" class="hidden space-y-4">
+        <div id="ex-sheet-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    // ==================== MATH & THEME ====================
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    function renderAllMath() { renderMath(document.body); }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ptit_prac_theme', t);
+      document.getElementById('vl2-theme-btn').textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem('ptit_prac_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      document.querySelectorAll('[role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
+      ['overview', 'theory', 'mcq', 'essay', 'exam'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+      });
+      renderMath(document.getElementById('tab-' + tab));
+    }
+    document.querySelectorAll('[role="tab"]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // ==================== OVERVIEW & PROGRESS ====================
+    let vl2Prog = JSON.parse(localStorage.getItem('prac_vl2_progress') || '{}');
+    function renderOverview() {
+      let done = 0;
+      document.getElementById('vl2-checklist').innerHTML = VL2_CHAPTERS.map(ch => {
+        const ck = !!vl2Prog['ch' + ch.id];
+        if (ck) done++;
+        return `
+          <div class="flex items-start justify-between gap-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <label class="flex items-start gap-2 cursor-pointer select-none flex-1">
+              <input type="checkbox" ${ck ? 'checked' : ''} onchange="toggleChProg(${ch.id})" class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
+              <span class="text-xs ${ck ? 'line-through text-[var(--muted-foreground)]' : 'font-medium'}">${ch.title}</span>
+            </label>
+            <button onclick="openTheory(${ch.id})" class="text-xs text-[var(--primary)] shrink-0 cursor-pointer">Học →</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('vl2-progress-text').textContent = `${done} / 10 chương`;
+
+      document.getElementById('vl2-constants-box').innerHTML = VL2_CONSTANTS.map(c => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div><span class="font-semibold">${c.sym}</span> <span class="text-[var(--muted-foreground)]">— ${c.name}</span></div>
+          <div class="mono font-semibold shrink-0">${c.val}</div>
+        </div>
+      `).join('');
+      renderMath(document.getElementById('tab-overview'));
+    }
+    function toggleChProg(id) {
+      vl2Prog['ch' + id] = !vl2Prog['ch' + id];
+      localStorage.setItem('prac_vl2_progress', JSON.stringify(vl2Prog));
+      renderOverview();
+    }
+    function resetProgress() {
+      vl2Prog = {};
+      localStorage.setItem('prac_vl2_progress', '{}');
+      renderOverview();
+    }
+
+    // ==================== THEORY ====================
+    let curTheoryCh = 1;
+    function openTheory(id) {
+      curTheoryCh = id;
+      switchTab('theory');
+      renderTheory();
+    }
+    function renderTheory() {
+      document.getElementById('theory-pills').innerHTML = VL2_CHAPTERS.map(ch => `
+        <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="${ch.id === curTheoryCh}" onclick="curTheoryCh=${ch.id};renderTheory()">Ch. ${ch.id}</button>
+      `).join('');
+      const ch = VL2_CHAPTERS.find(c => c.id === curTheoryCh);
+      document.getElementById('theory-content').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <h2 class="text-base font-bold text-[var(--primary)]">${ch.title}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">${ch.short}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="document.getElementById('mcq-filter').value='${ch.id}';switchTab('mcq');renderMcqList()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Luyện trắc nghiệm Ch. ${ch.id} →</button>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold">Kiến thức trọng tâm</h3>
+            ${ch.concepts.map(c => `<div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">${c}</div>`).join('')}
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold">Công thức cần nhớ</h3>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              ${ch.formulas.map(f => `<div>${f}</div>`).join('')}
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 border-[var(--primary)] text-xs sm:text-sm">
+            <strong>💡 Mẹo &amp; Bẫy hay gặp:</strong> ${ch.tips}
+          </div>
+        </div>
+      `;
+      renderMath(document.getElementById('theory-content'));
+    }
+
+    // ==================== MCQ PRACTICE ====================
+    let mcqOrder = VL2_MCQ.map((_, i) => i);
+    let mcqChosen = {};
+    function shuffleMcq() {
+      for (let i = mcqOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mcqOrder[i], mcqOrder[j]] = [mcqOrder[j], mcqOrder[i]];
+      }
+      renderMcqList();
+    }
+    function resetMcqAnswers() {
+      mcqChosen = {};
+      renderMcqList();
+    }
+    function renderMcqList() {
+      const f = document.getElementById('mcq-filter').value;
+      const filtered = mcqOrder.filter(idx => {
+        const ch = VL2_MCQ[idx].ch;
+        if (f === 'all') return true;
+        if (f === 'p1') return ch <= 5;
+        if (f === 'p2') return ch >= 6;
+        return ch === +f;
+      });
+      let answered = 0, correct = 0;
+      filtered.forEach(idx => {
+        if (mcqChosen[idx] !== undefined) {
+          answered++;
+          if (mcqChosen[idx] === VL2_MCQ[idx].ans) correct++;
+        }
+      });
+      document.getElementById('mcq-score-bar').textContent = `Đã làm: ${answered} / ${filtered.length} · Đúng: ${correct}`;
+
+      document.getElementById('mcq-list').innerHTML = filtered.map((idx, pos) => {
+        const item = VL2_MCQ[idx];
+        const sel = mcqChosen[idx];
+        const letters = ['A', 'B', 'C', 'D'];
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-semibold"><span class="text-[var(--primary)]">Câu ${pos + 1}:</span> ${item.q}</div>
+              <span class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] shrink-0">Ch. ${item.ch}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((op, oi) => {
+                let border = 'var(--border)';
+                if (sel !== undefined) {
+                  if (oi === item.ans) border = 'var(--success)';
+                  else if (oi === sel) border = 'var(--error)';
+                }
+                return `<button onclick="chooseMcq(${idx}, ${oi})" style="border-color:${border}" class="text-left p-2.5 rounded-lg border bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-xs sm:text-sm"><strong>${letters[oi]}.</strong> ${op}</button>`;
+              }).join('')}
+            </div>
+            ${sel !== undefined ? `
+              <div class="text-xs p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]" style="color:${sel === item.ans ? 'var(--success)' : 'var(--error)'}">
+                <strong>${sel === item.ans ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${letters[item.ans]}).`}</strong> <span class="text-[var(--foreground)]">${item.exp}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      renderMath(document.getElementById('mcq-list'));
+    }
+    function chooseMcq(idx, oi) {
+      mcqChosen[idx] = oi;
+      renderMcqList();
+    }
+
+    // ==================== ESSAY PRACTICE ====================
+    let essayFilter = 'all';
+    function setEssayFilter(f) {
+      essayFilter = f;
+      document.querySelectorAll('[data-es-filter]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-es-filter') === f ? 'true' : 'false'));
+      renderEssayList();
+    }
+    function renderEssayList() {
+      const items = VL2_ESSAYS.filter(e => essayFilter === 'all' || String(e.part) === essayFilter);
+      document.getElementById('essay-list').innerHTML = items.map(e => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--primary)]">${e.title}</h3>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Phần ${e.part} · Ch. ${e.ch}</span>
+          </div>
+          <div class="text-xs sm:text-sm p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">${e.problem}</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="text-[var(--muted-foreground)]">${e.checkLabel}</label>
+            <input id="es-in-${e.id}" type="number" step="any" placeholder="Nhập số..." class="!w-36" />
+            <button onclick="checkEssay('${e.id}')" class="px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Kiểm tra</button>
+            <button onclick="toggleEssaySol('${e.id}')" id="es-btn-${e.id}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Hiện lời giải tự luận</button>
+            <span id="es-fb-${e.id}" class="font-medium"></span>
+          </div>
+          <div id="es-sol-${e.id}" class="hidden space-y-2 pt-2 border-t border-[var(--border)]">
+            ${e.steps.map(s => `<div class="step-card p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm">${s}</div>`).join('')}
+            <div class="text-xs text-[var(--muted-foreground)]">💡 <strong>Lưu ý:</strong> ${e.note}</div>
+          </div>
+        </div>
+      `).join('');
+      renderMath(document.getElementById('essay-list'));
+    }
+    function checkEssay(id) {
+      const e = VL2_ESSAYS.find(x => x.id === id);
+      const val = parseFloat(document.getElementById('es-in-' + id).value);
+      const fb = document.getElementById('es-fb-' + id);
+      if (isNaN(val)) { fb.style.color = 'var(--muted-foreground)'; fb.textContent = 'Nhập một giá trị số.'; return; }
+      if (Math.abs(val - e.ans) <= e.tol) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = `✓ Chính xác (đáp án: ${e.ans} ${e.unit})!`;
+      } else {
+        fb.style.color = 'var(--error)';
+        fb.textContent = `✗ Chưa khớp (bạn nhập ${val}). Mở lời giải để xem lại bước tính.`;
+      }
+    }
+    function toggleEssaySol(id) {
+      const el = document.getElementById('es-sol-' + id);
+      const btn = document.getElementById('es-btn-' + id);
+      el.classList.toggle('hidden');
+      btn.textContent = el.classList.contains('hidden') ? 'Hiện lời giải tự luận' : 'Ẩn lời giải';
+      if (!el.classList.contains('hidden')) renderMath(el);
+    }
+
+    // ==================== MOCK EXAM & FORMULA SHEET ====================
+    let timerSec = 90 * 60, timerId = null, mockData = null;
+    function setExamSub(sub) {
+      document.getElementById('ex-btn-mock').setAttribute('data-active', sub === 'mock' ? 'true' : 'false');
+      document.getElementById('ex-btn-sheet').setAttribute('data-active', sub === 'sheet' ? 'true' : 'false');
+      document.getElementById('ex-mock-panel').classList.toggle('hidden', sub !== 'mock');
+      document.getElementById('ex-sheet-panel').classList.toggle('hidden', sub !== 'sheet');
+      document.getElementById('ex-timer-box').classList.toggle('hidden', sub !== 'mock');
+      document.getElementById('ex-print-box').classList.toggle('hidden', sub !== 'sheet');
+      if (sub === 'sheet') renderFormulaSheet();
+    }
+    function updateTimer() {
+      const m = Math.floor(timerSec / 60), s = timerSec % 60;
+      document.getElementById('ex-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('ex-timer-btn');
+      if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = 'Tiếp tục'; }
+      else {
+        timerId = setInterval(() => {
+          if (timerSec > 0) { timerSec--; updateTimer(); }
+          else { clearInterval(timerId); timerId = null; btn.textContent = 'Hết giờ'; }
+        }, 1000);
+        btn.textContent = 'Tạm dừng';
+      }
+    }
+    function resetTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      timerSec = 90 * 60; updateTimer();
+      document.getElementById('ex-timer-btn').textContent = 'Bắt đầu';
+    }
+
+    function pickRandom(arr, n) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, n);
+    }
+
+    function generateMockExam() {
+      const p1Mcq = pickRandom(VL2_MCQ.filter(q => q.ch <= 5), 5);
+      const p2Mcq = pickRandom(VL2_MCQ.filter(q => q.ch >= 6), 5);
+      const mcqs = [...p1Mcq, ...p2Mcq];
+      const e1 = pickRandom(VL2_ESSAYS.filter(e => e.part === 1), 1)[0];
+      const e2 = pickRandom(VL2_ESSAYS.filter(e => e.part === 2), 1)[0];
+      mockData = { mcqs, essays: [e1, e2], mcqSel: {} };
+      document.getElementById('ex-score').textContent = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('ex-mock-content').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--primary)]">Phần I — Trắc nghiệm (10 câu · 5 điểm)</h3>
+          ${mcqs.map((q, i) => `
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+              <div class="font-semibold">Câu ${i + 1} (Ch. ${q.ch}): ${q.q}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${q.opts.map((op, oi) => `
+                  <label class="flex items-start gap-2 p-2 rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer text-xs">
+                    <input type="radio" name="mk-q-${i}" value="${oi}" onchange="mockData.mcqSel[${i}]=${oi}" class="mt-0.5 accent-[var(--primary)]" />
+                    <span><strong>${letters[oi]}.</strong> ${op}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div id="mk-fb-${i}" class="hidden text-xs pt-1"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--primary)]">Phần II — Tự luận (2 bài · 5 điểm)</h3>
+          ${[e1, e2].map((e, i) => `
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs sm:text-sm">
+              <div class="font-bold">Bài ${i + 1} (2,5 điểm) — ${e.title}</div>
+              <div>${e.problem}</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="text-[var(--muted-foreground)]">${e.checkLabel}</label>
+                <input id="mk-es-${i}" type="number" step="any" placeholder="Nhập đáp số..." class="!w-40" />
+              </div>
+              <div id="mk-es-ans-${i}" class="hidden space-y-1.5 pt-2 border-t border-[var(--border)] text-xs"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      renderMath(document.getElementById('ex-mock-content'));
+    }
+
+    function gradeMockExam() {
+      if (!mockData) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      let score = 0;
+      mockData.mcqs.forEach((q, i) => {
+        const sel = mockData.mcqSel[i];
+        const fb = document.getElementById('mk-fb-' + i);
+        fb.classList.remove('hidden');
+        if (sel === q.ans) {
+          score += 0.5;
+          fb.style.color = 'var(--success)';
+          fb.innerHTML = `✓ Đúng (+0,5đ). ${q.exp}`;
+        } else {
+          fb.style.color = 'var(--error)';
+          fb.innerHTML = `✗ Sai (Đáp án đúng: ${letters[q.ans]}). ${q.exp}`;
+        }
+      });
+      mockData.essays.forEach((e, i) => {
+        const val = parseFloat(document.getElementById('mk-es-' + i).value);
+        const ansBox = document.getElementById('mk-es-ans-' + i);
+        ansBox.classList.remove('hidden');
+        const ok = !isNaN(val) && Math.abs(val - e.ans) <= e.tol;
+        if (ok) score += 2.5;
+        ansBox.innerHTML = `
+          <div style="color:${ok ? 'var(--success)' : 'var(--error)'}" class="font-semibold">${ok ? '✓ Đáp số khớp (+2,5đ)!' : `✗ Chưa khớp đáp số chuẩn (${e.ans} ${e.unit}).`}</div>
+          ${e.steps.map(s => `<div class="step-card p-2 rounded bg-[var(--card)] border border-[var(--border)]">${s}</div>`).join('')}
+        `;
+      });
+      document.getElementById('ex-score').textContent = `Tổng điểm: ${score.toFixed(1)} / 10`;
+      renderMath(document.getElementById('ex-mock-content'));
+    }
+
+    function renderFormulaSheet() {
+      document.getElementById('ex-sheet-grid').innerHTML = VL2_CHAPTERS.map(ch => `
+        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+          <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">${ch.title}</h3>
+          ${ch.formulas.map(f => `<div>${f}</div>`).join('')}
+        </div>
+      `).join('');
+      renderMath(document.getElementById('ex-sheet-grid'));
+    }
+
+    // ==================== INIT ====================
+    renderOverview();
+    renderTheory();
+    renderMcqList();
+    renderEssayList();
+    generateMockExam();
+  </script>
+</body>
+</html>
