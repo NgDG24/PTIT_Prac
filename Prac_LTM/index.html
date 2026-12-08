@@ -467,6 +467,24 @@
             </div>
             <button onclick="switchTab('dang3')" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Thực hành ngay Dạng 3 →</button>
           </div>
+
+          <div class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="text-sm font-bold text-[var(--primary)]">5. Bảng công thức các dạng mạng 4 cực cơ bản ($\Gamma$, $T$, $\Pi$) &amp; Hàm truyền</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+                <div>• <strong>Mạng hình $\Gamma$ thuận</strong> ($Z$ nối tiếp, $Y$ song song): $\mathbf{A} = \begin{bmatrix}1 + ZY & Z\\ Y & 1\end{bmatrix}$</div>
+                <div>• <strong>Mạng hình $\Gamma$ ngược</strong> ($Y$ song song, $Z$ nối tiếp): $\mathbf{A} = \begin{bmatrix}1 & Z\\ Y & 1 + ZY\end{bmatrix}$</div>
+                <div>• <strong>Mạng hình $T$</strong> ($Z_1$ – $Y$ – $Z_2$): $\mathbf{A} = \begin{bmatrix}1 + Z_1Y & Z_1 + Z_2 + Z_1Z_2Y\\ Y & 1 + Z_2Y\end{bmatrix}$</div>
+                <div>• <strong>Mạng hình $\Pi$</strong> ($Y_1$ – $Z$ – $Y_2$): $\mathbf{A} = \begin{bmatrix}1 + ZY_2 & Z\\ Y_1 + Y_2 + ZY_1Y_2 & 1 + ZY_1\end{bmatrix}$</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+                <div>• <strong>Mạng đối xứng</strong> (cửa 1 $\leftrightarrow$ cửa 2): $A = D$; &nbsp; <strong>Tương hỗ:</strong> $AD - BC = 1$.</div>
+                <div>• <strong>Hàm truyền áp:</strong> Hở mạch $K_u = \frac{1}{A}$; Có tải $Z_t$: $K_u = \frac{Z_t}{AZ_t + B}$.</div>
+                <div>• <strong>Hàm truyền dòng:</strong> Ngắn mạch $K_i = \frac{1}{D}$; Có tải $Z_t$: $K_i = \frac{1}{CZ_t + D}$.</div>
+                <div>• <strong>Tổng trở vào:</strong> $Z_{\text{vào}} = \frac{AZ_t + B}{CZ_t + D}$ (Hở mạch: $\frac{A}{C}$; Ngắn mạch: $\frac{B}{D}$).</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="quiz-ch5" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
       </div>
@@ -834,16 +852,23 @@
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="space-y-1.5">
                   <p>• <strong>Hệ phương trình truyền đạt ($I_1, I_2$ hướng vào mạng):</strong> $U_1 = AU_2 - BI_2$; &nbsp; $I_1 = CU_2 - DI_2$.</p>
-                  <p>• <strong>Ma trận phần tử cơ bản:</strong> Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$; &nbsp; Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$.</p>
-                  <p>• <strong>Ghép dây chuyền:</strong> Nhân các ma trận theo thứ tự từ cửa vào đến cửa ra: $\mathbf{A} = \mathbf{A}_1 \cdot \mathbf{A}_2 \cdots \mathbf{A}_n$.</p>
+                  <p>• <strong>Phần tử cơ bản:</strong> Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$; &nbsp; Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$.</p>
+                  <p>• <strong>Mạng hình $\Gamma$ thuận</strong> ($Z$ nối tiếp trước, $Y$ song song sau): $\begin{bmatrix}1 + ZY & Z\\ Y & 1\end{bmatrix}$.</p>
+                  <p>• <strong>Mạng hình $\Gamma$ ngược</strong> ($Y$ song song trước, $Z$ nối tiếp sau): $\begin{bmatrix}1 & Z\\ Y & 1 + ZY\end{bmatrix}$.</p>
+                  <p>• <strong>Mạng hình $T$</strong> ($Z_1$ – $Y$ – $Z_2$): $\begin{bmatrix}1 + Z_1Y & Z_1 + Z_2 + Z_1Z_2Y\\ Y & 1 + Z_2Y\end{bmatrix}$.</p>
+                  <p>• <strong>Mạng hình $\Pi$</strong> ($Y_1$ – $Z$ – $Y_2$): $\begin{bmatrix}1 + ZY_2 & Z\\ Y_1 + Y_2 + ZY_1Y_2 & 1 + ZY_1\end{bmatrix}$.</p>
                   <p>• <strong>Nhân nhanh 2 tầng giống nhau ($\mathbf{A} = \mathbf{A}_1^2$):</strong></p>
                   <p class="pl-3">— Tổng quát $\mathbf{A}_1 = \begin{bmatrix}a & b\\ c & d\end{bmatrix} \Rightarrow \mathbf{A}_1^2 = \begin{bmatrix}a^2 + bc & b(a + d)\\ c(a + d) & bc + d^2\end{bmatrix}$.</p>
-                  <p class="pl-3">— Tầng $Z$ nối tiếp + $Y$ song song ($\mathbf{A}_1 = \begin{bmatrix}1+ZY & Z\\ Y & 1\end{bmatrix}$):<br/>
-                    $A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$.</p>
+                  <p class="pl-3">— 2 tầng $\Gamma$ thuận: $A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$.</p>
                 </div>
                 <div class="space-y-1.5">
-                  <p>• <strong>Điều kiện mạng tương hỗ:</strong> $\det(\mathbf{A}) = AD - BC = 1$.</p>
-                  <p>• <strong>Hàm truyền điện áp:</strong> Cửa 2 hở mạch: $K_u = \frac{1}{A}$; &nbsp; Cửa 2 có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t}$.</p>
+                  <p>• <strong>Tính chất mạng:</strong> Tương hỗ (thụ động $R, L, C$): $\det(\mathbf{A}) = AD - BC = 1$; &nbsp; Đối xứng (cửa 1 $\leftrightarrow$ cửa 2): $A = D$.</p>
+                  <p>• <strong>Ghép 2 mạng bốn cực:</strong> Dây chuyền: $\mathbf{A} = \mathbf{A}_1\cdot\mathbf{A}_2$; &nbsp; Nối tiếp–nối tiếp: $\mathbf{Z} = \mathbf{Z}_1 + \mathbf{Z}_2$; &nbsp; Song song–song song: $\mathbf{Y} = \mathbf{Y}_1 + \mathbf{Y}_2$.</p>
+                  <p>• <strong>Hàm truyền điện áp ($K_u = U_2/U_1$):</strong></p>
+                  <p class="pl-3">— Cửa 2 hở mạch ($I_2 = 0$): $K_u = \frac{1}{A}$; &nbsp; Cửa 2 có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t} = \frac{Z_t}{AZ_t + B}$.</p>
+                  <p>• <strong>Hàm truyền dòng điện ($K_i = -I_2/I_1$):</strong></p>
+                  <p class="pl-3">— Cửa 2 ngắn mạch ($U_2 = 0$): $K_i = \frac{1}{D}$; &nbsp; Cửa 2 có tải $Z_t$: $K_i = \frac{1}{CZ_t + D}$.</p>
+                  <p>• <strong>Tổng trở vào ($Z_{\text{vào}} = U_1/I_1$):</strong> Có tải $Z_t$: $Z_{\text{vào}} = \frac{AZ_t + B}{CZ_t + D}$ (Hở mạch: $\frac{A}{C}$; Ngắn mạch: $\frac{B}{D}$).</p>
                   <p>• <strong>Biên độ &amp; Pha:</strong> $K_u = \frac{1}{a + jb} \Rightarrow |K_u| = \frac{1}{\sqrt{a^2 + b^2}}$; &nbsp; $\varphi = -\operatorname{atan2}(b, a)$ (xét góc phần tư theo dấu của $a$ và $b$).</p>
                 </div>
               </div>
