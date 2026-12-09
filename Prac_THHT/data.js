@@ -1083,6 +1083,20 @@ const CHEATSHEET_DATA = {
           • <b>Shannon:</b> $f_s \ge f_N = 2f_{\max}$ (tránh chồng phổ).<br/>
           • <b>4 bộ lọc lý tưởng:</b> LPF, HPF, BPF, BSF (không nhân quả).
         `
+      },
+      {
+        id: "a4_5b",
+        title: "5b. Công thức Phổ pha $\\arg Y(\\omega)$ &amp; Số phức",
+        html: R`
+          • <b>Quy tắc chung:</b> $\arg(AB)=\arg A+\arg B$; $\arg\!\left(\frac{A}{B}\right)=\arg A-\arg B$; $\arg(A^n)=n\arg A$; $\arg(e^{j\theta})=\theta$.<br/>
+          • <b>Số/hàm thực $R(\omega)\in\mathbb{R}$:</b> $R>0 \Rightarrow \arg R=0$; $R<0 \Rightarrow \arg R=\pm\pi$; $R=0 \Rightarrow$ <b>không xác định</b> (nhảy pha $\pm\pi$).<br/>
+          • <b>Dạng $Y(\omega)=R(\omega)e^{j\phi(\omega)}$ (vd $\text{Sa}$):</b> $\arg Y = \phi(\omega)$ nếu $R>0$; $\phi(\omega)\pm\pi$ nếu $R<0$.<br/>
+          • <b>Số phức $z=x+jy$ (4 góc phần tư):</b><br/>
+          &nbsp;&nbsp;– $x>0$: $\arctan(y/x)$ &nbsp;|&nbsp; $x=0$: $\pm\frac{\pi}{2}$ (theo dấu $y$)<br/>
+          &nbsp;&nbsp;– $x<0, y\ge 0$: $\arctan(y/x)+\pi$ &nbsp;|&nbsp; $x<0, y<0$: $\arctan(y/x)-\pi$<br/>
+          • <b>Hay gặp:</b> $\arg(j\omega)=\frac{\pi}{2}\operatorname{sgn}(\omega)$; $\arg\!\left(\frac{1}{a+j\omega}\right)=-\arctan\!\left(\frac{\omega}{a}\right)$ ($a>0$).<br/>
+          • <b>Mẹo bậc 2 ($K,a,b>0$):</b> $\arg\!\left(\frac{K}{(a+j\omega)(b+j\omega)}\right)=-\arctan\!\left(\frac{\omega}{a}\right)-\arctan\!\left(\frac{\omega}{b}\right)$ (đúng mọi $\omega$, không lo đổi dấu $ab-\omega^2$).
+        `
       }
     ]
   },
