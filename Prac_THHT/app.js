@@ -131,6 +131,15 @@ function renderCurrentView() {
     case "roadmap":
       renderRoadmap(root);
       break;
+    case "pdf_theory":
+      renderPdfTheory(root);
+      break;
+    case "pdf_d1":
+    case "pdf_d2":
+    case "pdf_d3":
+    case "pdf_d4":
+      renderPdfDang(root, currentView);
+      break;
     case "decuong":
       renderDecuong(root);
       break;
@@ -174,9 +183,52 @@ function renderDashboard(root) {
         <p>Hình thức: Tự luận, đề đóng (Chương 1–6) • Được mang 01 tờ A4 viết tay 2 mặt</p>
       </div>
       <div class="action-row" style="margin-bottom:0">
-        <button class="btn btn-primary" onclick="setView('decuong')">🎯 Bài tập Đề cương PDF</button>
-        <button class="btn" onclick="setView('roadmap')">🗺️ Xem Roadmap</button>
+        <button class="btn btn-primary" onclick="setView('pdf_d1')">🎯 Ôn từng dạng PDF</button>
+        <button class="btn" onclick="setView('roadmap')">🗺️ Roadmap 7 ngày</button>
         <button class="btn" onclick="openExamById('exam3')">⏱️ Đề thi thử Đề cương</button>
+      </div>
+    </div>
+
+    <div class="pdf-hub-grid">
+      <div class="pdf-hub-card">
+        <div>
+          <span class="badge badge-blue">Phần 1 · Lý thuyết PDF</span>
+          <h3 style="margin:6px 0 4px;font-size:15px">4 mục Lý thuyết &amp; 8 câu Drill</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0">6 loại tín hiệu, 4 tính chất hệ thống, CTFT/DTFT/LT/ZT + ROC, LTI &amp; tích chập.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="setView('pdf_theory')">Ôn Phần 1 →</button>
+      </div>
+      <div class="pdf-hub-card">
+        <div>
+          <span class="badge badge-purple">Dạng 1 · Phần 2 PDF</span>
+          <h3 style="margin:6px 0 4px;font-size:15px">CTFT &amp; Hệ LTI liên tục</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0">Tra bảng $X(\\omega),H(\\omega) \\to |Y(\\omega)|,\\arg Y(\\omega) \\to y(t)$ + tự sinh bài mới.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="setView('pdf_d1')">Luyện Dạng 1 →</button>
+      </div>
+      <div class="pdf-hub-card">
+        <div>
+          <span class="badge badge-purple">Dạng 2 · Phần 2 PDF</span>
+          <h3 style="margin:6px 0 4px;font-size:15px">Tích chập &amp; DTFT rời rạc</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0">Tổng xung $\\delta[n-k] \\to y[n]$, nhân $X(e^{j\\omega})H(e^{j\\omega})$ &amp; IDTFT kiểm chứng.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="setView('pdf_d2')">Luyện Dạng 2 →</button>
+      </div>
+      <div class="pdf-hub-card">
+        <div>
+          <span class="badge badge-purple">Dạng 3 · Phần 2 PDF</span>
+          <h3 style="margin:6px 0 4px;font-size:15px">Sơ đồ khối Z, ROC &amp; BIBO</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0">Đọc sơ đồ hồi tiếp $\\to H(z)$, cực–zero, ROC, BIBO, $h[n]$ &amp; PT sai phân.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="setView('pdf_d3')">Luyện Dạng 3 →</button>
+      </div>
+      <div class="pdf-hub-card">
+        <div>
+          <span class="badge badge-purple">Dạng 4 · Phần 2 PDF</span>
+          <h3 style="margin:6px 0 4px;font-size:15px">Sơ đồ tích phân &amp; Laplace</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0">Bộ $\\int dt$ &amp; hồi tiếp $\\to$ PT vi phân, LT điều kiện nghỉ $=0$, $x(t)=u(t) \\to y(t)$.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="setView('pdf_d4')">Luyện Dạng 4 →</button>
       </div>
     </div>
 
@@ -324,13 +376,13 @@ function toggleRoadmapTask(id, checked) {
 }
 
 function runRoadmapAction(type) {
-  if (type === "theory") setView("theory");
+  if (type === "theory") setView("pdf_theory");
   else if (type === "cheatsheet") setView("cheatsheet");
   else if (type === "exam3") openExamById("exam3");
-  else if (type === "dc_bt1") openDecuongGroup("BT1 · CTFT");
-  else if (type === "dc_bt2") openDecuongGroup("BT2 · DTFT");
-  else if (type === "dc_bt3") openDecuongGroup("BT3 · Sơ đồ Z");
-  else if (type === "dc_bt4") openDecuongGroup("BT4 · Laplace");
+  else if (type === "dc_bt1") setView("pdf_d1");
+  else if (type === "dc_bt2") setView("pdf_d2");
+  else if (type === "dc_bt3") setView("pdf_d3");
+  else if (type === "dc_bt4") setView("pdf_d4");
 }
 
 function openExamById(id) {
@@ -486,6 +538,8 @@ function toggleDecuongRubric(id, idx, checked) {
     const earnedPts = p.rubric.reduce((a, r, i) => a + (state.decuongRubric[id][i] ? r.pts : 0), 0);
     const el = document.getElementById(`dc-score-${id}`);
     if (el) el.textContent = `${earnedPts.toFixed(2)} / ${maxPts.toFixed(2)} đ`;
+    const pdEl = document.getElementById(`pd-score-${id}`);
+    if (pdEl) pdEl.textContent = `${earnedPts.toFixed(2)} / ${maxPts.toFixed(2)} đ`;
   }
 }
 

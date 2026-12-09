@@ -25,19 +25,51 @@
       <nav class="nav-menu" id="navMenu">
         <button class="nav-item active" data-view="dashboard">
           <span class="nav-icon">📊</span>
-          <span>Tổng quan & Tiến độ</span>
+          <span>Tổng quan &amp; Tiến độ</span>
         </button>
         <button class="nav-item" data-view="roadmap">
           <span class="nav-icon">🗺️</span>
           <span>Roadmap ôn thi (PDF)</span>
         </button>
+
+        <div class="nav-section-label">ÔN CÁC DẠNG ĐỀ CƯƠNG PDF</div>
+        <button class="nav-item" data-view="pdf_theory">
+          <span class="nav-icon">📚</span>
+          <span>Phần 1 · Lý thuyết PDF (4 mục)</span>
+        </button>
+        <button class="nav-item" data-view="pdf_d1">
+          <span class="nav-icon">1️⃣</span>
+          <span>Dạng 1 · CTFT liên tục</span>
+        </button>
+        <button class="nav-item" data-view="pdf_d2">
+          <span class="nav-icon">2️⃣</span>
+          <span>Dạng 2 · Tích chập &amp; DTFT</span>
+        </button>
+        <button class="nav-item" data-view="pdf_d3">
+          <span class="nav-icon">3️⃣</span>
+          <span>Dạng 3 · Sơ đồ Z &amp; ROC</span>
+        </button>
+        <button class="nav-item" data-view="pdf_d4">
+          <span class="nav-icon">4️⃣</span>
+          <span>Dạng 4 · Tích phân &amp; Laplace</span>
+        </button>
+
+        <div class="nav-section-label">THI THỬ &amp; KHO MỞ RỘNG</div>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">⏱️</span>
+          <span>Thi thử tự luận (3 đề · 90p)</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">📄</span>
+          <span>Tờ A4 viết tay (2 mặt)</span>
+        </button>
         <button class="nav-item" data-view="decuong">
           <span class="nav-icon">🎯</span>
-          <span>Bài tập Đề cương PDF (8 bài)</span>
+          <span>Tổng hợp 8 bài PDF</span>
         </button>
         <button class="nav-item" data-view="theory">
           <span class="nav-icon">📘</span>
-          <span>Lý thuyết tự luận (8 câu)</span>
+          <span>Lý thuyết mở rộng (8 câu)</span>
         </button>
         <button class="nav-item" data-view="practice">
           <span class="nav-icon">✍️</span>
@@ -45,15 +77,7 @@
         </button>
         <button class="nav-item" data-view="examples">
           <span class="nav-icon">📖</span>
-          <span>Ví dụ giáo trình (VD 1–21 & Ch.6)</span>
-        </button>
-        <button class="nav-item" data-view="exam">
-          <span class="nav-icon">⏱️</span>
-          <span>Thi thử tự luận (90p)</span>
-        </button>
-        <button class="nav-item" data-view="cheatsheet">
-          <span class="nav-icon">📄</span>
-          <span>Tờ A4 viết tay (2 mặt)</span>
+          <span>Ví dụ giáo trình (VD 1–21)</span>
         </button>
       </nav>
 
@@ -98,6 +122,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="data.js"></script>
+  <script defer src="pdf_modes.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>
