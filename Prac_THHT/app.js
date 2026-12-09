@@ -6,6 +6,10 @@ const defaultState = {
   practiceStatus: {},
   practiceNotes: {},
   practiceRubric: {},
+  decuongStatus: {},
+  decuongNotes: {},
+  decuongRubric: {},
+  roadmapChecked: {},
   exampleStatus: {},
   exampleNotes: {},
   examNotes: {},
@@ -17,6 +21,7 @@ const defaultState = {
 let state = loadState();
 let currentView = "dashboard";
 let activePracticeGroup = "Tất cả";
+let activeDecuongGroup = "Tất cả";
 let activeExampleChapter = "Tất cả";
 let activeExamId = MOCK_EXAMS[0].id;
 let examSubmitted = {};
@@ -62,6 +67,9 @@ function renderMath(container = document.body) {
 function getStats() {
   const theoryDone = THEORY_DATA.filter(t => state.theoryStatus[t.id] === "done").length;
   const practiceDone = PRACTICE_DATA.filter(p => state.practiceStatus[p.id] === "done").length;
+  const decuongDone = DECUONG_EXERCISES.filter(d => state.decuongStatus[d.id] === "done").length;
+  const allRoadmapTasks = ROADMAP_DATA.flatMap(d => d.tasks);
+  const roadmapDone = allRoadmapTasks.filter(t => state.roadmapChecked[t.id]).length;
   const allA4Blocks = [
     ...CHEATSHEET_DATA.side1.col1,
     ...CHEATSHEET_DATA.side1.col2,
@@ -75,6 +83,10 @@ function getStats() {
     theoryTotal: THEORY_DATA.length,
     practiceDone,
     practiceTotal: PRACTICE_DATA.length,
+    decuongDone,
+    decuongTotal: DECUONG_EXERCISES.length,
+    roadmapDone,
+    roadmapTotal: allRoadmapTasks.length,
     a4Done,
     a4Total: allA4Blocks.length,
     examsCompleted,
@@ -84,8 +96,10 @@ function getStats() {
 
 function updateTopStats() {
   const s = getStats();
+  const dEl = document.getElementById("topDecuongProgress");
   const tEl = document.getElementById("topTheoryProgress");
   const pEl = document.getElementById("topPracticeProgress");
+  if (dEl) dEl.textContent = `Đề cương PDF: ${s.decuongDone}/${s.decuongTotal}`;
   if (tEl) tEl.textContent = `Lý thuyết: ${s.theoryDone}/${s.theoryTotal}`;
   if (pEl) pEl.textContent = `Bài tập: ${s.practiceDone}/${s.practiceTotal}`;
 }
@@ -114,6 +128,12 @@ function renderCurrentView() {
     case "dashboard":
       renderDashboard(root);
       break;
+    case "roadmap":
+      renderRoadmap(root);
+      break;
+    case "decuong":
+      renderDecuong(root);
+      break;
     case "theory":
       renderTheory(root);
       break;
@@ -136,6 +156,8 @@ function renderCurrentView() {
 /* ==================== DASHBOARD ==================== */
 function renderDashboard(root) {
   const s = getStats();
+  const dPct = Math.round((s.decuongDone / s.decuongTotal) * 100);
+  const rPct = Math.round((s.roadmapDone / s.roadmapTotal) * 100);
   const tPct = Math.round((s.theoryDone / s.theoryTotal) * 100);
   const pPct = Math.round((s.practiceDone / s.practiceTotal) * 100);
   const aPct = Math.round((s.a4Done / s.a4Total) * 100);
@@ -143,6 +165,7 @@ function renderDashboard(root) {
 
   const reviewTheory = THEORY_DATA.filter(t => state.theoryStatus[t.id] === "review");
   const reviewPractice = PRACTICE_DATA.filter(p => state.practiceStatus[p.id] === "review");
+  const reviewDecuong = DECUONG_EXERCISES.filter(d => state.decuongStatus[d.id] === "review");
 
   root.innerHTML = `
     <div class="page-header">
@@ -151,50 +174,53 @@ function renderDashboard(root) {
         <p>Hình thức: Tự luận, đề đóng (Chương 1–6) • Được mang 01 tờ A4 viết tay 2 mặt</p>
       </div>
       <div class="action-row" style="margin-bottom:0">
-        <button class="btn btn-primary" onclick="setView('practice')">✍️ Luyện bài tập ngay</button>
-        <button class="btn" onclick="setView('exam')">⏱️ Làm đề thi thử</button>
+        <button class="btn btn-primary" onclick="setView('decuong')">🎯 Bài tập Đề cương PDF</button>
+        <button class="btn" onclick="setView('roadmap')">🗺️ Xem Roadmap</button>
+        <button class="btn" onclick="openExamById('exam3')">⏱️ Đề thi thử Đề cương</button>
       </div>
     </div>
 
     <div class="grid-4">
       <div class="card stat-card">
-        <div class="stat-label">Lý thuyết tự luận</div>
-        <div class="stat-value">${s.theoryDone} / ${s.theoryTotal}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${tPct}%"></div></div>
+        <div class="stat-label">Bài tập Đề cương PDF</div>
+        <div class="stat-value">${s.decuongDone} / ${s.decuongTotal}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${dPct}%"></div></div>
       </div>
       <div class="card stat-card">
-        <div class="stat-label">Bài tập 7 dạng</div>
-        <div class="stat-value">${s.practiceDone} / ${s.practiceTotal}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${pPct}%"></div></div>
+        <div class="stat-label">Roadmap 7 ngày</div>
+        <div class="stat-value">${s.roadmapDone} / ${s.roadmapTotal}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${rPct}%"></div></div>
       </div>
       <div class="card stat-card">
-        <div class="stat-label">Đề thi thử (90p)</div>
-        <div class="stat-value">${s.examsCompleted} / ${s.examsTotal}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${ePct}%"></div></div>
+        <div class="stat-label">Lý thuyết &amp; 7 dạng</div>
+        <div class="stat-value">${s.theoryDone + s.practiceDone} / ${s.theoryTotal + s.practiceTotal}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(((s.theoryDone+s.practiceDone)/(s.theoryTotal+s.practiceTotal))*100)}%"></div></div>
       </div>
       <div class="card stat-card">
-        <div class="stat-label">Chép tờ A4 (2 mặt)</div>
-        <div class="stat-value">${s.a4Done} / ${s.a4Total}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${aPct}%"></div></div>
+        <div class="stat-label">Thi thử &amp; Tờ A4</div>
+        <div class="stat-value">${s.examsCompleted}/${s.examsTotal} đề · ${s.a4Done}/${s.a4Total} A4</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.round((ePct + aPct)/2)}%"></div></div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-top:0">🎯 Lộ trình ôn thi tự luận ăn trọn điểm</h3>
-        <ol style="padding-left:20px; margin-bottom:0">
-          <li style="margin-bottom:8px"><b>Bước 1 – Chuẩn bị tờ A4 viết tay:</b> Vào mục <b>Tờ A4 viết tay</b>, chép sẵn 9 khung công thức vào 2 mặt giấy A4 và tick vào checklist.</li>
-          <li style="margin-bottom:8px"><b>Bước 2 – Quét nhanh 8 câu Lý thuyết:</b> Dùng chế độ <i>Ẩn đáp án</i>, tự nhẩm/viết ý chính rồi mở đối chiếu.</li>
-          <li style="margin-bottom:8px"><b>Bước 3 – Luyện 7 dạng Bài tập:</b> Tự giải ra giấy (hoặc gõ nháp), mở lời giải và <b>đặc biệt học kỹ hộp "Nhận xét & Giải thích"</b> (chiếm điểm quan trọng mỗi câu).</li>
-          <li><b>Bước 4 – Thi thử bấm giờ 90 phút:</b> Làm trọn vẹn 2 đề thi thử rồi tự chấm bằng thang điểm chi tiết.</li>
+        <h3 style="margin-top:0">🎯 Lộ trình ôn thi chuẩn Đề cương PDF</h3>
+        <ol style="padding-left:20px; margin-bottom:12px">
+          <li style="margin-bottom:8px"><b>Ngày 1 – Quét Phần 1 Lý thuyết:</b> 6 loại tín hiệu (nhân quả/phi nhân quả, tương tự/số), 4 tính chất hệ thống, LTI &amp; 4 phép biến đổi + ROC.</li>
+          <li style="margin-bottom:8px"><b>Ngày 2–3 – Miền tần số (BT1 &amp; BT2):</b> CTFT liên tục (xét dấu &amp; điểm 0 của phổ pha), tích chập tổng xung &amp; khai triển DTFT ngược.</li>
+          <li style="margin-bottom:8px"><b>Ngày 4–5 – Sơ đồ khối (BT3 &amp; BT4):</b> Đọc sơ đồ khối tìm $H(z)$ (cực–zero, ROC, BIBO, $h[n]$, PTSP) và sơ đồ bộ tích phân tìm $Y(s) \to y(t)$.</li>
+          <li><b>Ngày 6–7 – Tờ A4 &amp; Thi thử 90 phút:</b> Chép Tờ A4 2 mặt và làm <b>Đề thi thử số 3</b> chuẩn đề cương PDF.</li>
         </ol>
+        <button class="btn btn-primary btn-sm" onclick="setView('roadmap')">Mở Roadmap tương tác 7 ngày →</button>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0">⚠️ Mục đánh dấu "Cần xem lại" & Điểm thi thử</h3>
-        ${reviewTheory.length === 0 && reviewPractice.length === 0
+        <h3 style="margin-top:0">⚠️ Mục đánh dấu "Cần xem lại" &amp; Điểm thi thử</h3>
+        ${reviewTheory.length === 0 && reviewPractice.length === 0 && reviewDecuong.length === 0
           ? `<p style="color:var(--text-muted)">Chưa có mục nào đánh dấu "Cần xem lại". Khi học, bạn có thể bấm nút <b>Cần xem lại</b> ở các câu khó để gom về đây ôn trước ngày thi.</p>`
           : `<ul>
+              ${reviewDecuong.map(d => `<li><span class="badge badge-amber">${d.group}</span> <a href="#" onclick="openDecuongGroup('${d.group}');return false;">${d.title}</a></li>`).join("")}
               ${reviewTheory.map(t => `<li><span class="badge badge-amber">Lý thuyết</span> <a href="#" onclick="setView('theory');return false;">Câu ${t.num}: ${t.title}</a></li>`).join("")}
               ${reviewPractice.map(p => `<li><span class="badge badge-amber">${p.group}</span> <a href="#" onclick="setView('practice');return false;">${p.title}</a></li>`).join("")}
             </ul>`
@@ -208,6 +234,259 @@ function renderDashboard(root) {
       </div>
     </div>
   `;
+}
+
+/* ==================== ROADMAP ==================== */
+function renderRoadmap(root) {
+  const s = getStats();
+  const rPct = Math.round((s.roadmapDone / s.roadmapTotal) * 100);
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h2>Roadmap ôn thi 7 ngày (Chuẩn Đề cương PDF)</h2>
+        <p>Lộ trình 4 giai đoạn bám sát 4 phần Lý thuyết và 4 dạng Bài tập trong <code>De_cuong_on_tap_Tin_hieu_va_he_thong.pdf</code>.</p>
+      </div>
+      <div class="action-row" style="margin-bottom:0">
+        <span class="badge badge-blue" style="font-size:13px;padding:7px 12px">Hoàn thành: ${s.roadmapDone} / ${s.roadmapTotal} (${rPct}%)</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px">
+      <div class="progress-bar" style="margin-top:0;height:10px"><div class="progress-fill" style="width:${rPct}%"></div></div>
+    </div>
+
+    ${ROADMAP_DATA.map(d => {
+      const doneInDay = d.tasks.filter(t => state.roadmapChecked[t.id]).length;
+      return `
+        <div class="roadmap-day">
+          <div class="roadmap-day-head">
+            <div>
+              <div class="item-meta">
+                <span class="badge badge-blue">${d.day}</span>
+                <span class="badge badge-purple">${d.phase}</span>
+                <span class="badge ${doneInDay === d.tasks.length ? "badge-green" : "badge-gray"}">${doneInDay}/${d.tasks.length} xong</span>
+              </div>
+              <h3 class="item-title">${d.target}</h3>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="runRoadmapAction('${d.actionType}')">${d.actionLabel} →</button>
+          </div>
+          <div class="roadmap-tasks">
+            ${d.tasks.map(t => {
+              const checked = !!state.roadmapChecked[t.id];
+              return `
+                <label class="roadmap-task ${checked ? "done" : ""}">
+                  <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleRoadmapTask('${t.id}', this.checked)" />
+                  <span>${t.text}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }).join("")}
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">⏱️ Phân bổ 90 phút trong phòng thi</h3>
+        <table class="a4-table">
+          <thead><tr><th>Mục bài</th><th>Thời gian</th><th>Lưu ý trình bày</th></tr></thead>
+          <tbody>
+            <tr><td>Đọc đề &amp; gạch từ khóa</td><td>3 phút</td><td>Khoanh rõ: liên tục/rời rạc, điều kiện đầu $=0$, dấu hồi tiếp $+$/$-$.</td></tr>
+            <tr><td>Lý thuyết (Phần 1)</td><td>15 phút</td><td>Trình bày đủ khái niệm, công thức kiểm tra và ít nhất 1 ví dụ minh họa.</td></tr>
+            <tr><td>BT1 (CTFT liên tục)</td><td>17 phút</td><td>Chú ý đổi dấu mẫu số và điểm bằng $0$ của phổ pha $\\arg Y(\\omega)$.</td></tr>
+            <tr><td>BT2 (Tích chập &amp; DTFT)</td><td>15 phút</td><td>Kiểm tra chéo tổng mẫu $\\sum y[n] = (\\sum x[n])(\\sum h[n])$.</td></tr>
+            <tr><td>BT3 (Sơ đồ khối Z &amp; ROC)</td><td>16 phút</td><td>Nêu rõ ROC, so sánh với $|z|=1$ trước khi kết luận ổn định BIBO.</td></tr>
+            <tr><td>BT4 (Tích phân &amp; Laplace)</td><td>16 phút</td><td>Ghi rõ bước đặt điều kiện đầu bằng $0$ và kiểm tra $y(0^+), y(\\infty)$.</td></tr>
+            <tr><td>Rà soát 5 chốt chặn</td><td>8 phút</td><td>Kiểm tra lại $u(t)/u[n]$, cực âm dương ở bộ cộng, đơn vị rad/s.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">🚨 5 lỗi mất điểm kinh điển theo Đề cương PDF</h3>
+        <ul style="padding-left:18px;margin-bottom:0">
+          <li style="margin-bottom:8px"><b>1. Sai phổ pha $\\arg Y(\\omega)$ khi $Y(\\omega)$ đổi dấu:</b> Không được viết mù quáng $-\\arctan(\\text{Im}/\\text{Re})$ khi phần thực âm hoặc khi hàm $\\text{Sa}$ đổi dấu (nhảy pha $\\pm\\pi$).</li>
+          <li style="margin-bottom:8px"><b>2. Quên dấu hệ số hồi tiếp trên sơ đồ khối:</b> Luôn nhìn kỹ ký hiệu <b>$+$</b> hay <b>$-$</b> ở từng đầu vào của bộ cộng.</li>
+          <li style="margin-bottom:8px"><b>3. Kết luận ổn định BIBO không kèm ROC:</b> Phải nêu rõ ROC (nhân quả $|z|>r_{\\max}$) rồi chỉ ra ROC có chứa $|z|=1$ hay không.</li>
+          <li style="margin-bottom:8px"><b>4. Thiếu $u(t)$ hoặc $u[n]$ khi biến đổi ngược:</b> Kết quả $y(t), h[n]$ nhân quả bắt buộc nhân kèm $u(t)$ hoặc $u[n]$.</li>
+          <li><b>5. Đọc nhầm thứ tự đạo hàm trên bộ tích phân:</b> Đầu ra bộ tích phân cuối là $y(t)$, trước nó là $y'(t)$, đầu ra bộ cộng là $y''(t)$.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function toggleRoadmapTask(id, checked) {
+  state.roadmapChecked[id] = checked;
+  saveState();
+  renderCurrentView();
+}
+
+function runRoadmapAction(type) {
+  if (type === "theory") setView("theory");
+  else if (type === "cheatsheet") setView("cheatsheet");
+  else if (type === "exam3") openExamById("exam3");
+  else if (type === "dc_bt1") openDecuongGroup("BT1 · CTFT");
+  else if (type === "dc_bt2") openDecuongGroup("BT2 · DTFT");
+  else if (type === "dc_bt3") openDecuongGroup("BT3 · Sơ đồ Z");
+  else if (type === "dc_bt4") openDecuongGroup("BT4 · Laplace");
+}
+
+function openExamById(id) {
+  activeExamId = id;
+  const exam = MOCK_EXAMS.find(e => e.id === id);
+  stopExamTimer();
+  examSecondsLeft = (exam ? exam.durationMinutes : 90) * 60;
+  setView("exam");
+}
+
+/* ==================== BÀI TẬP ĐỀ CƯƠNG PDF ==================== */
+function renderDecuong(root) {
+  const groups = ["Tất cả", "BT1 · CTFT", "BT2 · DTFT", "BT3 · Sơ đồ Z", "BT4 · Laplace"];
+  const q = searchQuery.trim().toLowerCase();
+  const items = DECUONG_EXERCISES.filter(p => {
+    const matchGroup = activeDecuongGroup === "Tất cả" || p.group === activeDecuongGroup;
+    const matchQ = !q || (p.title + p.promptHtml + p.solutionHtml + p.remarkHtml + p.chapter + p.source).toLowerCase().includes(q);
+    return matchGroup && matchQueryMatch(matchQ);
+  });
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h2>Bài tập Đề cương PDF (4 dạng chuẩn · 8 bài tự luận)</h2>
+        <p>Bám sát từng gạch đầu dòng trong <code>De_cuong_on_tap_Tin_hieu_va_he_thong.pdf</code>, có sơ đồ khối SVG &amp; thang tự chấm.</p>
+      </div>
+      <div class="action-row" style="margin-bottom:0">
+        <button class="btn btn-sm" onclick="toggleEl('dc-theory-box', this, '📘 Xem đối chiếu Lý thuyết PDF', '🙈 Ẩn đối chiếu Lý thuyết PDF')">📘 Xem đối chiếu Lý thuyết PDF</button>
+        <button class="btn btn-primary btn-sm" onclick="openExamById('exam3')">⏱️ Làm Đề thi thử số 3</button>
+      </div>
+    </div>
+
+    <div id="dc-theory-box" class="card hidden">
+      <h3 style="margin-top:0">📘 Tóm tắt nhanh 4 mục Lý thuyết trong Đề cương PDF</h3>
+      <div class="grid-2">
+        ${DECUONG_THEORY_SUMMARY.map(item => `
+          <div class="callout callout-solution" style="margin-top:0">
+            <div class="callout-title">${item.title}</div>
+            <div>${item.html}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      ${groups.map(g => `
+        <button class="filter-chip ${activeDecuongGroup === g ? "active" : ""}" onclick="setDecuongGroup('${g}')">${g}</button>
+      `).join("")}
+    </div>
+
+    ${items.length === 0 ? `<div class="card">Không tìm thấy bài tập nào khớp bộ lọc.</div>` : ""}
+
+    ${items.map((p, idx) => {
+      const st = state.decuongStatus[p.id] || "todo";
+      const note = state.decuongNotes[p.id] || "";
+      const checks = state.decuongRubric[p.id] || [];
+      const maxPts = p.rubric.reduce((a, r) => a + r.pts, 0);
+      const earnedPts = p.rubric.reduce((a, r, i) => a + (checks[i] ? r.pts : 0), 0);
+
+      return `
+        <div class="card">
+          <div class="item-header">
+            <div>
+              <div class="item-meta">
+                <span class="badge badge-blue">${p.group}</span>
+                <span class="badge badge-purple">${p.chapter}</span>
+                <span class="badge badge-gray">${p.source}</span>
+              </div>
+              <h3 class="item-title">${p.tag}: ${p.title}</h3>
+            </div>
+            <div class="status-group">
+              <button class="status-btn ${st === "todo" ? "active-todo" : ""}" onclick="setDecuongStatus('${p.id}','todo')">Chưa làm</button>
+              <button class="status-btn ${st === "review" ? "active-review" : ""}" onclick="setDecuongStatus('${p.id}','review')">Cần xem lại</button>
+              <button class="status-btn ${st === "done" ? "active-done" : ""}" onclick="setDecuongStatus('${p.id}','done')">Đã xong</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">${p.promptHtml}</div>
+
+          <textarea class="scratchpad" placeholder="Ghi nháp các bước làm hoặc đáp số của bạn tại đây (tự động lưu)..." oninput="saveDecuongNote('${p.id}', this.value)">${escapeHtml(note)}</textarea>
+
+          <div class="action-row">
+            <button class="btn btn-sm" onclick="toggleEl('dc-hint-${p.id}', this, '💡 Xem gợi ý', '🙈 Ẩn gợi ý')">💡 Xem gợi ý</button>
+            <button class="btn btn-primary btn-sm" onclick="toggleEl('dc-sol-${p.id}', this, '✅ Xem lời giải &amp; Tự chấm', '🙈 Ẩn lời giải')">✅ Xem lời giải &amp; Tự chấm</button>
+          </div>
+
+          <div id="dc-hint-${p.id}" class="callout callout-hint hidden">
+            <div class="callout-title">💡 Gợi ý hướng giải</div>
+            <div>${p.hintHtml}</div>
+          </div>
+
+          <div id="dc-sol-${p.id}" class="hidden">
+            <div class="callout callout-solution">
+              <div class="callout-title">📝 Lời giải chi tiết</div>
+              ${p.solutionHtml}
+            </div>
+
+            <div class="callout callout-remark">
+              <div class="callout-title">⭐ Nhận xét &amp; Kiểm chứng kết quả</div>
+              <div>${p.remarkHtml}</div>
+            </div>
+
+            <div class="rubric-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong>✔️ Tự chấm điểm theo Rubric</strong>
+                <span class="badge badge-green" id="dc-score-${p.id}">${earnedPts.toFixed(2)} / ${maxPts.toFixed(2)} đ</span>
+              </div>
+              ${p.rubric.map((r, i) => `
+                <label class="rubric-item">
+                  <input type="checkbox" ${checks[i] ? "checked" : ""} onchange="toggleDecuongRubric('${p.id}', ${i}, this.checked)" />
+                  <span>${r.text}</span>
+                  <span class="rubric-pts">+${r.pts.toFixed(2)}đ</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("")}
+  `;
+}
+
+function matchQueryMatch(b) { return b; }
+
+function setDecuongGroup(g) {
+  activeDecuongGroup = g;
+  renderCurrentView();
+}
+
+function openDecuongGroup(g) {
+  activeDecuongGroup = g;
+  setView("decuong");
+}
+
+function setDecuongStatus(id, status) {
+  state.decuongStatus[id] = status;
+  saveState();
+  renderCurrentView();
+}
+
+function saveDecuongNote(id, val) {
+  state.decuongNotes[id] = val;
+  saveState();
+}
+
+function toggleDecuongRubric(id, idx, checked) {
+  if (!state.decuongRubric[id]) state.decuongRubric[id] = [];
+  state.decuongRubric[id][idx] = checked;
+  saveState();
+  const p = DECUONG_EXERCISES.find(x => x.id === id);
+  if (p) {
+    const maxPts = p.rubric.reduce((a, r) => a + r.pts, 0);
+    const earnedPts = p.rubric.reduce((a, r, i) => a + (state.decuongRubric[id][i] ? r.pts : 0), 0);
+    const el = document.getElementById(`dc-score-${id}`);
+    if (el) el.textContent = `${earnedPts.toFixed(2)} / ${maxPts.toFixed(2)} đ`;
+  }
 }
 
 /* ==================== THEORY ==================== */
@@ -727,16 +1006,27 @@ function toggleA4(id, checked) {
 function renderSearchResults(root) {
   const q = searchQuery.trim().toLowerCase();
   const thMatches = THEORY_DATA.filter(t => (t.title + t.prompt + t.answerHtml).toLowerCase().includes(q));
+  const dcMatches = DECUONG_EXERCISES.filter(p => (p.title + p.promptHtml + p.solutionHtml + p.remarkHtml + p.group).toLowerCase().includes(q));
   const prMatches = PRACTICE_DATA.filter(p => (p.title + p.promptHtml + p.solutionHtml + p.remarkHtml).toLowerCase().includes(q));
 
   root.innerHTML = `
     <div class="page-header">
       <div>
         <h2>Kết quả tìm kiếm cho "${escapeHtml(searchQuery)}"</h2>
-        <p>Tìm thấy ${thMatches.length} câu lý thuyết và ${prMatches.length} bài tập tự luận.</p>
+        <p>Tìm thấy ${dcMatches.length} bài đề cương PDF, ${thMatches.length} câu lý thuyết và ${prMatches.length} bài tập 7 dạng.</p>
       </div>
       <button class="btn btn-sm" onclick="clearSearch()">✕ Xóa tìm kiếm</button>
     </div>
+
+    ${dcMatches.map(p => `
+      <div class="card">
+        <div class="item-meta"><span class="badge badge-blue">Đề cương PDF – ${p.group}</span><span class="badge badge-gray">${p.chapter}</span></div>
+        <h3 class="item-title" style="margin-bottom:8px">${p.tag}: ${p.title}</h3>
+        <div class="prompt-box">${p.promptHtml}</div>
+        <div class="callout callout-remark"><div class="callout-title">⭐ Nhận xét</div>${p.remarkHtml}</div>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="openDecuongFromSearch('${p.group}')">Mở trong mục Đề cương PDF →</button>
+      </div>
+    `).join("")}
 
     ${thMatches.map(t => `
       <div class="card">
@@ -756,8 +1046,14 @@ function renderSearchResults(root) {
       </div>
     `).join("")}
 
-    ${thMatches.length === 0 && prMatches.length === 0 ? `<div class="card">Không tìm thấy nội dung phù hợp. Thử tìm: <i>ROC, tích chập, Shannon, Laplace, FIR, IIR, Radar</i>.</div>` : ""}
+    ${dcMatches.length === 0 && thMatches.length === 0 && prMatches.length === 0 ? `<div class="card">Không tìm thấy nội dung phù hợp. Thử tìm: <i>ROC, tích chập, Shannon, Laplace, FIR, IIR, Radar</i>.</div>` : ""}
   `;
+}
+
+function openDecuongFromSearch(group) {
+  activeDecuongGroup = group;
+  clearSearch(false);
+  setView("decuong");
 }
 
 function openPracticeItem(group) {

@@ -27,6 +27,14 @@
           <span class="nav-icon">📊</span>
           <span>Tổng quan & Tiến độ</span>
         </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span>Roadmap ôn thi (PDF)</span>
+        </button>
+        <button class="nav-item" data-view="decuong">
+          <span class="nav-icon">🎯</span>
+          <span>Bài tập Đề cương PDF (8 bài)</span>
+        </button>
         <button class="nav-item" data-view="theory">
           <span class="nav-icon">📘</span>
           <span>Lý thuyết tự luận (8 câu)</span>
@@ -58,6 +66,7 @@
             <li>Chấm cả <b>Tính toán + Nhận xét</b></li>
           </ul>
         </div>
+        <a class="btn btn-ghost btn-sm" href="../" style="text-decoration:none;text-align:center">← Về trang chung PTIT_Prac</a>
         <div class="sidebar-actions">
           <button class="btn btn-ghost btn-sm" id="themeToggle" title="Đổi giao diện Sáng/Tối">🌙 Giao diện tối</button>
           <button class="btn btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Xóa tiến độ đã lưu">↺ Đặt lại</button>
@@ -74,6 +83,7 @@
           <input type="text" id="globalSearch" placeholder="Tìm nhanh: ROC, tích chập, Shannon, Laplace, FIR/IIR..." />
         </div>
         <div class="topbar-stats">
+          <span class="pill" id="topDecuongProgress">Đề cương PDF: 0/8</span>
           <span class="pill" id="topTheoryProgress">Lý thuyết: 0/8</span>
           <span class="pill" id="topPracticeProgress">Bài tập: 0/14</span>
         </div>

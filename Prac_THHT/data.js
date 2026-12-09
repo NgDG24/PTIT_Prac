@@ -6,13 +6,19 @@ const THEORY_DATA = [
     num: 1,
     chapter: "Chương 1",
     title: "Các loại tín hiệu (tên gọi, khái niệm, thông số đặc trưng) và ví dụ minh họa",
-    prompt: "Trình bày khái niệm, thông số đặc trưng và ví dụ cho các loại tín hiệu: liên tục/rời rạc, tuần hoàn/không tuần hoàn, chẵn/lẻ, nhân quả, tín hiệu năng lượng/công suất.",
+    prompt: "Trình bày khái niệm, thông số đặc trưng và ví dụ cho các loại tín hiệu: liên tục/rời rạc, tương tự/số, tuần hoàn/không tuần hoàn, chẵn/lẻ, nhân quả/phi nhân quả, tín hiệu năng lượng/công suất.",
     answerHtml: R`
       <ul>
         <li><b>Tín hiệu liên tục / rời rạc:</b>
           <ul>
             <li><i>Liên tục $x(t)$:</i> xác định tại mọi thời điểm $t \in \mathbb{R}$. VD: $x(t)=\sin(2\pi t)$.</li>
             <li><i>Rời rạc $x[n]$:</i> chỉ xác định tại các chỉ số nguyên $n \in \mathbb{Z}$ (thường lấy mẫu $x[n]=x(nT_s)$). VD: $x[n]=(0.5)^n u[n]$.</li>
+          </ul>
+        </li>
+        <li><b>Tín hiệu tương tự (Analog) / Tín hiệu số (Digital):</b>
+          <ul>
+            <li><i>Tín hiệu tương tự:</i> liên tục cả về thời gian và biên độ (lấy giá trị liên tục trên một khoảng thực). VD: tín hiệu tiếng nói từ micro, $x(t)=5\cos(100\pi t)$.</li>
+            <li><i>Tín hiệu số:</i> rời rạc cả về thời gian (sau lấy mẫu) và biên độ (sau lượng tử hóa &amp; mã hóa nhị phân thành tập mức hữu hạn). VD: chuỗi bit PCM $x[n]\in\{0,1\}$.</li>
           </ul>
         </li>
         <li><b>Tín hiệu tuần hoàn / không tuần hoàn:</b>
@@ -28,7 +34,12 @@ const THEORY_DATA = [
             <li>Mọi tín hiệu đều tách được thành $x(t)=x_e(t)+x_o(t)$ với $x_e(t)=\frac{x(t)+x(-t)}{2}$, $x_o(t)=\frac{x(t)-x(-t)}{2}$.</li>
           </ul>
         </li>
-        <li><b>Tín hiệu nhân quả:</b> $x(t)=0, \forall t<0$ (hoặc $x[n]=0, \forall n<0$). VD: $e^{-t}u(t)$.</li>
+        <li><b>Tín hiệu nhân quả / phi nhân quả:</b>
+          <ul>
+            <li><i>Nhân quả:</i> $x(t)=0, \forall t<0$ (hoặc $x[n]=0, \forall n<0$). VD: $e^{-t}u(t)$.</li>
+            <li><i>Phi nhân quả:</i> $x(t)\ne 0$ tại ít nhất một giá trị $t<0$ (hoặc $x[n]\ne 0$ tại ít nhất một $n<0$). VD: $e^{2t}u(-t)$, $\Pi(t/2)$, $x[n]=\delta[n+1]+2\delta[n]$.</li>
+          </ul>
+        </li>
         <li><b>Tín hiệu năng lượng / công suất:</b>
           <ul>
             <li><i>Năng lượng:</i> $E = \int_{-\infty}^{\infty} |x(t)|^2 dt$. Là <b>tín hiệu năng lượng</b> nếu $0 < E < \infty$ (khi đó $P=0$). VD: xung chữ nhật $\Pi(t/T)$, hàm mũ suy giảm $e^{-at}u(t)$ ($a>0$).</li>
@@ -826,6 +837,180 @@ const MOCK_EXAMS = [
         ]
       }
     ]
+  },
+  {
+    id: "exam3",
+    title: "Đề thi thử số 3 – Chuẩn Đề cương PDF (4 dạng BT + Lý thuyết)",
+    durationMinutes: 90,
+    subtitle: "Gồm 5 câu (10 điểm) • Bám sát 100% cấu trúc De_cuong_on_tap_Tin_hieu_va_he_thong.pdf",
+    questions: [
+      {
+        id: "e3q1",
+        pts: 2.0,
+        title: "Câu 1 (2.0 điểm – Lý thuyết Đề cương PDF Mục 1–3)",
+        promptHtml: R`a) Phân biệt <b>tín hiệu nhân quả / phi nhân quả</b> và <b>tín hiệu tương tự / tín hiệu số</b> (nêu khái niệm, cách biểu diễn và ví dụ minh họa).<br/>b) ROC của biến đổi Z là gì? Nêu điều kiện để một hệ thống LTI rời rạc vừa <b>nhân quả</b> vừa <b>ổn định BIBO</b> theo ROC và vị trí điểm cực (so sánh ngắn gọn với biến đổi Laplace).`,
+        solutionHtml: R`
+          <ul>
+            <li><b>a)</b>
+              <ul>
+                <li><i>Tín hiệu nhân quả:</i> $x(t)=0,\forall t<0$ ($x[n]=0,\forall n<0$). VD: $e^{-2t}u(t)$. <i>Tín hiệu phi nhân quả:</i> tồn tại $t<0$ (hoặc $n<0$) mà tín hiệu khác $0$. VD: $\Pi(t/2)$, $\delta[n+1]+2\delta[n]$.</li>
+                <li><i>Tín hiệu tương tự (Analog):</i> liên tục cả về thời gian lẫn biên độ (VD: điện áp micro $5\cos(100\pi t)$). <i>Tín hiệu số (Digital):</i> rời rạc cả về thời gian (lấy mẫu) và biên độ (lượng tử hóa &amp; mã hóa nhị phân, VD: chuỗi bit $\{0,1\}$).</li>
+              </ul>
+            </li>
+            <li><b>b)</b> ROC là tập hợp $z\in\mathbb{C}$ để $\sum_{n=-\infty}^{\infty}|x[n]z^{-n}|<\infty$. Hệ LTI rời rạc <i>nhân quả</i> khi ROC có dạng $|z|>r_{\max}$ (chứa $\infty$); <i>ổn định BIBO</i> khi ROC chứa đường tròn đơn vị $|z|=1$. Vậy vừa nhân quả vừa ổn định BIBO $\iff$ mọi điểm cực nằm hẳn bên trong đường tròn đơn vị ($|p_i|<1$). Tương tự ở Laplace: ROC nhân quả $\text{Re}(s)>\sigma_{\max}$, ổn định $\iff$ chứa trục ảo $\text{Re}(s)=0 \iff \text{Re}(p_i)<0$.</li>
+          </ul>
+        `,
+        rubric: [
+          { text: "Phân biệt đúng tín hiệu nhân quả / phi nhân quả kèm ví dụ", pts: 0.5 },
+          { text: "Phân biệt đúng tín hiệu tương tự / tín hiệu số kèm ví dụ", pts: 0.5 },
+          { text: "Định nghĩa đúng ROC và nêu điều kiện nhân quả, ổn định theo ZT", pts: 0.5 },
+          { text: "Nêu đúng điều kiện kết hợp $|p_i|<1$ và so sánh được với Laplace $\\text{Re}(p_i)<0$", pts: 0.5 }
+        ]
+      },
+      {
+        id: "e3q2",
+        pts: 2.0,
+        title: "Câu 2 (2.0 điểm – BT1: CTFT & Hệ LTI liên tục)",
+        promptHtml: R`Cho hệ thống LTI liên tục có đáp ứng xung $h(t) = e^{-3t}u(t)$ và tín hiệu vào $x(t) = e^{-t}u(t)$.<br/>a) Tra bảng tìm $X(\omega)$, $H(\omega)$ và suy ra phổ ngõ ra $Y(\omega)$.<br/>b) Xác định phổ biên độ $|Y(\omega)|$ và phổ pha $\arg Y(\omega)$ (nêu rõ các điểm phổ bằng $0$ nếu có).<br/>c) Dùng biến đổi Fourier ngược tìm $y(t)$.`,
+        solutionHtml: R`
+          <p><b>a)</b> Theo bảng CTFT ($e^{-at}u(t) \leftrightarrow \frac{1}{a+j\omega}$ với $a>0$):</p>
+          $$X(\omega) = \frac{1}{1+j\omega}, \quad H(\omega) = \frac{1}{3+j\omega} \implies Y(\omega) = X(\omega)H(\omega) = \frac{1}{(1+j\omega)(3+j\omega)} = \frac{1}{(3-\omega^2)+j4\omega}$$
+          <p><b>b)</b> Phổ biên độ và phổ pha:</p>
+          $$|Y(\omega)| = \frac{1}{\sqrt{(1+\omega^2)(9+\omega^2)}} = \frac{1}{\sqrt{\omega^4 + 10\omega^2 + 9}}$$
+          <p>Do mẫu số không có nghiệm thực và tử số bằng $1\ne 0$, phổ $|Y(\omega)|$ <b>không có điểm bằng $0$ hữu hạn</b> (chỉ tiến về $0$ khi $|\omega|\to\infty$).</p>
+          $$\arg Y(\omega) = -\arctan(\omega) - \arctan\left(\frac{\omega}{3}\right)$$
+          <p><i>Lưu ý dấu:</i> tại $\omega = \pm\sqrt{3}$, phần thực mẫu số $3-\omega^2$ đổi dấu bằng $0$ nên $\arg Y(\pm\sqrt{3})=\mp\frac{\pi}{2}$; khi $\omega\to +\infty$, $\arg Y(\omega)\to -\pi$.</p>
+          <p><b>c)</b> Tách phân thức đơn giản:</p>
+          $$Y(\omega) = \frac{1/2}{1+j\omega} - \frac{1/2}{3+j\omega} \xrightarrow{\text{ICTFT}} y(t) = \frac{1}{2}\big(e^{-t} - e^{-3t}\big)u(t)$$
+        `,
+        rubric: [
+          { text: "Tìm đúng $X(\\omega)$, $H(\\omega)$ và $Y(\\omega)$", pts: 0.5 },
+          { text: "Tìm đúng phổ biên độ $|Y(\\omega)|$ và kết luận không có điểm 0 hữu hạn", pts: 0.5 },
+          { text: "Viết đúng phổ pha $\\arg Y(\\omega)$ (tránh lỗi góc phần tư khi $|\\omega|>\\sqrt{3}$)", pts: 0.5 },
+          { text: "Tách phân thức và biến đổi ngược đúng $y(t)=\\frac{1}{2}(e^{-t}-e^{-3t})u(t)$", pts: 0.5 }
+        ]
+      },
+      {
+        id: "e3q3",
+        pts: 2.0,
+        title: "Câu 3 (2.0 điểm – BT2: Tích chập & DTFT rời rạc)",
+        promptHtml: R`Cho hệ thống LTI rời rạc có đáp ứng xung $h[n] = 2\delta[n] - \delta[n-1]$ và tín hiệu vào $x[n] = \delta[n] + 2\delta[n-1] - \delta[n-2]$.<br/>a) Tính tích chập $y[n] = x[n]*h[n]$ trực tiếp theo tổng xung đơn vị.<br/>b) Tìm DTFT $X(e^{j\omega})$, $H(e^{j\omega})$, tính $Y(e^{j\omega}) = X(e^{j\omega})H(e^{j\omega})$ và dùng DTFT ngược kiểm chứng lại $y[n]$.`,
+        solutionHtml: R`
+          <p><b>a) Tích chập trực tiếp:</b></p>
+          $$y[n] = (\delta[n]+2\delta[n-1]-\delta[n-2])*(2\delta[n]-\delta[n-1])$$
+          $$= 2\delta[n] + (-1+4)\delta[n-1] + (-2-2)\delta[n-2] + \delta[n-3] = 2\delta[n] + 3\delta[n-1] - 4\delta[n-2] + \delta[n-3]$$
+          <p><b>b) Miền tần số DTFT:</b></p>
+          $$X(e^{j\omega}) = 1 + 2e^{-j\omega} - e^{-j2\omega}, \qquad H(e^{j\omega}) = 2 - e^{-j\omega}$$
+          $$Y(e^{j\omega}) = (1 + 2e^{-j\omega} - e^{-j2\omega})(2 - e^{-j\omega}) = 2 + 3e^{-j\omega} - 4e^{-j2\omega} + e^{-j3\omega}$$
+          <p>Dùng DTFT ngược ($a_k e^{-jk\omega} \leftrightarrow a_k\delta[n-k]$): $y[n] = 2\delta[n] + 3\delta[n-1] - 4\delta[n-2] + \delta[n-3]$ (khớp hoàn toàn câu a).</p>
+        `,
+        rubric: [
+          { text: "Tính đúng tích chập $y[n] = 2\\delta[n]+3\\delta[n-1]-4\\delta[n-2]+\\delta[n-3]$", pts: 1.0 },
+          { text: "Tìm đúng $X(e^{j\\omega})$ và $H(e^{j\\omega})$", pts: 0.5 },
+          { text: "Khai triển đúng $Y(e^{j\\omega})$ và IDTFT đối chiếu khớp câu a", pts: 0.5 }
+        ]
+      },
+      {
+        id: "e3q4",
+        pts: 2.0,
+        title: "Câu 4 (2.0 điểm – BT3: Sơ đồ khối Z, Cực–Zero, ROC & Ổn định)",
+        promptHtml: R`Cho hệ thống LTI rời rạc nhân quả có sơ đồ khối hồi tiếp âm như hình vẽ, với nhánh thuận $H_1(z) = \dfrac{1}{1 - 0.75z^{-1}}$ và nhánh hồi tiếp $H_2(z) = 0.125z^{-2}$.
+          <div class="block-diagram">
+            <svg class="bd-svg" viewBox="0 0 520 150" width="500" height="145">
+              <defs><marker id="e3zArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+              <line x1="20" y1="50" x2="82" y2="50" class="bd-line" marker-end="url(#e3zArr)"/>
+              <text x="26" y="40" class="bd-text">X(z)</text>
+              <circle cx="100" cy="50" r="14" class="bd-sum"/>
+              <text x="95" y="54" class="bd-text">+</text>
+              <text x="96" y="76" class="bd-text">−</text>
+              <line x1="114" y1="50" x2="195" y2="50" class="bd-line" marker-end="url(#e3zArr)"/>
+              <rect x="200" y="25" width="135" height="50" rx="6" class="bd-box"/>
+              <text x="267" y="48" text-anchor="middle" class="bd-text">H₁(z)</text>
+              <text x="267" y="65" text-anchor="middle" class="bd-sub">1 / (1 − 0.75z⁻¹)</text>
+              <line x1="335" y1="50" x2="490" y2="50" class="bd-line" marker-end="url(#e3zArr)"/>
+              <text x="458" y="40" class="bd-text">Y(z)</text>
+              <circle cx="405" cy="50" r="3.5" class="bd-arrow"/>
+              <polyline points="405,50 405,115 320,115" class="bd-line" marker-end="url(#e3zArr)"/>
+              <rect x="195" y="92" width="120" height="44" rx="6" class="bd-box"/>
+              <text x="255" y="112" text-anchor="middle" class="bd-text">H₂(z) = 0.125z⁻²</text>
+              <text x="255" y="128" text-anchor="middle" class="bd-sub">Nhánh hồi tiếp</text>
+              <polyline points="195,115 100,115 100,67" class="bd-line" marker-end="url(#e3zArr)"/>
+            </svg>
+          </div>
+          a) Thiết lập hàm truyền đạt $H(z) = \dfrac{Y(z)}{X(z)}$ và tìm các điểm cực, điểm không, ROC.<br/>b) Xét tính ổn định BIBO của hệ thống.<br/>c) Tìm đáp ứng xung $h[n]$ và lập phương trình sai phân mô tả hệ thống.`,
+        solutionHtml: R`
+          <p><b>a) Hàm truyền đạt hồi tiếp âm:</b></p>
+          $$H(z) = \frac{H_1(z)}{1 + H_1(z)H_2(z)} = \frac{\frac{1}{1 - 0.75z^{-1}}}{1 + \frac{0.125z^{-2}}{1 - 0.75z^{-1}}} = \frac{1}{1 - 0.75z^{-1} + 0.125z^{-2}} = \frac{z^2}{(z - 0.5)(z - 0.25)}$$
+          <ul>
+            <li>Điểm không (zero): $z_{1,2} = 0$ (bội 2).</li>
+            <li>Điểm cực (pole): $p_1 = 0.5$, $p_2 = 0.25$.</li>
+            <li>Vì hệ thống nhân quả nên ROC: $|z| > 0.5$.</li>
+          </ul>
+          <p><b>b) Xét ổn định BIBO:</b> ROC $|z|>0.5$ chứa đường tròn đơn vị $|z|=1$ (cả 2 cực đều nằm bên trong $|z|=1$) $\implies$ Hệ thống <b>ổn định BIBO</b>.</p>
+          <p><b>c) Tìm $h[n]$ và phương trình sai phân:</b></p>
+          $$\frac{H(z)}{z} = \frac{z}{(z-0.5)(z-0.25)} = \frac{2}{z-0.5} - \frac{1}{z-0.25} \implies h[n] = \big[2(0.5)^n - (0.25)^n\big]u[n]$$
+          <p>Từ $H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1 - 0.75z^{-1} + 0.125z^{-2}} \implies$ PTSP: $y[n] - 0.75y[n-1] + 0.125y[n-2] = x[n]$.</p>
+        `,
+        rubric: [
+          { text: "Thiết lập đúng $H(z)$ từ sơ đồ hồi tiếp âm", pts: 0.5 },
+          { text: "Tìm đúng điểm cực $0.5; 0.25$, điểm không $0$ (bội 2), ROC $|z|>0.5$ và kết luận ổn định", pts: 0.5 },
+          { text: "ZT ngược tìm đúng $h[n]=[2(0.5)^n-(0.25)^n]u[n]$", pts: 0.5 },
+          { text: "Viết đúng phương trình sai phân", pts: 0.5 }
+        ]
+      },
+      {
+        id: "e3q5",
+        pts: 2.0,
+        title: "Câu 5 (2.0 điểm – BT4: Sơ đồ bộ tích phân & Biến đổi Laplace)",
+        promptHtml: R`Cho sơ đồ khối hệ thống LTI liên tục gồm 2 bộ tích phân lý tưởng ($\int$) và các nhánh hồi tiếp âm như hình vẽ.
+          <div class="block-diagram">
+            <svg class="bd-svg" viewBox="0 0 560 175" width="540" height="170">
+              <defs><marker id="e3sArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+              <line x1="15" y1="45" x2="72" y2="45" class="bd-line" marker-end="url(#e3sArr)"/>
+              <text x="20" y="35" class="bd-text">x(t)</text>
+              <circle cx="90" cy="45" r="14" class="bd-sum"/>
+              <text x="85" y="49" class="bd-text">+</text>
+              <text x="85" y="71" class="bd-text">−</text>
+              <line x1="104" y1="45" x2="178" y2="45" class="bd-line" marker-end="url(#e3sArr)"/>
+              <text x="140" y="35" text-anchor="middle" class="bd-sub">y''(t)</text>
+              <rect x="183" y="25" width="76" height="40" rx="6" class="bd-box"/>
+              <text x="221" y="50" text-anchor="middle" class="bd-text">∫ dt</text>
+              <line x1="259" y1="45" x2="340" y2="45" class="bd-line" marker-end="url(#e3sArr)"/>
+              <text x="298" y="35" text-anchor="middle" class="bd-sub">y'(t)</text>
+              <circle cx="298" cy="45" r="3.5" class="bd-arrow"/>
+              <rect x="345" y="25" width="76" height="40" rx="6" class="bd-box"/>
+              <text x="383" y="50" text-anchor="middle" class="bd-text">∫ dt</text>
+              <line x1="421" y1="45" x2="530" y2="45" class="bd-line" marker-end="url(#e3sArr)"/>
+              <text x="502" y="35" class="bd-text">y(t)</text>
+              <circle cx="465" cy="45" r="3.5" class="bd-arrow"/>
+              <polyline points="298,45 298,100 245,100" class="bd-line" marker-end="url(#e3sArr)"/>
+              <rect x="195" y="84" width="46" height="32" rx="6" class="bd-box"/>
+              <text x="218" y="105" text-anchor="middle" class="bd-text">5</text>
+              <polyline points="195,100 90,100 90,62" class="bd-line" marker-end="url(#e3sArr)"/>
+              <polyline points="465,45 465,148 245,148" class="bd-line" marker-end="url(#e3sArr)"/>
+              <rect x="195" y="132" width="46" height="32" rx="6" class="bd-box"/>
+              <text x="218" y="153" text-anchor="middle" class="bd-text">6</text>
+              <polyline points="195,148 90,148 90,62" class="bd-line" marker-end="url(#e3sArr)"/>
+            </svg>
+          </div>
+          a) Thiết lập phương trình vi phân liên hệ giữa $x(t)$ và $y(t)$.<br/>b) Với điều kiện nghỉ ban đầu ($y(0^-)=y'(0^-)=0$), tìm $Y(s)$ theo $X(s)$.<br/>c) Khi $x(t)=u(t)$, phân tích $Y(s)$ thành phân thức đơn giản và dùng biến đổi Laplace ngược tìm $y(t)$.`,
+        solutionHtml: R`
+          <p><b>a)</b> Đầu ra bộ cộng là $y''(t) = x(t) - 5y'(t) - 6y(t) \implies y''(t) + 5y'(t) + 6y(t) = x(t)$.</p>
+          <p><b>b)</b> Áp dụng biến đổi Laplace với điều kiện nghỉ ban đầu $y(0^-)=y'(0^-)=0$:</p>
+          $$(s^2 + 5s + 6)Y(s) = X(s) \implies Y(s) = \frac{1}{(s+2)(s+3)}X(s)$$
+          <p><b>c)</b> Khi $x(t)=u(t) \Rightarrow X(s)=\frac{1}{s}$:</p>
+          $$Y(s) = \frac{1}{s(s+2)(s+3)} = \frac{1/6}{s} - \frac{1/2}{s+2} + \frac{1/3}{s+3}$$
+          <p>Biến đổi Laplace ngược:</p>
+          $$y(t) = \left(\frac{1}{6} - \frac{1}{2}e^{-2t} + \frac{1}{3}e^{-3t}\right)u(t)$$
+        `,
+        rubric: [
+          { text: "Đọc đúng sơ đồ và lập được PTVP $y''(t)+5y'(t)+6y(t)=x(t)$", pts: 0.5 },
+          { text: "Laplace đúng với điều kiện nghỉ ban đầu tìm ra $Y(s)$", pts: 0.5 },
+          { text: "Tách đúng phân thức đơn giản khi $x(t)=u(t)$", pts: 0.5 },
+          { text: "Biến đổi Laplace ngược đúng $y(t)$ (ghi đủ $u(t)$)", pts: 0.5 }
+        ]
+      }
+    ]
   }
 ];
 
@@ -1261,3 +1446,574 @@ const TEXTBOOK_EXAMPLES = [
     remarkHtml: R`Hệ có cực $p_1=1/2, p_2=1/4$ đều nằm hẳn trong vòng tròn đơn vị ($|p_i|<1$) $\Rightarrow$ Hệ <b>IIR, nhân quả và ổn định BIBO</b>. Khi $n\to\infty$, đáp ứng nhảy bậc tiến về giá trị xác lập $s[\infty] = H(1) = \frac{1}{1 - 3/4 + 1/8} = \frac{8}{3}$.`
   }
 ];
+
+/* ==================== ĐỀ CƯƠNG PDF: LÝ THUYẾT & 8 BÀI TẬP 4 DẠNG ==================== */
+const DECUONG_THEORY_SUMMARY = [
+  {
+    id: "dcs1",
+    title: "1. Các loại tín hiệu (6 loại bắt buộc)",
+    html: R`
+      <ul>
+        <li><b>Liên tục $x(t)$ vs Rời rạc $x[n]$:</b> $x(t)$ xác định với mọi $t\in\mathbb{R}$; $x[n]=x(nT_s)$ chỉ xác định tại $n\in\mathbb{Z}$.</li>
+        <li><b>Tương tự (Analog) vs Số (Digital):</b> Tương tự liên tục cả thời gian lẫn biên độ (VD: $5\cos(100\pi t)$); Số rời rạc cả thời gian lẫn biên độ (sau lấy mẫu + lượng tử hóa, VD: chuỗi bit $\{0,1\}$).</li>
+        <li><b>Nhân quả vs Phi nhân quả:</b> Nhân quả khi $x(t)=0,\forall t<0$ (hoặc $x[n]=0,\forall n<0$, VD: $e^{-2t}u(t)$); Phi nhân quả khi khác $0$ tại ít nhất một giá trị $t<0$ (hoặc $n<0$, VD: $\Pi(t/2)$, $\delta[n+1]+2\delta[n]$).</li>
+      </ul>
+    `
+  },
+  {
+    id: "dcs2",
+    title: "2. Bốn tính chất hệ thống & Cách kiểm tra",
+    html: R`
+      <ul>
+        <li><b>Tuyến tính:</b> $T\{ax_1+bx_2\} = aT\{x_1\}+bT\{x_2\}$ (cộng + đồng nhất).</li>
+        <li><b>Bất biến theo thời gian:</b> $x(t)\to y(t) \implies x(t-t_0)\to y(t-t_0)$ (thay $t\leftarrow t-t_0$ vào biểu thức $y(t)$ phải khớp $T\{x(t-t_0)\}$).</li>
+        <li><b>Nhân quả:</b> $y(t_0)$ chỉ phụ thuộc $x(\tau)$ với $\tau\le t_0$. Hệ LTI nhân quả $\iff h(t)=0,\forall t<0$ ($h[n]=0,\forall n<0$).</li>
+        <li><b>Ổn định BIBO:</b> $|x|\le M_x<\infty \implies |y|\le M_y<\infty$. Hệ LTI ổn định $\iff \int_{-\infty}^{\infty}|h(t)|dt<\infty$ (hoặc $\sum_{n=-\infty}^{\infty}|h[n]|<\infty$).</li>
+      </ul>
+    `
+  },
+  {
+    id: "dcs3",
+    title: "3. Đối chiếu 4 phép biến đổi (CTFT, DTFT, LT, ZT) & ROC",
+    html: R`
+      <table class="a4-table">
+        <thead>
+          <tr><th>Phép biến đổi</th><th>Tín hiệu &amp; Biến số</th><th>Điều kiện hội tụ / ROC &amp; Ứng dụng</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>CTFT</b></td>
+            <td>Liên tục, $s=j\omega$</td>
+            <td>Hội tụ nếu $\int_{-\infty}^\infty |x(t)|dt<\infty$; tìm phổ biên độ $|X(\omega)|$, pha $\arg X(\omega)$, lọc liên tục.</td>
+          </tr>
+          <tr>
+            <td><b>DTFT</b></td>
+            <td>Rời rạc, $z=e^{j\omega}$</td>
+            <td>Hội tụ nếu $\sum |x[n]|<\infty$; phổ tuần hoàn chu kỳ $2\pi$, phân tích đáp ứng tần số $H(e^{j\omega})$.</td>
+          </tr>
+          <tr>
+            <td><b>Laplace (LT)</b></td>
+            <td>Liên tục, $s=\sigma+j\omega$</td>
+            <td>ROC dạng dải $\sigma_1<\text{Re}(s)<\sigma_2$. Nhân quả: $\text{Re}(s)>\sigma_{\max}$; Ổn định: chứa trục ảo $\text{Re}(s)=0$.</td>
+          </tr>
+          <tr>
+            <td><b>Biến đổi Z 2 phía</b></td>
+            <td>Rời rạc, $z=re^{j\omega}$</td>
+            <td>ROC dạng vành khăn $r_1<|z|<r_2$. Nhân quả: $|z|>r_{\max}$; Ổn định: chứa $|z|=1$. Vừa NQ + ổn định $\iff |p_i|<1$.</td>
+          </tr>
+        </tbody>
+      </table>
+    `
+  },
+  {
+    id: "dcs4",
+    title: "4. Hệ LTI, Đáp ứng xung, Tích chập & Hàm truyền đạt",
+    html: R`
+      <ul>
+        <li><b>Đáp ứng xung $h(t)=T\{\delta(t)\}$ ($h[n]=T\{\delta[n]\}$):</b> Đặc trưng hoàn toàn cho hệ LTI.</li>
+        <li><b>Tích chập:</b> $y(t)=x(t)*h(t)=\int_{-\infty}^{\infty} x(\tau)h(t-\tau)d\tau$; &nbsp; $y[n]=\sum_{k=-\infty}^{\infty} x[k]h[n-k]$.</li>
+        <li><b>Liên hệ 4 đại lượng:</b> Tín hiệu vào $x$ $\xrightarrow{*h}$ Ngõ ra $y$; trong miền biến đổi: $Y(\omega)=X(\omega)H(\omega)$, $Y(s)=X(s)H(s)$, $Y(z)=X(z)H(z)$.</li>
+      </ul>
+    `
+  }
+];
+
+const DECUONG_EXERCISES = [
+  {
+    id: "dc1",
+    group: "BT1 · CTFT",
+    tag: "Dạng BT 1 · Bài 1",
+    chapter: "CTFT & LTI liên tục",
+    source: "Đề cương PDF · Phần 2.1",
+    title: "CTFT hàm mũ nhân quả, phổ biên độ/pha & CTFT ngược",
+    promptHtml: R`Cho hệ thống LTI liên tục có đáp ứng xung $h(t) = e^{-4t}u(t)$ và tín hiệu vào $x(t) = e^{-2t}u(t)$.<br/>a) Tìm $X(\omega)$ và $H(\omega)$ bằng cách tra bảng CTFT.<br/>b) Suy ra biểu thức phổ ngõ ra $Y(\omega) = X(\omega)H(\omega)$.<br/>c) Tìm phổ biên độ $|Y(\omega)|$ và phổ pha $\arg Y(\omega)$ (chú ý dấu của $Y(\omega)$ và các điểm phổ bằng $0$).<br/>d) Dùng CTFT ngược (hoặc kiểm chứng bằng tích chập) để tìm tín hiệu ra $y(t)$.`,
+    hintHtml: R`Tra bảng cặp $e^{-at}u(t) \leftrightarrow \frac{1}{a+j\omega}$ ($a>0$). Khi tìm pha $\arg\frac{1}{(8-\omega^2)+j6\omega}$, tránh dùng trực tiếp $-\arctan\frac{6\omega}{8-\omega^2}$ vì dễ sai góc phần tư khi $|\omega| > 2\sqrt{2}$; hãy tách thành $-\arctan(\omega/2) - \arctan(\omega/4)$.`,
+    solutionHtml: R`
+      <p><b>a) Tra bảng CTFT:</b></p>
+      $$X(\omega) = \frac{1}{2+j\omega}, \qquad H(\omega) = \frac{1}{4+j\omega}$$
+      <p><b>b) Phổ ngõ ra $Y(\omega)$:</b></p>
+      $$Y(\omega) = X(\omega)H(\omega) = \frac{1}{(2+j\omega)(4+j\omega)} = \frac{1}{(8 - \omega^2) + j6\omega}$$
+      <p><b>c) Phổ biên độ &amp; Phổ pha:</b></p>
+      $$|Y(\omega)| = \frac{1}{\sqrt{(4+\omega^2)(16+\omega^2)}} = \frac{1}{\sqrt{\omega^4 + 20\omega^2 + 64}}$$
+      <p>• Tử số bằng $1 \ne 0$ và mẫu số luôn $\ge 8 > 0$, nên phổ $|Y(\omega)|$ <b>không có điểm bằng $0$ hữu hạn</b> (đạt cực đại $|Y(0)| = \frac{1}{8}$ và tiến về $0$ khi $|\omega|\to\infty$).</p>
+      $$\arg Y(\omega) = \arg(1) - \arg(2+j\omega) - \arg(4+j\omega) = -\arctan\left(\frac{\omega}{2}\right) - \arctan\left(\frac{\omega}{4}\right)$$
+      <p>• Tại $\omega = \pm 2\sqrt{2}$, phần thực mẫu số $8-\omega^2 = 0$ (thuần ảo) nên $\arg Y(\pm 2\sqrt{2}) = \mp\frac{\pi}{2}$; khi $|\omega| > 2\sqrt{2}$, phần thực mẫu số âm nên pha nằm trong khoảng $(-\pi, -\pi/2)$ với $\omega > 0$ và tiến về $-\pi$ khi $\omega \to +\infty$.</p>
+      <p><b>d) CTFT ngược tìm $y(t)$:</b> Tách phân thức đơn giản:</p>
+      $$Y(\omega) = \frac{1/2}{2+j\omega} - \frac{1/2}{4+j\omega} \xrightarrow{\text{ICTFT}} y(t) = \frac{1}{2}\big(e^{-2t} - e^{-4t}\big)u(t)$$
+    `,
+    remarkHtml: R`<b>Kiểm chứng bằng tích chập:</b> $y(t) = \int_0^t e^{-2\tau}e^{-4(t-\tau)}d\tau = e^{-4t}\int_0^t e^{2\tau}d\tau = \frac{1}{2}(e^{-2t}-e^{-4t})u(t)$ (khớp 100%). Hệ nhân quả ($h(t)=0,\forall t<0$) và ổn định ($\int_0^\infty e^{-4t}dt = \frac{1}{4} < \infty$).`,
+    rubric: [
+      { text: "Tra bảng đúng $X(\\omega)$ và $H(\\omega)$", pts: 0.5 },
+      { text: "Tìm đúng $Y(\\omega)$ và phổ biên độ $|Y(\\omega)|$ (nêu không có điểm 0 hữu hạn)", pts: 0.5 },
+      { text: "Tìm đúng phổ pha $\\arg Y(\\omega)$ (xét đúng dấu phần thực tại $|\\omega|\\ge 2\\sqrt{2}$)", pts: 0.5 },
+      { text: "Tách phân thức và biến đổi ngược đúng $y(t)$", pts: 0.5 }
+    ]
+  },
+  {
+    id: "dc2",
+    group: "BT1 · CTFT",
+    tag: "Dạng BT 1 · Bài 2",
+    chapter: "CTFT & LTI liên tục",
+    source: "Đề cương PDF · Phần 2.1 (Điểm 0 & Dấu phổ)",
+    title: "CTFT xung chữ nhật, điểm phổ bằng 0, nhảy pha ±π & trễ thời gian",
+    promptHtml: R`Cho tín hiệu vào $x(t) = \Pi\!\left(\dfrac{t}{2}\right)$ (bằng $1$ khi $|t|<1$, bằng $0$ khi $|t|>1$) đi qua hệ thống LTI có đáp ứng xung $h(t) = \delta(t) + \delta(t - 2)$.<br/>a) Tra bảng tìm $X(\omega)$, $H(\omega)$ và suy ra $Y(\omega)$.<br/>b) Tìm phổ biên độ $|Y(\omega)|$, các điểm tại đó phổ bằng $0$ và biểu thức phổ pha $\arg Y(\omega)$ (chú ý dấu của $Y(\omega)$).<br/>c) Dùng CTFT ngược tìm $y(t)$ và kiểm chứng bằng tích chập.`,
+    hintHtml: R`Tra bảng: $\Pi(t/\tau) \leftrightarrow \tau\operatorname{Sa}\left(\frac{\omega\tau}{2}\right)$ với $\operatorname{Sa}(u)=\frac{\sin u}{u}$, và $\delta(t-t_0)\leftrightarrow e^{-j\omega t_0}$. Rút $e^{-j\omega}$ làm nhân tử chung trong $H(\omega) = 1 + e^{-j2\omega}$.`,
+    solutionHtml: R`
+      <p><b>a) Tra bảng CTFT:</b></p>
+      $$X(\omega) = 2\operatorname{Sa}(\omega) = \frac{2\sin\omega}{\omega}, \qquad H(\omega) = 1 + e^{-j2\omega} = e^{-j\omega}\big(e^{j\omega}+e^{-j\omega}\big) = 2\cos(\omega)\,e^{-j\omega}$$
+      $$Y(\omega) = X(\omega)H(\omega) = \frac{4\sin\omega\cos\omega}{\omega}e^{-j\omega} = \frac{2\sin(2\omega)}{\omega}e^{-j\omega} = 4\operatorname{Sa}(2\omega)\,e^{-j\omega}$$
+      <p><b>b) Phổ biên độ, điểm phổ bằng $0$ và phổ pha:</b></p>
+      $$|Y(\omega)| = \left|\frac{2\sin(2\omega)}{\omega}\right| = 4|\operatorname{Sa}(2\omega)|$$
+      <ul>
+        <li><b>Các điểm phổ bằng $0$:</b> $\sin(2\omega)=0$ với $\omega\ne 0 \iff 2\omega = k\pi \iff \omega = \frac{k\pi}{2}$ ($k \in \mathbb{Z}\setminus\{0\}$). Tại $\omega = 0$, giới hạn $Y(0) = 4$.</li>
+        <li><b>Phổ pha $\arg Y(\omega)$ (chú ý dấu của $\operatorname{Sa}(2\omega)$):</b>
+          $$\arg Y(\omega) = \begin{cases} -\omega, & \text{khi } \operatorname{Sa}(2\omega) > 0 \\ -\omega \pm \pi, & \text{khi } \operatorname{Sa}(2\omega) < 0 \end{cases}$$
+          (Tại các điểm $\omega = \frac{k\pi}{2}$ với $k\ne 0$, biên độ bằng $0$ nên pha nhảy $\pm\pi$ và không xác định tại đúng điểm đó).
+        </li>
+      </ul>
+      <p><b>c) CTFT ngược tìm $y(t)$:</b> Vì $\Pi(t/4) \leftrightarrow 4\operatorname{Sa}(2\omega)$, kết hợp tính chất dịch thời gian ($\cdot e^{-j\omega} \leftrightarrow t \to t-1$):</p>
+      $$y(t) = \Pi\!\left(\frac{t - 1}{4}\right) = \begin{cases} 1, & -1 < t < 3 \\ 0, & \text{ngược lại} \end{cases}$$
+    `,
+    remarkHtml: R`<b>Kiểm chứng bằng tích chập:</b> $y(t) = x(t)*[\delta(t)+\delta(t-2)] = \Pi\left(\frac{t}{2}\right) + \Pi\left(\frac{t-2}{2}\right)$ là tổng 2 xung liên tiếp trên $(-1,1)$ và $(1,3)$, ghép thành đúng xung rộng $4$ trên $(-1,3)$: $\Pi\left(\frac{t-1}{4}\right)$. Đây là bài cực hay ra để kiểm tra kỹ năng xử lý dấu của hàm $\operatorname{Sa}$ trong phổ pha.`,
+    rubric: [
+      { text: "Tra bảng đúng $X(\\omega)$, $H(\\omega)$ và rút gọn được $Y(\\omega)=4\\operatorname{Sa}(2\\omega)e^{-j\\omega}$", pts: 0.5 },
+      { text: "Xác định đúng $|Y(\\omega)|$ và các điểm phổ bằng 0 ($\\omega=k\\pi/2, k\\ne 0$)", pts: 0.5 },
+      { text: "Viết đúng $\\arg Y(\\omega)$ phân 2 nhánh dấu ($-\\omega$ và $-\\omega\\pm\\pi$)", pts: 0.5 },
+      { text: "CTFT ngược tìm đúng $y(t)=\\Pi((t-1)/4)$ và đối chiếu tích chập", pts: 0.5 }
+    ]
+  },
+  {
+    id: "dc3",
+    group: "BT2 · DTFT",
+    tag: "Dạng BT 2 · Bài 3",
+    chapter: "Tích chập & DTFT rời rạc",
+    source: "Đề cương PDF · Phần 2.2",
+    title: "Tích chập dãy xung đơn vị & Kiểm chứng qua DTFT / DTFT ngược",
+    promptHtml: R`Cho tín hiệu vào $x[n] = 2\delta[n] - \delta[n-1] + 3\delta[n-2]$ và hệ thống LTI rời rạc có đáp ứng xung $h[n] = \delta[n] + 2\delta[n-1] - \delta[n-2]$.<br/>a) Tính tích chập $y[n] = x[n]*h[n]$ trực tiếp.<br/>b) Tìm DTFT $X(e^{j\omega})$ và $H(e^{j\omega})$.<br/>c) Tính $Y(e^{j\omega}) = X(e^{j\omega})H(e^{j\omega})$, khai triển đa thức theo $e^{-jk\omega}$ và dùng DTFT ngược xác định lại $y[n]$.`,
+    hintHtml: R`Nhớ tính chất dịch của xung: $\delta[n-a]*\delta[n-b] = \delta[n-(a+b)]$. Trong miền DTFT, $x[n-k] \leftrightarrow e^{-jk\omega}$ nên nhân $X(e^{j\omega})H(e^{j\omega})$ tương đương hoàn toàn với nhân 2 đa thức.`,
+    solutionHtml: R`
+      <p><b>a) Tích chập trực tiếp:</b></p>
+      $$y[n] = \big(2\delta[n] - \delta[n-1] + 3\delta[n-2]\big) * \big(\delta[n] + 2\delta[n-1] - \delta[n-2]\big)$$
+      <ul>
+        <li>Hệ số tại $n=0$: $2\cdot 1 = 2$</li>
+        <li>Hệ số tại $n=1$: $2\cdot 2 + (-1)\cdot 1 = 3$</li>
+        <li>Hệ số tại $n=2$: $2\cdot(-1) + (-1)\cdot 2 + 3\cdot 1 = -1$</li>
+        <li>Hệ số tại $n=3$: $(-1)\cdot(-1) + 3\cdot 2 = 7$</li>
+        <li>Hệ số tại $n=4$: $3\cdot(-1) = -3$</li>
+      </ul>
+      $$y[n] = 2\delta[n] + 3\delta[n-1] - \delta[n-2] + 7\delta[n-3] - 3\delta[n-4]$$
+      <p><b>b) DTFT của tín hiệu vào &amp; đáp ứng xung:</b></p>
+      $$X(e^{j\omega}) = 2 - e^{-j\omega} + 3e^{-j2\omega}, \qquad H(e^{j\omega}) = 1 + 2e^{-j\omega} - e^{-j2\omega}$$
+      <p><b>c) Khai triển $Y(e^{j\omega})$ &amp; DTFT ngược:</b></p>
+      $$Y(e^{j\omega}) = (2 - e^{-j\omega} + 3e^{-j2\omega})(1 + 2e^{-j\omega} - e^{-j2\omega}) = 2 + 3e^{-j\omega} - e^{-j2\omega} + 7e^{-j3\omega} - 3e^{-j4\omega}$$
+      <p>Dùng DTFT ngược ($a_k e^{-jk\omega} \leftrightarrow a_k\delta[n-k]$): $y[n] = 2\delta[n] + 3\delta[n-1] - \delta[n-2] + 7\delta[n-3] - 3\delta[n-4]$ (khớp chính xác câu a).</p>
+    `,
+    remarkHtml: R`<b>Mẹo kiểm tra nhanh trong phòng thi:</b> Tổng các mẫu ngõ ra luôn bằng tích tổng các mẫu ngõ vào và đáp ứng xung: $\sum y[n] = (\sum x[n])(\sum h[n])$. Ở đây $(2-1+3)(1+2-1) = 4\times 2 = 8$, còn $2+3-1+7-3 = 8$ (khớp tuyệt đối!).`,
+    rubric: [
+      { text: "Tính đúng tích chập trực tiếp $y[n]$ đủ 5 mẫu ($n=0\\dots 4$)", pts: 0.75 },
+      { text: "Viết đúng $X(e^{j\\omega})$ và $H(e^{j\\omega})$", pts: 0.5 },
+      { text: "Khai triển đúng $Y(e^{j\\omega})$ và IDTFT đối chiếu lại $y[n]$", pts: 0.75 }
+    ]
+  },
+  {
+    id: "dc4",
+    group: "BT2 · DTFT",
+    tag: "Dạng BT 2 · Bài 4",
+    chapter: "Tích chập & DTFT rời rạc",
+    source: "Đề cương PDF · Phần 2.2 (Xung hai phía)",
+    title: "Tích chập & DTFT với xung dịch sớm δ[n+1] (tín hiệu phi nhân quả)",
+    promptHtml: R`Cho tín hiệu phi nhân quả $x[n] = \delta[n+1] + 2\delta[n] + \delta[n-1]$ đi qua hệ thống LTI rời rạc có đáp ứng xung $h[n] = \delta[n] - 2\delta[n-1] + \delta[n-2]$.<br/>a) Tính tích chập $y[n] = x[n]*h[n]$.<br/>b) Tìm $X(e^{j\omega})$, $H(e^{j\omega})$ và tích $Y(e^{j\omega}) = X(e^{j\omega})H(e^{j\omega})$.<br/>c) Khai triển $Y(e^{j\omega})$ và dùng DTFT ngược tìm lại $y[n]$; nhận xét các mẫu bị triệt tiêu.`,
+    hintHtml: R`Chú ý dấu của số mũ $e^{+j\omega}$ ứng với $\delta[n+1]$! Để kiểm tra nhanh, tính giá trị tại $\omega=0$: $X(1)=4, H(1)=0 \implies Y(1) = \sum y[n] = 0$.`,
+    solutionHtml: R`
+      <p><b>a) Tích chập trực tiếp (từ $n = -1$ đến $n = 3$):</b></p>
+      <ul>
+        <li>$y[-1] = 1\cdot 1 = 1$</li>
+        <li>$y[0] = 1\cdot(-2) + 2\cdot 1 = 0$</li>
+        <li>$y[1] = 1\cdot 1 + 2\cdot(-2) + 1\cdot 1 = -2$</li>
+        <li>$y[2] = 2\cdot 1 + 1\cdot(-2) = 0$</li>
+        <li>$y[3] = 1\cdot 1 = 1$</li>
+      </ul>
+      $$y[n] = \delta[n+1] - 2\delta[n-1] + \delta[n-3] = \{1,\; \underset{\uparrow}{0},\; -2,\; 0,\; 1\}$$
+      <p><b>b) Biểu thức DTFT:</b></p>
+      $$X(e^{j\omega}) = e^{j\omega} + 2 + e^{-j\omega}, \qquad H(e^{j\omega}) = 1 - 2e^{-j\omega} + e^{-j2\omega}$$
+      $$Y(e^{j\omega}) = (e^{j\omega} + 2 + e^{-j\omega})(1 - 2e^{-j\omega} + e^{-j2\omega}) = e^{j\omega} - 2e^{-j\omega} + e^{-j3\omega}$$
+      <p><b>c) DTFT ngược:</b></p>
+      $$Y(e^{j\omega}) = 1\cdot e^{j\omega} + 0\cdot e^0 - 2\cdot e^{-j\omega} + 0\cdot e^{-j2\omega} + 1\cdot e^{-j3\omega} \xrightarrow{\text{IDTFT}} y[n] = \delta[n+1] - 2\delta[n-1] + \delta[n-3]$$
+    `,
+    remarkHtml: R`<b>Nhận xét ăn điểm:</b> $X(e^{j\omega}) = 2(1+\cos\omega) = 4\cos^2(\omega/2)$ (lọc thông thấp); $H(e^{j\omega}) = (1-e^{-j\omega})^2 = -4\sin^2(\omega/2)e^{-j\omega}$ (lọc thông cao, triệt tiêu thành phần DC tại $\omega=0$). Vì vậy $Y(e^{j\omega}) = -4\sin^2(\omega)e^{-j\omega}$ triệt tiêu cả DC ($\omega=0$) lẫn tần số cao nhất ($\omega=\pi$), làm các mẫu tại $n=0$ và $n=2$ bằng $0$.`,
+    rubric: [
+      { text: "Tính đúng tích chập $y[n]=\\delta[n+1]-2\\delta[n-1]+\\delta[n-3]$", pts: 0.75 },
+      { text: "Tìm đúng $X(e^{j\\omega})$ (có $e^{+j\\omega}$) và $H(e^{j\\omega})$", pts: 0.5 },
+      { text: "Khai triển đúng $Y(e^{j\\omega})$ và IDTFT đối chiếu lại $y[n]$ + nhận xét", pts: 0.75 }
+    ]
+  },
+  {
+    id: "dc5",
+    group: "BT3 · Sơ đồ Z",
+    tag: "Dạng BT 3 · Bài 5",
+    chapter: "Biến đổi Z, Cực–Zero & ROC",
+    source: "Đề cương PDF · Phần 2.3",
+    title: "Từ sơ đồ khối dạng chuẩn II tìm H(z), cực–zero, ROC, ổn định, h[n] & PTSP",
+    promptHtml: R`Cho hệ thống LTI rời rạc nhân quả có sơ đồ khối cấu trúc chuẩn dạng II như hình vẽ:
+      <div class="block-diagram">
+        <svg class="bd-svg" viewBox="0 0 600 225" width="580" height="220">
+          <defs><marker id="dc5Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+          <line x1="15" y1="45" x2="72" y2="45" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <text x="18" y="34" class="bd-text">x[n]</text>
+          <circle cx="90" cy="45" r="14" class="bd-sum"/>
+          <text x="85" y="49" class="bd-text">+</text>
+          <text x="85" y="71" class="bd-text">+</text>
+          <line x1="104" y1="45" x2="488" y2="45" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <text x="275" y="34" text-anchor="middle" class="bd-sub">w[n]</text>
+          <circle cx="300" cy="45" r="3.5" class="bd-arrow"/>
+          <circle cx="505" cy="45" r="14" class="bd-sum"/>
+          <text x="500" y="49" class="bd-text">+</text>
+          <text x="500" y="71" class="bd-text">+</text>
+          <line x1="519" y1="45" x2="585" y2="45" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <text x="556" y="34" class="bd-text">y[n]</text>
+          <line x1="300" y1="45" x2="300" y2="85" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <rect x="275" y="88" width="50" height="36" rx="6" class="bd-box"/>
+          <text x="300" y="111" text-anchor="middle" class="bd-text">z⁻¹</text>
+          <line x1="300" y1="124" x2="300" y2="155" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <circle cx="300" cy="140" r="3.5" class="bd-arrow"/>
+          <rect x="275" y="158" width="50" height="36" rx="6" class="bd-box"/>
+          <text x="300" y="181" text-anchor="middle" class="bd-text">z⁻¹</text>
+          <!-- Hồi tiếp 5/6 từ tầng 1 về bộ cộng trái -->
+          <line x1="300" y1="140" x2="218" y2="140" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <rect x="165" y="124" width="48" height="32" rx="6" class="bd-box"/>
+          <text x="189" y="145" text-anchor="middle" class="bd-text">5/6</text>
+          <polyline points="165,140 90,140 90,62" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <!-- Hồi tiếp -1/6 từ tầng 2 về bộ cộng trái -->
+          <line x1="300" y1="194" x2="300" y2="210" class="bd-line"/>
+          <line x1="300" y1="210" x2="218" y2="210" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <rect x="160" y="194" width="54" height="30" rx="6" class="bd-box"/>
+          <text x="187" y="214" text-anchor="middle" class="bd-text">−1/6</text>
+          <polyline points="160,210 90,210 90,62" class="bd-line"/>
+          <!-- Nhánh tiến +2 từ tầng 1 tới bộ cộng phải -->
+          <line x1="300" y1="140" x2="388" y2="140" class="bd-line" marker-end="url(#dc5Arr)"/>
+          <rect x="392" y="124" width="46" height="32" rx="6" class="bd-box"/>
+          <text x="415" y="145" text-anchor="middle" class="bd-text">2</text>
+          <polyline points="438,140 505,140 505,62" class="bd-line" marker-end="url(#dc5Arr)"/>
+        </svg>
+      </div>
+      a) Thiết lập hàm truyền đạt $H(z) = \dfrac{Y(z)}{X(z)}$.<br/>b) Xác định các điểm không (zero), điểm cực (pole) và miền hội tụ ROC.<br/>c) Xét tính ổn định BIBO của hệ thống.<br/>d) Tìm đáp ứng xung $h[n]$ và phương trình sai phân mô tả hệ thống.`,
+    hintHtml: R`Đặt tín hiệu trung gian ngay sau bộ cộng trái là $w[n] \leftrightarrow W(z)$. Viết $W(z)$ theo $X(z)$ và các nhánh hồi tiếp $z^{-1}W(z), z^{-2}W(z)$; viết $Y(z)$ theo $W(z)$ và nhánh tiến $2z^{-1}W(z)$, rồi chia $\frac{Y(z)}{X(z)}$.`,
+    solutionHtml: R`
+      <p><b>a) Thiết lập $H(z)$:</b></p>
+      $$W(z) = X(z) + \frac{5}{6}z^{-1}W(z) - \frac{1}{6}z^{-2}W(z) \implies \frac{W(z)}{X(z)} = \frac{1}{1 - \frac{5}{6}z^{-1} + \frac{1}{6}z^{-2}}$$
+      $$Y(z) = W(z) + 2z^{-1}W(z) = (1 + 2z^{-1})W(z)$$
+      $$\implies H(z) = \frac{Y(z)}{X(z)} = \frac{1 + 2z^{-1}}{1 - \frac{5}{6}z^{-1} + \frac{1}{6}z^{-2}} = \frac{z(z+2)}{z^2 - \frac{5}{6}z + \frac{1}{6}} = \frac{z(z+2)}{\left(z - \frac{1}{2}\right)\left(z - \frac{1}{3}\right)}$$
+      <p><b>b) Cực, Zero &amp; ROC:</b></p>
+      <ul>
+        <li>Điểm không (zero): $z_1 = 0$, $z_2 = -2$.</li>
+        <li>Điểm cực (pole): $p_1 = \frac{1}{2}$, $p_2 = \frac{1}{3}$.</li>
+        <li>Vì hệ nhân quả nên ROC: $|z| > \frac{1}{2}$.</li>
+      </ul>
+      <p><b>c) Xét ổn định BIBO:</b> ROC $|z| > \frac{1}{2}$ <b>chứa đường tròn đơn vị $|z|=1$</b> (cả $p_1=\frac{1}{2}$ và $p_2=\frac{1}{3}$ đều nằm bên trong $|z|=1$) $\implies$ Hệ thống <b>ổn định BIBO</b>.</p>
+      <p><b>d) Đáp ứng xung $h[n]$ &amp; Phương trình sai phân:</b></p>
+      $$\frac{H(z)}{z} = \frac{z+2}{(z-1/2)(z-1/3)} = \frac{15}{z - 1/2} - \frac{14}{z - 1/3} \implies h[n] = \left[15\left(\frac{1}{2}\right)^n - 14\left(\frac{1}{3}\right)^n\right]u[n]$$
+      <p>Từ $H(z) = \frac{Y(z)}{X(z)} = \frac{1+2z^{-1}}{1 - \frac{5}{6}z^{-1} + \frac{1}{6}z^{-2}}$, nhân chéo và lấy ZT ngược:</p>
+      $$y[n] - \frac{5}{6}y[n-1] + \frac{1}{6}y[n-2] = x[n] + 2x[n-1]$$
+    `,
+    remarkHtml: R`<b>Kiểm tra nhanh 2 mẫu đầu:</b> Từ PTSP với $x[n]=\delta[n]$, $h[0]=1$, $h[1] = \frac{5}{6}(1) + 2 = \frac{17}{6}$. Thay vào công thức nghiệm $h[n]$: $h[0] = 15 - 14 = 1$, $h[1] = \frac{15}{2} - \frac{14}{3} = \frac{17}{6}$ (khớp tuyệt đối!). Hệ có hồi tiếp nên là <b>hệ IIR</b>.`,
+    rubric: [
+      { text: "Viết đúng $W(z), Y(z)$ và suy ra hàm truyền đạt $H(z)$", pts: 0.5 },
+      { text: "Tìm đúng zero ($0, -2$), pole ($1/2, 1/3$) và ROC $|z|>1/2$", pts: 0.5 },
+      { text: "Giải thích đúng ổn định BIBO (ROC chứa $|z|=1$)", pts: 0.5 },
+      { text: "Tìm đúng $h[n]$ và phương trình sai phân", pts: 0.5 }
+    ]
+  },
+  {
+    id: "dc6",
+    group: "BT3 · Sơ đồ Z",
+    tag: "Dạng BT 3 · Bài 6",
+    chapter: "Biến đổi Z, Cực–Zero & ROC",
+    source: "Đề cương PDF · Phần 2.3 (Khối thành phần & Bẫy ROC)",
+    title: "Sơ đồ khối ghép hồi tiếp âm: xét đồng thời ROC nhân quả & ổn định",
+    promptHtml: R`Cho hệ thống LTI rời rạc có sơ đồ khối hồi tiếp âm theo các khối thành phần $H_1(z) = \dfrac{1}{1 - 2.5z^{-1}}$ và $H_2(z) = z^{-2}$ như hình vẽ:
+      <div class="block-diagram">
+        <svg class="bd-svg" viewBox="0 0 520 150" width="500" height="145">
+          <defs><marker id="dc6Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+          <line x1="20" y1="50" x2="82" y2="50" class="bd-line" marker-end="url(#dc6Arr)"/>
+          <text x="26" y="40" class="bd-text">X(z)</text>
+          <circle cx="100" cy="50" r="14" class="bd-sum"/>
+          <text x="95" y="54" class="bd-text">+</text>
+          <text x="96" y="76" class="bd-text">−</text>
+          <line x1="114" y1="50" x2="195" y2="50" class="bd-line" marker-end="url(#dc6Arr)"/>
+          <rect x="200" y="25" width="135" height="50" rx="6" class="bd-box"/>
+          <text x="267" y="48" text-anchor="middle" class="bd-text">H₁(z)</text>
+          <text x="267" y="65" text-anchor="middle" class="bd-sub">1 / (1 − 2.5z⁻¹)</text>
+          <line x1="335" y1="50" x2="490" y2="50" class="bd-line" marker-end="url(#dc6Arr)"/>
+          <text x="458" y="40" class="bd-text">Y(z)</text>
+          <circle cx="405" cy="50" r="3.5" class="bd-arrow"/>
+          <polyline points="405,50 405,115 320,115" class="bd-line" marker-end="url(#dc6Arr)"/>
+          <rect x="195" y="92" width="120" height="44" rx="6" class="bd-box"/>
+          <text x="255" y="112" text-anchor="middle" class="bd-text">H₂(z) = z⁻²</text>
+          <text x="255" y="128" text-anchor="middle" class="bd-sub">Nhánh hồi tiếp</text>
+          <polyline points="195,115 100,115 100,67" class="bd-line" marker-end="url(#dc6Arr)"/>
+        </svg>
+      </div>
+      a) Thiết lập $H(z)$, xác định điểm cực và điểm không.<br/>b) Xác định ROC, xét tính ổn định BIBO và tìm $h[n]$ trong 2 giả thiết: (i) Hệ nhân quả; (ii) Hệ ổn định BIBO.<br/>c) Viết phương trình sai phân mô tả hệ thống.`,
+    hintHtml: R`Hồi tiếp âm có công thức $H(z) = \frac{H_1(z)}{1 + H_1(z)H_2(z)}$. Sau khi tìm được 2 cực $p_1 = 0.5$ và $p_2 = 2$, chú ý: cực $p_2 = 2$ nằm <b>ngoài</b> đường tròn đơn vị $|z|=1$ nên cùng một biểu thức $H(z)$ sẽ không thể vừa nhân quả vừa ổn định!`,
+    solutionHtml: R`
+      <p><b>a) Hàm truyền đạt &amp; Cực – Zero:</b></p>
+      $$H(z) = \frac{H_1(z)}{1 + H_1(z)H_2(z)} = \frac{\frac{1}{1 - 2.5z^{-1}}}{1 + \frac{z^{-2}}{1 - 2.5z^{-1}}} = \frac{1}{1 - 2.5z^{-1} + z^{-2}} = \frac{z^2}{(z - 0.5)(z - 2)}$$
+      <ul>
+        <li>Điểm không (zero): $z_{1,2} = 0$ (bội 2).</li>
+        <li>Điểm cực (pole): $p_1 = 0.5$, $p_2 = 2$.</li>
+      </ul>
+      <p><b>b) Tách phân thức &amp; xét 2 trường hợp ROC:</b></p>
+      $$\frac{H(z)}{z} = \frac{z}{(z-0.5)(z-2)} = -\frac{1/3}{z - 0.5} + \frac{4/3}{z - 2} \implies H(z) = -\frac{1/3}{1 - 0.5z^{-1}} + \frac{4/3}{1 - 2z^{-1}}$$
+      <ul>
+        <li><b>TH (i) Hệ nhân quả:</b> ROC nằm ngoài cực lớn nhất $\implies |z| > 2$. Vì ROC không chứa vòng tròn đơn vị $|z|=1$ nên hệ <b>không ổn định BIBO</b>. Khi đó:
+          $$h[n] = \left[-\frac{1}{3}(0.5)^n + \frac{4}{3}2^n\right]u[n]$$</li>
+        <li><b>TH (ii) Hệ ổn định BIBO:</b> ROC phải chứa $|z|=1 \implies 0.5 < |z| < 2$ (vành khăn: cực $0.5$ cho dãy phải, cực $2$ cho dãy trái $\implies$ hệ <b>phi nhân quả</b>). Khi đó:
+          $$h[n] = -\frac{1}{3}(0.5)^n u[n] - \frac{4}{3}2^n u[-n - 1]$$</li>
+      </ul>
+      <p><b>c) Phương trình sai phân:</b> Từ $\frac{Y(z)}{X(z)} = \frac{1}{1 - 2.5z^{-1} + z^{-2}} \implies y[n] - 2.5y[n-1] + y[n-2] = x[n]$.</p>
+    `,
+    remarkHtml: R`Đây là dạng bài phân loại điểm giỏi của Phần 2.3: nhiều bạn mặc định ghi ROC $|z|>2$ rồi kết luận "ổn định" là sai, hoặc chỉ ghi $h[n]$ một phía. Với dãy trái trong vùng $|z|<2$, nhớ dấu trừ ở công thức $\frac{1}{1-az^{-1}} \leftrightarrow -a^n u[-n-1]$.`,
+    rubric: [
+      { text: "Thiết lập đúng $H(z)$ và tìm cực $0.5; 2$, zero $0$ (bội 2)", pts: 0.5 },
+      { text: "TH nhân quả: ROC $|z|>2$, kết luận KHÔNG ổn định và đúng $h[n]$", pts: 0.5 },
+      { text: "TH ổn định: ROC $0.5<|z|<2$, kết luận phi nhân quả và đúng $h[n]$ hai phía", pts: 0.5 },
+      { text: "Viết đúng phương trình sai phân $y[n]-2.5y[n-1]+y[n-2]=x[n]$", pts: 0.5 }
+    ]
+  },
+  {
+    id: "dc7",
+    group: "BT4 · Laplace",
+    tag: "Dạng BT 4 · Bài 7",
+    chapter: "PTVP & Biến đổi Laplace",
+    source: "Đề cương PDF · Phần 2.4",
+    title: "Từ sơ đồ khối 2 bộ tích phân lập PTVP, giải Y(s) & y(t) với x(t)=u(t)",
+    promptHtml: R`Cho hệ thống LTI liên tục mô tả bởi sơ đồ khối gồm 2 bộ tích phân ($\int dt$) và các nhánh hồi tiếp như hình vẽ:
+      <div class="block-diagram">
+        <svg class="bd-svg" viewBox="0 0 560 175" width="540" height="170">
+          <defs><marker id="dc7Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+          <line x1="15" y1="45" x2="72" y2="45" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <text x="20" y="35" class="bd-text">x(t)</text>
+          <circle cx="90" cy="45" r="14" class="bd-sum"/>
+          <text x="85" y="49" class="bd-text">+</text>
+          <text x="85" y="71" class="bd-text">−</text>
+          <line x1="104" y1="45" x2="178" y2="45" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <text x="140" y="35" text-anchor="middle" class="bd-sub">y''(t)</text>
+          <rect x="183" y="25" width="76" height="40" rx="6" class="bd-box"/>
+          <text x="221" y="50" text-anchor="middle" class="bd-text">∫ dt</text>
+          <line x1="259" y1="45" x2="340" y2="45" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <text x="298" y="35" text-anchor="middle" class="bd-sub">y'(t)</text>
+          <circle cx="298" cy="45" r="3.5" class="bd-arrow"/>
+          <rect x="345" y="25" width="76" height="40" rx="6" class="bd-box"/>
+          <text x="383" y="50" text-anchor="middle" class="bd-text">∫ dt</text>
+          <line x1="421" y1="45" x2="530" y2="45" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <text x="502" y="35" class="bd-text">y(t)</text>
+          <circle cx="465" cy="45" r="3.5" class="bd-arrow"/>
+          <!-- Hồi tiếp 3 từ y'(t) -->
+          <polyline points="298,45 298,100 245,100" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <rect x="195" y="84" width="46" height="32" rx="6" class="bd-box"/>
+          <text x="218" y="105" text-anchor="middle" class="bd-text">3</text>
+          <polyline points="195,100 90,100 90,62" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <!-- Hồi tiếp 2 từ y(t) -->
+          <polyline points="465,45 465,148 245,148" class="bd-line" marker-end="url(#dc7Arr)"/>
+          <rect x="195" y="132" width="46" height="32" rx="6" class="bd-box"/>
+          <text x="218" y="153" text-anchor="middle" class="bd-text">2</text>
+          <polyline points="195,148 90,148 90,62" class="bd-line" marker-end="url(#dc7Arr)"/>
+        </svg>
+      </div>
+      a) Thiết lập phương trình vi phân liên hệ giữa $x(t)$ và $y(t)$.<br/>b) Với điều kiện nghỉ ban đầu ($y(0^-)=y'(0^-)=0$), biến đổi Laplace tìm $Y(s)$ theo $X(s)$ và hàm truyền $H(s)$.<br/>c) Khi $x(t)=u(t)$, tìm $Y(s)$, tách phân thức đơn giản và dùng Laplace ngược tìm $y(t)$.`,
+    hintHtml: R`Đọc ngược từ đầu ra $y(t)$ sang trái: trước bộ tích phân cuối là $y'(t)$, trước bộ tích phân đầu là $y''(t)$. Tại bộ cộng: $y''(t) = x(t) - 3y'(t) - 2y(t)$. Nhớ thay điều kiện đầu bằng $0$ khi lấy Laplace.`,
+    solutionHtml: R`
+      <p><b>a) Thiết lập phương trình vi phân:</b></p>
+      <p>Từ sơ đồ khối, tín hiệu ra của bộ cộng là $y''(t)$:
+      $$y''(t) = x(t) - 3y'(t) - 2y(t) \implies y''(t) + 3y'(t) + 2y(t) = x(t)$$</p>
+      <p><b>b) Biến đổi Laplace với điều kiện nghỉ ban đầu ($y(0^-)=0,\; y'(0^-)=0$):</b></p>
+      $$\big[s^2 Y(s) - s y(0^-) - y'(0^-)\big] + 3\big[sY(s) - y(0^-)\big] + 2Y(s) = X(s)$$
+      $$\implies (s^2 + 3s + 2)Y(s) = X(s) \implies Y(s) = \frac{1}{(s+1)(s+2)}X(s), \qquad H(s) = \frac{1}{(s+1)(s+2)}$$
+      <p><b>c) Khi $x(t) = u(t) \implies X(s) = \frac{1}{s}$:</b></p>
+      $$Y(s) = \frac{1}{s(s+1)(s+2)} = \frac{A}{s} + \frac{B}{s+1} + \frac{C}{s+2}$$
+      <ul>
+        <li>$A = \left.\frac{1}{(s+1)(s+2)}\right|_{s=0} = \frac{1}{2}$; &nbsp; $B = \left.\frac{1}{s(s+2)}\right|_{s=-1} = -1$; &nbsp; $C = \left.\frac{1}{s(s+1)}\right|_{s=-2} = \frac{1}{2}$.</li>
+      </ul>
+      $$Y(s) = \frac{1/2}{s} - \frac{1}{s+1} + \frac{1/2}{s+2} \xrightarrow{\text{ILT}} y(t) = \left(\frac{1}{2} - e^{-t} + \frac{1}{2}e^{-2t}\right)u(t)$$
+    `,
+    remarkHtml: R`<b>Kiểm tra nhanh tránh sai số dấu:</b> Tại $t=0^+$, $y(0^+) = \frac{1}{2} - 1 + \frac{1}{2} = 0$ (khớp $y(0^-)=0$); $y'(0^+) = 1 - 1 = 0$ (khớp $y'(0^-)=0$); giá trị xác lập $y(\infty) = H(0) = \frac{1}{2}$ (khớp). Các cực $s_1=-1, s_2=-2$ nằm bên trái trục ảo $\implies$ hệ ổn định BIBO.`,
+    rubric: [
+      { text: "Đọc đúng sơ đồ và lập được PTVP $y''+3y'+2y=x$", pts: 0.5 },
+      { text: "Áp dụng đúng Laplace với điều kiện nghỉ ban đầu tìm $Y(s)$", pts: 0.5 },
+      { text: "Tách đúng phân thức đơn giản với $x(t)=u(t)$", pts: 0.5 },
+      { text: "Laplace ngược đúng $y(t)$ (có $u(t)$) và kiểm tra $y(0^+), y(\\infty)$", pts: 0.5 }
+    ]
+  },
+  {
+    id: "dc8",
+    group: "BT4 · Laplace",
+    tag: "Dạng BT 4 · Bài 8",
+    chapter: "PTVP & Biến đổi Laplace",
+    source: "Đề cương PDF · Phần 2.4 (Nhánh tiến & Cực bội)",
+    title: "Sơ đồ tích phân có nhánh tiến (dạng chuẩn II) & Nghiệm cực bội",
+    promptHtml: R`Cho hệ thống LTI liên tục gồm 2 bộ tích phân ($\int dt$), 2 nhánh hồi tiếp âm và 2 nhánh tiến cộng vào ngõ ra như hình vẽ:
+      <div class="block-diagram">
+        <svg class="bd-svg" viewBox="0 0 600 225" width="580" height="220">
+          <defs><marker id="dc8Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" class="bd-arrow"/></marker></defs>
+          <line x1="15" y1="45" x2="72" y2="45" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <text x="18" y="34" class="bd-text">x(t)</text>
+          <circle cx="90" cy="45" r="14" class="bd-sum"/>
+          <text x="85" y="49" class="bd-text">+</text>
+          <text x="85" y="71" class="bd-text">−</text>
+          <line x1="104" y1="45" x2="220" y2="45" class="bd-line"/>
+          <text x="165" y="34" text-anchor="middle" class="bd-sub">w''(t)</text>
+          <line x1="220" y1="45" x2="275" y2="45" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <rect x="278" y="88" width="50" height="36" rx="6" class="bd-box"/>
+          <line x1="303" y1="45" x2="303" y2="85" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <circle cx="303" cy="45" r="3.5" class="bd-arrow"/>
+          <text x="303" y="111" text-anchor="middle" class="bd-text">∫ dt</text>
+          <line x1="303" y1="124" x2="303" y2="155" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <circle cx="303" cy="140" r="3.5" class="bd-arrow"/>
+          <text x="322" y="135" class="bd-sub">w'(t)</text>
+          <rect x="278" y="158" width="50" height="36" rx="6" class="bd-box"/>
+          <text x="303" y="181" text-anchor="middle" class="bd-text">∫ dt</text>
+          <!-- Hồi tiếp âm 4 từ w'(t) -->
+          <line x1="303" y1="140" x2="215" y2="140" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <rect x="168" y="124" width="42" height="32" rx="6" class="bd-box"/>
+          <text x="189" y="145" text-anchor="middle" class="bd-text">4</text>
+          <polyline points="168,140 90,140 90,62" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <!-- Hồi tiếp âm 4 từ w(t) -->
+          <line x1="303" y1="194" x2="303" y2="210" class="bd-line"/>
+          <line x1="303" y1="210" x2="215" y2="210" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <rect x="168" y="194" width="42" height="30" rx="6" class="bd-box"/>
+          <text x="189" y="214" text-anchor="middle" class="bd-text">4</text>
+          <polyline points="168,210 90,210 90,62" class="bd-line"/>
+          <text x="242" y="203" text-anchor="middle" class="bd-sub">w(t)</text>
+          <!-- Bộ cộng phải & 2 nhánh tiến tới y(t) -->
+          <circle cx="515" cy="140" r="14" class="bd-sum"/>
+          <text x="510" y="144" class="bd-text">+</text>
+          <text x="510" y="166" class="bd-text">+</text>
+          <line x1="529" y1="140" x2="585" y2="140" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <text x="556" y="129" class="bd-text">y(t)</text>
+          <!-- Nhánh tiến 1 từ w'(t) -->
+          <line x1="303" y1="140" x2="395" y2="140" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <rect x="398" y="124" width="42" height="32" rx="6" class="bd-box"/>
+          <text x="419" y="145" text-anchor="middle" class="bd-text">1</text>
+          <line x1="440" y1="140" x2="498" y2="140" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <!-- Nhánh tiến 4 từ w(t) -->
+          <line x1="303" y1="210" x2="395" y2="210" class="bd-line" marker-end="url(#dc8Arr)"/>
+          <rect x="398" y="194" width="42" height="30" rx="6" class="bd-box"/>
+          <text x="419" y="214" text-anchor="middle" class="bd-text">4</text>
+          <polyline points="440,210 515,210 515,157" class="bd-line" marker-end="url(#dc8Arr)"/>
+        </svg>
+      </div>
+      a) Thiết lập phương trình vi phân liên hệ giữa $x(t)$ và $y(t)$.<br/>b) Với điều kiện nghỉ ban đầu ($w(0^-)=w'(0^-)=0$), tìm $Y(s)$ và $H(s)$.<br/>c) Khi $x(t)=u(t)$, phân tích $Y(s)$ (có cực bội bậc 2) và dùng Laplace ngược tìm $y(t)$.`,
+    hintHtml: R`Đặt tín hiệu trung gian ở đầu vào bộ tích phân trên là $w''(t)$ (tức $w(t)$ ở dưới cùng). Ta có $w''+4w'+4w = x(t)$ và $y(t) = w'(t) + 4w(t)$. Lấy Laplace hai phương trình này rồi khử $W(s)$ để tìm $H(s) = \frac{Y(s)}{X(s)}$.`,
+    solutionHtml: R`
+      <p><b>a) Thiết lập phương trình vi phân:</b></p>
+      <p>Từ nửa trái (vòng hồi tiếp âm): $w''(t) + 4w'(t) + 4w(t) = x(t)$.<br/>
+      Từ nửa phải (nhánh tiến): $y(t) = w'(t) + 4w(t)$.</p>
+      <p>Áp dụng toán tử vi phân ($w''+4w'+4w=x$) thay vào $y$:
+      $$y'' + 4y' + 4y = (w''+4w'+4w)' + 4(w''+4w'+4w) = x'(t) + 4x(t)$$</p>
+      <p><b>b) Biến đổi Laplace với điều kiện nghỉ ban đầu:</b></p>
+      $$(s^2 + 4s + 4)W(s) = X(s), \qquad Y(s) = (s+4)W(s) \implies H(s) = \frac{Y(s)}{X(s)} = \frac{s+4}{(s+2)^2}$$
+      <p><b>c) Khi $x(t)=u(t) \implies X(s)=\frac{1}{s}$:</b></p>
+      $$Y(s) = \frac{s+4}{s(s+2)^2} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{(s+2)^2}$$
+      <ul>
+        <li>$A = \left.\frac{s+4}{(s+2)^2}\right|_{s=0} = \frac{4}{4} = 1$; &nbsp; $C = \left.\frac{s+4}{s}\right|_{s=-2} = \frac{2}{-2} = -1$.</li>
+        <li>So sánh hệ số $s^2$ (hoặc thay $s=1$): $A + B = 0 \implies B = -1$.</li>
+      </ul>
+      $$Y(s) = \frac{1}{s} - \frac{1}{s+2} - \frac{1}{(s+2)^2} \xrightarrow{\text{ILT}} y(t) = \left(1 - e^{-2t} - t e^{-2t}\right)u(t)$$
+    `,
+    remarkHtml: R`<b>Lưu ý cực bội khi Laplace ngược:</b> $\frac{1}{(s+a)^2} \leftrightarrow t e^{-at}u(t)$. Kiểm tra nhanh: $y(0^+)=1-1-0=0$, $y(\infty) = H(0) = \frac{4}{4} = 1$ (khớp hoàn toàn!).`,
+    rubric: [
+      { text: "Lập đúng hệ 2 phương trình cho $w(t)$ và rút ra PTVP $y''+4y'+4y=x'+4x$", pts: 0.5 },
+      { text: "Laplace đúng điều kiện nghỉ ban đầu tìm ra $H(s)=\\frac{s+4}{(s+2)^2}$", pts: 0.5 },
+      { text: "Tách đúng phân thức cực bội $A=1, B=-1, C=-1$", pts: 0.5 },
+      { text: "Laplace ngược đúng $y(t)=(1 - e^{-2t} - t e^{-2t})u(t)$", pts: 0.5 }
+    ]
+  }
+];
+
+const ROADMAP_DATA = [
+  {
+    day: "Ngày 1",
+    phase: "Giai đoạn 1 · Nền tảng Lý thuyết",
+    target: "Nắm trọn Phần 1 Đề cương PDF (Tín hiệu, 4 Tính chất, LTI & Tích chập)",
+    actionLabel: "Mở Lý thuyết & Tóm tắt PDF",
+    actionType: "theory",
+    tasks: [
+      { id: "rm1_1", text: "Phân biệt đủ 6 loại tín hiệu (liên tục/rời rạc, tương tự/số, nhân quả/phi nhân quả) kèm VD (Mục 1.1)" },
+      { id: "rm1_2", text: "Thuộc công thức kiểm tra 4 tính chất hệ thống: Tuyến tính, Bất biến, Nhân quả, BIBO (Mục 1.2)" },
+      { id: "rm1_3", text: "Hiểu đáp ứng xung $h(t), h[n]$, tích chập & quan hệ $X - H - Y$ (Mục 1.4); hoàn thành 2 câu tự luận lý thuyết mẫu" }
+    ]
+  },
+  {
+    day: "Ngày 2",
+    phase: "Giai đoạn 2 · Miền tần số liên tục",
+    target: "Làm chủ Dạng BT 1 — CTFT & Hệ LTI liên tục",
+    actionLabel: "Luyện ngay BT1 · CTFT",
+    actionType: "dc_bt1",
+    tasks: [
+      { id: "rm2_1", text: "Thuộc 6 cặp CTFT cơ bản ($\\delta, u, e^{-at}u, \\Pi, \\text{Sa}, \\cos$) và 3 tính chất (tuyến tính, dịch thời gian, điều chế)" },
+      { id: "rm2_2", text: "Tự giải tay Bài `dc1` & `dc2`: tính $Y(\\omega)$, $|Y(\\omega)|$, tìm điểm phổ bằng 0 và nhảy pha $\\pm\\pi$ khi đổi dấu" },
+      { id: "rm2_3", text: "Đối chiếu lại $y(t)$ giữa 2 cách: biến đổi Fourier ngược và tích chập trực tiếp" }
+    ]
+  },
+  {
+    day: "Ngày 3",
+    phase: "Giai đoạn 2 · Miền thời gian & tần số rời rạc",
+    target: "Làm chủ Dạng BT 2 — Tích chập & DTFT rời rạc",
+    actionLabel: "Luyện ngay BT2 · DTFT",
+    actionType: "dc_bt2",
+    tasks: [
+      { id: "rm3_1", text: "Thành thạo tích chập tổng xung $\\delta[n-a]*\\delta[n-b] = \\delta[n-(a+b)]$ (kể cả xung dịch sớm $\\delta[n+1]$)" },
+      { id: "rm3_2", text: "Tự giải tay Bài `dc3` & `dc4`: tính $X(e^{j\\omega})H(e^{j\\omega})$, khai triển đa thức và IDTFT đối chiếu lại $y[n]$" },
+      { id: "rm3_3", text: "Dùng mẹo kiểm tra tổng $\\sum y[n] = (\\sum x[n])(\\sum h[n])$ để chắc chắn không tính nhầm mẫu nào" }
+    ]
+  },
+  {
+    day: "Ngày 4",
+    phase: "Giai đoạn 3 · Biến đổi Z & Sơ đồ khối rời rạc",
+    target: "Làm chủ Dạng BT 3 — Sơ đồ khối Z, Cực–Zero, ROC & Ổn định",
+    actionLabel: "Luyện ngay BT3 · Sơ đồ Z",
+    actionType: "dc_bt3",
+    tasks: [
+      { id: "rm4_1", text: "Thành thạo đọc sơ đồ khối dạng chuẩn II & công thức hồi tiếp âm $H = H_1 / (1 + H_1 H_2)$" },
+      { id: "rm4_2", text: "Xác định đúng điểm cực, zero, ROC và xét điều kiện ổn định BIBO ($|z|=1 \\subset \\text{ROC}$)" },
+      { id: "rm4_3", text: "Tự giải tay Bài `dc5` & `dc6`: tách phân thức $\\frac{H(z)}{z}$, tìm $h[n]$ (cả 2 phía nếu cần) và viết PTSP" }
+    ]
+  },
+  {
+    day: "Ngày 5",
+    phase: "Giai đoạn 3 · Biến đổi Laplace & Bộ tích phân",
+    target: "Làm chủ Dạng BT 4 — Sơ đồ bộ tích phân & PTVP bằng Laplace",
+    actionLabel: "Luyện ngay BT4 · Laplace",
+    actionType: "dc_bt4",
+    tasks: [
+      { id: "rm5_1", text: "Thành thạo đọc sơ đồ khối các bộ tích phân $\\int dt$ (đặt biến phụ $w''(t)$ / $y''(t)$) để lập đúng PTVP" },
+      { id: "rm5_2", text: "Áp dụng biến đổi Laplace với điều kiện nghỉ ban đầu bằng 0 tìm $Y(s)$ và $H(s)$" },
+      { id: "rm5_3", text: "Tự giải tay Bài `dc7` & `dc8` khi $x(t)=u(t)$: tách phân thức đơn & cực bội, Laplace ngược và kiểm tra $y(0^+), y(\\infty)$" }
+    ]
+  },
+  {
+    day: "Ngày 6",
+    phase: "Giai đoạn 4 · Chuẩn bị A4 & Thi thử #1",
+    target: "Hoàn thiện Tờ A4 2 mặt & Bấm giờ 90p Đề thi thử số 3 (Chuẩn PDF)",
+    actionLabel: "Mở Đề thi thử số 3 (90p)",
+    actionType: "exam3",
+    tasks: [
+      { id: "rm6_1", text: "Chép xong Tờ A4 viết tay 2 mặt (bảng CTFT, DTFT, LT, ZT, điều kiện ROC/BIBO & quy tắc đọc sơ đồ khối)" },
+      { id: "rm6_2", text: "Làm trọn vẹn Đề thi thử số 3 trong 90 phút trên giấy trắng, chỉ dùng đúng Tờ A4 vừa chép" },
+      { id: "rm6_3", text: "Tự chấm bằng Rubric, ghi chú các lỗi mất điểm (thiếu $u(t)/u[n]$, sai dấu pha $\\arg Y(\\omega)$) vào lề nháp" }
+    ]
+  },
+  {
+    day: "Ngày 7",
+    phase: "Giai đoạn 4 · Tổng duyệt & Chốt điểm cao",
+    target: "Quét lại câu 'Cần xem lại' + Làm thêm Đề thi thử số 1 hoặc 2",
+    actionLabel: "Mở Danh mục A4 & Thi thử",
+    actionType: "cheatsheet",
+    tasks: [
+      { id: "rm7_1", text: "Ôn lại toàn bộ các mục đã đánh dấu 'Cần xem lại' trên Dashboard và bảng đối chiếu Lý thuyết PDF" },
+      { id: "rm7_2", text: "Làm thêm ít nhất 2 câu bài tập từ Đề thi thử số 1/2 để tăng tốc độ trình bày tự luận" },
+      { id: "rm7_3", text: "Kiểm tra lại máy tính cầm tay (chuyển Rad cho $\\arg Y(\\omega)$ khi cần), bút viết và tờ A4 viết tay trước giờ thi" }
+    ]
+  }
+];
+
