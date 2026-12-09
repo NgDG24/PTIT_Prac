@@ -1076,12 +1076,15 @@ const CHEATSHEET_DATA = {
         id: "a4_5",
         title: "5. Tính chất CTFT, Shannon & Bộ lọc",
         html: R`
-          • Dịch t/g: $x(t-t_0)\leftrightarrow e^{-j\omega t_0}X(\omega)$.<br/>
-          • Điều chế: $x(t)\cos\omega_0 t \leftrightarrow \frac{1}{2}[X(\omega-\omega_0)+X(\omega+\omega_0)]$.<br/>
-          • Tỉ lệ: $x(t/a) \leftrightarrow |a|X(a\omega)$. Đối xứng: $X(t)\leftrightarrow 2\pi x(-\omega)$.<br/>
-          • Tích chập: $x(t)*h(t) \leftrightarrow X(\omega)H(\omega)$.<br/>
-          • <b>Shannon:</b> $f_s \ge f_N = 2f_{\max}$ (tránh chồng phổ).<br/>
-          • <b>4 bộ lọc lý tưởng:</b> LPF, HPF, BPF, BSF (không nhân quả).
+          • <b>Tuyến tính:</b> $ax_1+bx_2 \leftrightarrow aX_1(\omega)+bX_2(\omega)$.<br/>
+          • <b>Dịch thời gian:</b> $x(t-t_0)\leftrightarrow e^{-j\omega t_0}X(\omega)$.<br/>
+          • <b>Dịch tần số / Điều chế:</b> $e^{j\omega_0 t}x(t)\leftrightarrow X(\omega-\omega_0)$; $x(t)\cos\omega_0 t \leftrightarrow \frac{1}{2}[X(\omega-\omega_0)+X(\omega+\omega_0)]$.<br/>
+          • <b>Tỉ lệ &amp; Đảo:</b> $x(at) \leftrightarrow \frac{1}{|a|}X(\frac{\omega}{a})$; $x(-t)\leftrightarrow X(-\omega)$; $x^*(t)\leftrightarrow X^*(-\omega)$.<br/>
+          • <b>Đối xứng (Duality):</b> $X(t)\leftrightarrow 2\pi x(-\omega)$.<br/>
+          • <b>Đạo hàm &amp; Tích phân:</b> $\frac{d^n x}{dt^n}\leftrightarrow (j\omega)^n X(\omega)$; $t\,x(t)\leftrightarrow j\frac{dX(\omega)}{d\omega}$; $\int_{-\infty}^t x(\tau)d\tau \leftrightarrow \frac{1}{j\omega}X(\omega)+\pi X(0)\delta(\omega)$.<br/>
+          • <b>Tích chập &amp; Nhân:</b> $x_1*x_2 \leftrightarrow X_1X_2$; $x_1x_2 \leftrightarrow \frac{1}{2\pi}X_1*X_2$.<br/>
+          • <b>Parseval:</b> $\int_{-\infty}^\infty |x(t)|^2 dt = \frac{1}{2\pi}\int_{-\infty}^\infty |X(\omega)|^2 d\omega$.<br/>
+          • <b>Shannon:</b> $f_s \ge f_N = 2f_{\max}$. <b>4 bộ lọc lý tưởng:</b> LPF, HPF, BPF, BSF (không nhân quả).
         `
       },
       {
@@ -1105,18 +1108,23 @@ const CHEATSHEET_DATA = {
     col1: [
       {
         id: "a4_6",
-        title: "6. DTFT & DFT (Tín hiệu rời rạc)",
+        title: "6. DTFT, Tính chất DTFT & DFT",
         html: R`
-          • DTFT: $X(e^{j\omega})=\sum x[n]e^{-j\omega n}$ (tuần hoàn $2\pi$).<br/>
-          • $\delta[n]\leftrightarrow 1$; $\delta[n-n_0]\leftrightarrow e^{-j\omega n_0}$; $a^n u[n]\leftrightarrow \frac{1}{1-ae^{-j\omega}}$ ($|a|<1$).<br/>
-          • $u[n]\leftrightarrow \frac{1}{1-e^{-j\omega}} + \pi\sum \delta(\omega-2\pi k)$.<br/>
-          • DFT: $X[k]=\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}kn}$; $X[0]=\sum x[n]$ (DC).<br/>
-          • <b>Mẹo xét lọc:</b> So sánh $|H(e^{j0})|$ (thấp) vs $|H(e^{j\pi})|$ (cao).
+          • <b>Định nghĩa:</b> $X(e^{j\omega})=\sum x[n]e^{-j\omega n}$ (tuần hoàn $2\pi$).<br/>
+          • <b>Cặp cơ bản:</b> $\delta[n]\leftrightarrow 1$; $\delta[n-n_0]\leftrightarrow e^{-j\omega n_0}$; $a^n u[n]\leftrightarrow \frac{1}{1-ae^{-j\omega}}$ ($|a|<1$); $u[n]\leftrightarrow \frac{1}{1-e^{-j\omega}} + \pi\sum \delta(\omega-2\pi k)$.<br/>
+          • <b>Tính chất DTFT:</b><br/>
+          &nbsp;&nbsp;– Dịch thời gian: $x[n-n_0]\leftrightarrow e^{-j\omega n_0}X(e^{j\omega})$.<br/>
+          &nbsp;&nbsp;– Dịch tần số: $e^{j\omega_0 n}x[n]\leftrightarrow X(e^{j(\omega-\omega_0)})$.<br/>
+          &nbsp;&nbsp;– Đảo thời gian: $x[-n]\leftrightarrow X(e^{-j\omega})$; Liên hợp: $x^*[n]\leftrightarrow X^*(e^{-j\omega})$.<br/>
+          &nbsp;&nbsp;– Tích chập: $x[n]*h[n]\leftrightarrow X(e^{j\omega})H(e^{j\omega})$.<br/>
+          &nbsp;&nbsp;– Đạo hàm tần số: $n\,x[n]\leftrightarrow j\frac{dX(e^{j\omega})}{d\omega}$.<br/>
+          &nbsp;&nbsp;– Parseval: $\sum |x[n]|^2 = \frac{1}{2\pi}\int_{-\pi}^\pi |X(e^{j\omega})|^2 d\omega$.<br/>
+          • <b>DFT:</b> $X[k]=\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}kn}$; $X[0]=\sum x[n]$. <b>Xét lọc:</b> $|H(e^{j0})|$ vs $|H(e^{j\pi})|$.
         `
       },
       {
         id: "a4_7",
-        title: "7. Biến đổi Laplace & Sơ đồ khối",
+        title: "7. Biến đổi Laplace, Tính chất & Sơ đồ khối",
         html: R`
           <table class="a4-table">
             <tr><th>$f(t)$ ($t\ge 0$)</th><th>$F(s)$</th><th>ROC</th></tr>
@@ -1125,9 +1133,13 @@ const CHEATSHEET_DATA = {
             <tr><td>$e^{-at}u(t)$</td><td>$\frac{1}{s+a}$</td><td>$\text{Re}(s)>-a$</td></tr>
             <tr><td>$\cos\omega t$ / $\sin\omega t$</td><td>$\frac{s}{s^2+\omega^2}$ / $\frac{\omega}{s^2+\omega^2}$</td><td>$\text{Re}(s)>0$</td></tr>
           </table>
-          • Dịch t/g: $f(t-t_0)u(t-t_0)\leftrightarrow e^{-st_0}F(s)$.<br/>
-          • Đạo hàm (1 phía): $y'(t)\leftrightarrow sY(s)-y(0^-)$; $y''(t)\leftrightarrow s^2Y(s)-sy(0^-)-y'(0^-)$.<br/>
-          • Cực phức $p=-\alpha\pm j\beta$: $K_1=|K_1|e^{j\theta} \to 2|K_1|e^{-\alpha t}\cos(\beta t+\theta)u(t)$.<br/>
+          • <b>Dịch thời gian:</b> $f(t-t_0)u(t-t_0)\leftrightarrow e^{-st_0}F(s)$ ($t_0>0$).<br/>
+          • <b>Dịch miền $s$:</b> $e^{-at}f(t)\leftrightarrow F(s+a)$ (ROC dịch $-a$).<br/>
+          • <b>Tỉ lệ &amp; Nhân $t$:</b> $f(at)\leftrightarrow \frac{1}{a}F(s/a)$ ($a>0$); $t\,f(t)\leftrightarrow -\frac{dF(s)}{ds}$.<br/>
+          • <b>Tích chập &amp; Tích phân:</b> $f_1*f_2\leftrightarrow F_1(s)F_2(s)$; $\int_0^t f(\tau)d\tau\leftrightarrow \frac{1}{s}F(s)$.<br/>
+          • <b>Đạo hàm (1 phía):</b> $y'(t)\leftrightarrow sY(s)-y(0^-)$; $y''(t)\leftrightarrow s^2Y(s)-sy(0^-)-y'(0^-)$.<br/>
+          • <b>Giá trị đầu/cuối:</b> $f(0^+)=\lim_{s\to\infty}sF(s)$; $f(\infty)=\lim_{s\to 0}sF(s)$.<br/>
+          • <b>Cực phức $p=-\alpha\pm j\beta$:</b> $K_1=|K_1|e^{j\theta} \to 2|K_1|e^{-\alpha t}\cos(\beta t+\theta)u(t)$.<br/>
           • <b>Trực tiếp dạng II:</b> Chia $s^N$, 1 cột $N$ khối $1/s$, hồi tiếp trái $-a_k$, tiến phải $b_k$.
         `
       }
@@ -1135,7 +1147,7 @@ const CHEATSHEET_DATA = {
     col2: [
       {
         id: "a4_8",
-        title: "8. Biến đổi Z (2 phía & 1 phía)",
+        title: "8. Biến đổi Z (2 phía, 1 phía & Tính chất)",
         html: R`
           <table class="a4-table">
             <tr><th>$x[n]$</th><th>$X(z)$</th><th>ROC</th></tr>
@@ -1144,11 +1156,15 @@ const CHEATSHEET_DATA = {
             <tr><td>$-a^n u[-n-1]$</td><td>$\frac{1}{1-az^{-1}}$</td><td>$|z|<|a|$</td></tr>
             <tr><td>$n a^n u[n]$</td><td>$\frac{az^{-1}}{(1-az^{-1})^2}$</td><td>$|z|>|a|$</td></tr>
           </table>
-          • Dịch (2 phía): $x[n-n_0]\leftrightarrow z^{-n_0}X(z)$. Đảo: $x[-n]\leftrightarrow X(z^{-1})$ (ROC $1/R$).<br/>
+          • <b>Dịch thời gian (2 phía):</b> $x[n-n_0]\leftrightarrow z^{-n_0}X(z)$ (ROC giữ nguyên trừ $0/\infty$).<br/>
+          • <b>Tỉ lệ miền $z$:</b> $a^n x[n]\leftrightarrow X(z/a)$ (ROC nhân $|a|$).<br/>
+          • <b>Đảo thời gian:</b> $x[-n]\leftrightarrow X(z^{-1})$ (ROC thành $1/R$).<br/>
+          • <b>Đạo hàm miền $z$ &amp; Tích chập:</b> $n\,x[n]\leftrightarrow -z\frac{dX(z)}{dz}$; $x*h\leftrightarrow X(z)H(z)$.<br/>
+          • <b>Giá trị đầu/cuối (nhân quả):</b> $x[0]=\lim_{z\to\infty}X(z)$; $x[\infty]=\lim_{z\to 1}(1-z^{-1})X(z)$.<br/>
           • <b>ZT 1 phía (giải PTSP):</b><br/>
           &nbsp;&nbsp;$y[n-1]\leftrightarrow z^{-1}Y(z)+y[-1]$<br/>
           &nbsp;&nbsp;$y[n-2]\leftrightarrow z^{-2}Y(z)+y[-1]z^{-1}+y[-2]$<br/>
-          • ZT ngược: tách $\frac{X(z)}{z}=\sum\frac{K_i}{z-p_i} \Rightarrow X(z)=\sum\frac{K_i}{1-p_i z^{-1}}$, rồi đối chiếu ROC từng cực.
+          • <b>ZT ngược:</b> tách $\frac{X(z)}{z}=\sum\frac{K_i}{z-p_i} \Rightarrow X(z)=\sum\frac{K_i}{1-p_i z^{-1}}$, đối chiếu ROC từng cực.
         `
       },
       {
