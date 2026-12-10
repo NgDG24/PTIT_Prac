@@ -1164,7 +1164,8 @@ const CHEATSHEET_DATA = {
           • <b>ZT 1 phía (giải PTSP):</b><br/>
           &nbsp;&nbsp;$y[n-1]\leftrightarrow z^{-1}Y(z)+y[-1]$<br/>
           &nbsp;&nbsp;$y[n-2]\leftrightarrow z^{-2}Y(z)+y[-1]z^{-1}+y[-2]$<br/>
-          • <b>ZT ngược:</b> tách $\frac{X(z)}{z}=\sum\frac{K_i}{z-p_i} \Rightarrow X(z)=\sum\frac{K_i}{1-p_i z^{-1}}$, đối chiếu ROC từng cực.
+          • <b>ZT ngược:</b> tách $\frac{X(z)}{z}=\sum\frac{K_i}{z-p_i} \Rightarrow X(z)=\sum\frac{K_i}{1-p_i z^{-1}}$, đối chiếu ROC từng cực.<br/>
+          • <b>Quy tắc tam thức (không quên hệ số $a$!):</b> Tam thức $az^2+bz+c$ có 2 nghiệm $p_1, p_2$ thì $az^2+bz+c = a(z-p_1)(z-p_2)$ (tương tự $a+bz^{-1}+cz^{-2}=a(1-p_1z^{-1})(1-p_2z^{-1})$ và $as^2+bs+c=a(s-p_1)(s-p_2)$).
         `
       },
       {
