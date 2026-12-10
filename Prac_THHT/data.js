@@ -1180,6 +1180,22 @@ const CHEATSHEET_DATA = {
           • <b>FIR:</b> Không hồi tiếp $y[n-k]$, mọi cực ở $z=0$, $h[n]$ hữu hạn, luôn ổn định.<br/>
           • <b>IIR:</b> Có hồi tiếp $y[n-k]$, có cực khác $0$, $h[n]$ vô hạn.
         `
+      },
+      {
+        id: "a4_9b",
+        title: "9b. Quy tắc đọc nhanh ROC &amp; Mẫu câu kết luận",
+        html: R`
+          • <b>Biến đổi Z ($H(z)$, cực $p_i$):</b><br/>
+          &nbsp;&nbsp;– <b>Hệ nhân quả</b> ($h[n]=0$ với $n<0$): ROC là phần <b>bên ngoài</b> đường tròn, lấy theo cực có <b>độ lớn lớn nhất</b>: $\text{ROC}: |z| > r_{\max} = \max_i |p_i|$.<br/>
+          &nbsp;&nbsp;– <b>Hệ phản nhân quả</b> ($h[n]=0$ với $n>0$): ROC là phần <b>bên trong</b> đường tròn, lấy theo cực có <b>độ lớn nhỏ nhất</b>: $\text{ROC}: |z| < r_{\min} = \min_i |p_i|$.<br/>
+          &nbsp;&nbsp;– <b>Hệ hai phía</b>: ROC là <b>hình vành khăn</b> giữa 2 cực liên tiếp: $r_1 < |z| < r_2$ (không chứa cực nào).<br/>
+          &nbsp;&nbsp;– <b>Mẫu câu BIBO (Z):</b> Nếu $|z|=1 \subset \text{ROC}$ (nhân quả $\Leftrightarrow r_{\max}<1$) $\Rightarrow$ <i>"Đường tròn đơn vị $|z|=1$ nằm trong ROC $\Rightarrow$ hệ <b>ổn định BIBO</b>"</i>; ngược lại ($r_{\max}\ge 1$) $\Rightarrow$ <i>"<b>không ổn định BIBO</b>"</i>.<br/>
+          • <b>Biến đổi Laplace ($H(s)$, cực $p_i$, phần thực $\sigma_i=\text{Re}(p_i)$):</b><br/>
+          &nbsp;&nbsp;– <b>Hệ nhân quả</b> ($h(t)=0$ với $t<0$): ROC là <b>nửa mặt phẳng bên phải</b> cực có <b>phần thực lớn nhất</b>: $\text{ROC}: \text{Re}(s) > \sigma_{\max}$.<br/>
+          &nbsp;&nbsp;– <b>Hệ phản nhân quả</b> ($h(t)=0$ với $t>0$): ROC là <b>nửa mặt phẳng bên trái</b> cực có <b>phần thực nhỏ nhất</b>: $\text{ROC}: \text{Re}(s) < \sigma_{\min}$.<br/>
+          &nbsp;&nbsp;– <b>Mẫu câu BIBO (LT):</b> Nếu trục ảo $\text{Re}(s)=0 \subset \text{ROC}$ (nhân quả $\Leftrightarrow \sigma_{\max}<0$) $\Rightarrow$ hệ <b>ổn định BIBO</b>.<br/>
+          • <b>Mẹo ZT ngược khi ROC là vành khăn $r_1 < |z| < r_2$:</b> Cực $|p_i|\le r_1 \to +K_i p_i^n u[n]$ (nhân quả); cực $|p_i|\ge r_2 \to -K_i p_i^n u[-n-1]$ (phản nhân quả).
+        `
       }
     ]
   }
