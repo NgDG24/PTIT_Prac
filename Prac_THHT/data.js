@@ -1037,7 +1037,10 @@ const CHEATSHEET_DATA = {
           • Bất biến: $T\{x(t-t_0)\}=y(t-t_0)$.<br/>
           • Nhân quả (LTI): $h(t)=0,\forall t<0$ ($h[n]=0,\forall n<0$).<br/>
           • Ổn định BIBO (LTI): $\int |h(t)|dt < \infty$ ($\sum |h[n]| < \infty$).<br/>
-          • Ghép nối tiếp: $h=h_1*h_2$ ($H=H_1H_2$). Song song: $h=h_1+h_2$.<br/>
+          • <b>Ghép nối tiếp:</b> $h=h_1*h_2$ ($H=H_1H_2$). <b>Song song:</b> $h=h_1+h_2$ ($H=H_1+H_2$).<br/>
+          • <b>Ghép hồi tiếp</b> (thuận $H_1$, hồi tiếp $H_2$; dùng cho cả $H(z), H(s)$):<br/>
+          &nbsp;&nbsp;– Hồi tiếp âm ($E=X-H_2Y$): $H=\dfrac{H_1}{1+H_1H_2}$.<br/>
+          &nbsp;&nbsp;– Hồi tiếp dương ($E=X+H_2Y$): $H=\dfrac{H_1}{1-H_1H_2}$. <i>(Âm $\to$ mẫu $+$; Dương $\to$ mẫu $-$)</i>.<br/>
           • Chiều dài tổng chập hữu hạn: $L_y = L_x + L_h - 1$.
         `
       },
