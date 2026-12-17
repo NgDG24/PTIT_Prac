@@ -1019,6 +1019,21 @@ const CHEATSHEET_DATA = {
     title: "MẶT 1 – Chương 1, 2, 3 & 4 (Liên tục)",
     col1: [
       {
+        id: "a4_lt1",
+        title: "LT1. 6 loại tín hiệu (Khái niệm, Biểu diễn, Đặc điểm & VD)",
+        html: R`
+          <table class="a4-table">
+            <tr><th>Loại TH</th><th>Khái niệm &amp; Đặc điểm</th><th>Biểu diễn &amp; Ví dụ</th></tr>
+            <tr><td><b>Nhân quả</b></td><td>Bằng $0$ với mọi thời điểm âm ($t<0$ hoặc $n<0$).</td><td>$x(t)=0\ \forall t<0$. VD: $e^{-2t}u(t)$, $0{,}5^n u[n]$.</td></tr>
+            <tr><td><b>Phi nhân quả</b></td><td>Tồn tại khác $0$ tại ít nhất một thời điểm $t<0$ (hoặc $n<0$).</td><td>$\exists t<0: x(t)\ne 0$. VD: $e^{-|t|}$, $\cos\omega_0 t$, $u[n+2]$.</td></tr>
+            <tr><td><b>Liên tục</b></td><td>Xác định tại mọi $t\in\mathbb{R}$ (thời gian liên tục).</td><td>$x(t)$. VD: $x(t)=3\sin(100\pi t)$.</td></tr>
+            <tr><td><b>Rời rạc</b></td><td>Chỉ xác định tại thời điểm rời rạc $n\in\mathbb{Z}$, biên độ bất kỳ.</td><td>$x[n]=x(nT_s)$. VD: $x[n]=(0{,}5)^n u[n]$.</td></tr>
+            <tr><td><b>Tương tự</b></td><td>Liên tục cả thời gian $t$ lẫn biên độ (nhận mọi giá trị thực).</td><td>$x(t)\in\mathbb{R}$. VD: điện áp micro, nhiệt độ.</td></tr>
+            <tr><td><b>Số (Digital)</b></td><td>Rời rạc cả thời gian $n$ lẫn biên độ (đã lượng tử hóa, mã hóa bit).</td><td>$x_q[n]\in\{q_k\}$. VD: âm thanh PCM 16-bit, dữ liệu nhị phân.</td></tr>
+          </table>
+        `
+      },
+      {
         id: "a4_1",
         title: "1. Tín hiệu cơ bản & Năng lượng / Công suất",
         html: R`
@@ -1031,17 +1046,19 @@ const CHEATSHEET_DATA = {
       },
       {
         id: "a4_2",
-        title: "2. Hệ thống LTI & Tích chập",
+        title: "2. Lý thuyết: 4 Tính chất hệ thống, LTI & Đáp ứng xung",
         html: R`
-          • Tuyến tính: $T\{ax_1+bx_2\}=aT\{x_1\}+bT\{x_2\}$ (cần $x=0 \Rightarrow y=0$).<br/>
-          • Bất biến: $T\{x(t-t_0)\}=y(t-t_0)$.<br/>
-          • Nhân quả (LTI): $h(t)=0,\forall t<0$ ($h[n]=0,\forall n<0$).<br/>
-          • Ổn định BIBO (LTI): $\int |h(t)|dt < \infty$ ($\sum |h[n]| < \infty$).<br/>
+          • <b>Tuyến tính</b> (cộng + đồng nhất): $T\{ax_1+bx_2\}=aT\{x_1\}+bT\{x_2\}$ (điều kiện cần: $x\equiv 0 \Rightarrow y\equiv 0$).<br/>
+          • <b>Bất biến thời gian:</b> Dịch đầu vào $t_0$ (hoặc $n_0$) thì đầu ra dịch đúng như vậy: $T\{x(t-t_0)\}=y(t-t_0)$ / $T\{x[n-n_0]\}=y[n-n_0]$.<br/>
+          • <b>Nhân quả:</b> $y(t_0)$ chỉ phụ thuộc $x(t)$ với $t\le t_0$ (hiện tại &amp; quá khứ, không phụ thuộc tương lai). Với LTI: $h(t)=0\ \forall t<0$ ($h[n]=0\ \forall n<0$).<br/>
+          • <b>Ổn định BIBO:</b> Vào bị chặn ($|x|\le M_x<\infty$) $\Rightarrow$ ra bị chặn ($|y|\le M_y<\infty$). Với LTI: $\int_{-\infty}^\infty |h(t)|dt < \infty$ (liên tục); $\sum_{n=-\infty}^\infty |h[n]| < \infty$ (rời rạc).<br/>
+          • <b>Đáp ứng xung:</b> $h(t)=T\{\delta(t)\}$, $h[n]=T\{\delta[n]\}$ — <i>vai trò:</i> đặc trưng hoàn toàn hệ LTI (biết $h$ là tìm được đầu ra với mọi đầu vào).<br/>
+          • <b>Tích chập</b> (xác định đầu ra từ vào &amp; $h$): $y(t)=\int_{-\infty}^\infty x(\tau)h(t-\tau)d\tau$; $y[n]=\sum_{k=-\infty}^\infty x[k]h[n-k]$ (độ dài hữu hạn: $L_y=L_x+L_h-1$).<br/>
+          • <b>Quan hệ vào–xung–hàm truyền–ra:</b> Miền thời gian $y=x*h$ $\iff$ Miền biến đổi $Y(\omega)=X(\omega)H(\omega)$, $Y(s)=X(s)H(s)$, $Y(z)=X(z)H(z)$ với $H=\mathcal{F}\{h\}/\mathcal{L}\{h\}/\mathcal{Z}\{h\}$.<br/>
           • <b>Ghép nối tiếp:</b> $h=h_1*h_2$ ($H=H_1H_2$). <b>Song song:</b> $h=h_1+h_2$ ($H=H_1+H_2$).<br/>
           • <b>Ghép hồi tiếp</b> (thuận $H_1$, hồi tiếp $H_2$; dùng cho cả $H(z), H(s)$):<br/>
           &nbsp;&nbsp;– Hồi tiếp âm ($E=X-H_2Y$): $H=\dfrac{H_1}{1+H_1H_2}$.<br/>
-          &nbsp;&nbsp;– Hồi tiếp dương ($E=X+H_2Y$): $H=\dfrac{H_1}{1-H_1H_2}$. <i>(Âm $\to$ mẫu $+$; Dương $\to$ mẫu $-$)</i>.<br/>
-          • Chiều dài tổng chập hữu hạn: $L_y = L_x + L_h - 1$.
+          &nbsp;&nbsp;– Hồi tiếp dương ($E=X+H_2Y$): $H=\dfrac{H_1}{1-H_1H_2}$. <i>(Âm $\to$ mẫu $+$; Dương $\to$ mẫu $-$)</i>.
         `
       },
       {
@@ -1109,6 +1126,21 @@ const CHEATSHEET_DATA = {
   side2: {
     title: "MẶT 2 – Chương 4 (Rời rạc), Chương 5 (Laplace) & Chương 6 (Biến đổi Z)",
     col1: [
+      {
+        id: "a4_lt3",
+        title: "LT3. So sánh 4 phép biến đổi &amp; Ý nghĩa ROC (PDF – Mục 1.3)",
+        html: R`
+          <table class="a4-table">
+            <tr><th>Phép BĐ</th><th>TH áp dụng &amp; Biến</th><th>Phổ / Đặc điểm ROC</th><th>Hội tụ &amp; Ứng dụng</th></tr>
+            <tr><td><b>CTFT</b></td><td>Liên tục $x(t)$; $\omega\in\mathbb{R}$</td><td>Phổ liên tục, <b>không</b> tuần hoàn.</td><td>$\int|x(t)|dt<\infty$ (Dirichlet). Phân tích phổ &amp; lọc liên tục.</td></tr>
+            <tr><td><b>DTFT</b></td><td>Rời rạc $x[n]$; $\omega\in\mathbb{R}$</td><td>Phổ liên tục, <b>tuần hoàn $2\pi$</b>.</td><td>$\sum|x[n]|<\infty$. Phân tích đáp ứng tần số hệ rời rạc.</td></tr>
+            <tr><td><b>Laplace (LT)</b></td><td>Liên tục $x(t)$; $s=\sigma+j\omega$</td><td>ROC: <b>nửa mp / dải đứng</b> song song trục ảo, không chứa cực.</td><td>$\int|x(t)e^{-\sigma t}|dt<\infty$. Giải PTVP, phân tích ổn định &amp; quá độ.</td></tr>
+            <tr><td><b>Z 2 phía (ZT)</b></td><td>Rời rạc $x[n]$; $z=re^{j\omega}$</td><td>ROC: <b>hình tròn / vành khăn</b> tâm $0$, không chứa cực.</td><td>$\sum|x[n]r^{-n}|<\infty$. Giải PTSP, thiết kế &amp; xét ổn định lọc số.</td></tr>
+          </table>
+          • <b>ROC là gì?</b> Miền hội tụ (Region of Convergence) là tập các giá trị $s$ (hoặc $z$) làm tích phân Laplace (hoặc chuỗi Z) hội tụ tuyệt đối.<br/>
+          • <b>Ý nghĩa của ROC:</b> (1) Xác định <b>duy nhất</b> tín hiệu gốc (2 tín hiệu khác nhau có thể cùng biểu thức $X(z)$ nhưng khác ROC); (2) Xác định tính <b>nhân quả</b> (LT: bên phải cực lớn nhất; ZT: ngoài cực lớn nhất) và <b>ổn định BIBO</b> (LT: chứa $\text{Re}(s)=0$; ZT: chứa $|z|=1$).
+        `
+      },
       {
         id: "a4_6",
         title: "6. DTFT, Tính chất DTFT & DFT",
