@@ -7,410 +7,448 @@ const R = String.raw;
 const LKDT_SVG = {
   bjt_fb: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 460 245" width="430" role="img" aria-label="Mạch phân cực BJT hồi tiếp cực góp">
+      <svg class="ckt-svg" viewBox="0 0 480 275" width="460" role="img" aria-label="Mạch phân cực BJT hồi tiếp cực góp">
         <!-- VCC rail -->
-        <circle cx="290" cy="20" r="4" class="ckt-comp"/>
-        <text x="302" y="24" class="ckt-label">+VCC</text>
-        <line x1="290" y1="24" x2="290" y2="42" class="ckt-wire"/>
+        <circle cx="318" cy="18" r="4" class="ckt-comp"/>
+        <text x="330" y="22" class="ckt-label">+VCC</text>
+        <line x1="318" y1="22" x2="318" y2="38" class="ckt-wire"/>
         <!-- RC -->
-        <rect x="281" y="42" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="306" y="68" class="ckt-label">RC</text>
-        <line x1="290" y1="86" x2="290" y2="128" class="ckt-wire"/>
-        <circle cx="290" cy="100" r="3.5" class="ckt-dot"/>
-        <!-- Output Vo -->
-        <line x1="290" y1="100" x2="345" y2="100" class="ckt-wire"/>
-        <line x1="345" y1="88" x2="345" y2="112" class="ckt-wire"/>
-        <line x1="353" y1="88" x2="353" y2="112" class="ckt-wire"/>
-        <text x="349" y="82" text-anchor="middle" class="ckt-sub">C2</text>
-        <line x1="353" y1="100" x2="405" y2="100" class="ckt-wire"/>
-        <circle cx="408" cy="100" r="3.5" class="ckt-comp"/>
-        <text x="416" y="104" class="ckt-label">Vo</text>
-        <!-- Feedback branch R2 + R1 -->
-        <line x1="290" y1="100" x2="232" y2="100" class="ckt-wire"/>
-        <rect x="190" y="92" width="42" height="16" rx="2" class="ckt-comp"/>
-        <text x="211" y="85" text-anchor="middle" class="ckt-label">R2</text>
-        <line x1="190" y1="100" x2="152" y2="100" class="ckt-wire"/>
-        <circle cx="171" cy="100" r="3" class="ckt-dot"/>
-        <line x1="171" y1="100" x2="171" y2="124" class="ckt-wire"/>
-        <line x1="160" y1="124" x2="182" y2="124" class="ckt-wire"/>
-        <line x1="160" y1="131" x2="182" y2="131" class="ckt-wire"/>
-        <line x1="171" y1="131" x2="171" y2="148" class="ckt-wire"/>
-        <line x1="161" y1="148" x2="181" y2="148" class="ckt-wire"/>
-        <line x1="165" y1="153" x2="177" y2="153" class="ckt-wire"/>
-        <rect x="110" y="92" width="42" height="16" rx="2" class="ckt-comp"/>
-        <text x="131" y="85" text-anchor="middle" class="ckt-label">R1</text>
-        <polyline points="110,100 96,100 96,154 252,154" class="ckt-wire"/>
+        <rect x="309" y="38" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="334" y="64" class="ckt-label">RC</text>
+        <line x1="318" y1="82" x2="318" y2="148" class="ckt-wire"/>
+        <circle cx="318" cy="96" r="3.5" class="ckt-dot"/>
+        <!-- Output C2 -> Vo -->
+        <line x1="318" y1="96" x2="368" y2="96" class="ckt-wire"/>
+        <line x1="368" y1="84" x2="368" y2="108" class="ckt-wire"/>
+        <line x1="376" y1="84" x2="376" y2="108" class="ckt-wire"/>
+        <text x="372" y="78" text-anchor="middle" class="ckt-sub">C2</text>
+        <line x1="376" y1="96" x2="424" y2="96" class="ckt-wire"/>
+        <circle cx="428" cy="96" r="3.5" class="ckt-comp"/>
+        <text x="438" y="100" class="ckt-label">Vo</text>
+        <!-- Feedback R2 + R1 -->
+        <line x1="318" y1="96" x2="262" y2="96" class="ckt-wire"/>
+        <rect x="220" y="88" width="42" height="16" rx="2" class="ckt-comp"/>
+        <text x="241" y="81" text-anchor="middle" class="ckt-label">R2</text>
+        <line x1="220" y1="96" x2="176" y2="96" class="ckt-wire"/>
+        <!-- Middle bypass cap to GND -->
+        <circle cx="198" cy="96" r="3.2" class="ckt-dot"/>
+        <line x1="198" y1="96" x2="198" y2="120" class="ckt-wire"/>
+        <line x1="187" y1="120" x2="209" y2="120" class="ckt-wire"/>
+        <line x1="187" y1="127" x2="209" y2="127" class="ckt-wire"/>
+        <text x="216" y="128" class="ckt-sub">10µF</text>
+        <line x1="198" y1="127" x2="198" y2="142" class="ckt-wire"/>
+        <line x1="186" y1="142" x2="210" y2="142" class="ckt-wire"/>
+        <line x1="190" y1="147" x2="206" y2="147" class="ckt-wire"/>
+        <line x1="194" y1="152" x2="202" y2="152" class="ckt-wire"/>
+        <!-- R1 -->
+        <rect x="134" y="88" width="42" height="16" rx="2" class="ckt-comp"/>
+        <text x="155" y="81" text-anchor="middle" class="ckt-label">R1</text>
+        <polyline points="134,96 112,96 112,170 282,170" class="ckt-wire"/>
         <!-- Input Vi + C1 -->
-        <circle cx="24" cy="154" r="3.5" class="ckt-comp"/>
-        <text x="14" y="144" class="ckt-label">Vi</text>
-        <line x1="28" y1="154" x2="54" y2="154" class="ckt-wire"/>
-        <line x1="54" y1="143" x2="54" y2="165" class="ckt-wire"/>
-        <line x1="62" y1="143" x2="62" y2="165" class="ckt-wire"/>
-        <text x="58" y="138" text-anchor="middle" class="ckt-sub">C1</text>
-        <line x1="62" y1="154" x2="96" y2="154" class="ckt-wire"/>
-        <circle cx="96" cy="154" r="3.5" class="ckt-dot"/>
-        <text x="215" y="147" class="ckt-sub">IB →</text>
-        <!-- BJT NPN -->
-        <circle cx="276" cy="154" r="24" class="ckt-comp"/>
-        <line x1="266" y1="138" x2="266" y2="170" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="252" y1="154" x2="266" y2="154" class="ckt-wire"/>
-        <line x1="266" y1="146" x2="290" y2="128" class="ckt-wire"/>
-        <line x1="266" y1="162" x2="290" y2="178" class="ckt-wire"/>
-        <polygon points="288,177 278,175 282,167" class="ckt-dot"/>
+        <circle cx="32" cy="170" r="3.5" class="ckt-comp"/>
+        <text x="18" y="160" class="ckt-label">Vi</text>
+        <line x1="36" y1="170" x2="66" y2="170" class="ckt-wire"/>
+        <line x1="66" y1="158" x2="66" y2="182" class="ckt-wire"/>
+        <line x1="74" y1="158" x2="74" y2="182" class="ckt-wire"/>
+        <text x="70" y="152" text-anchor="middle" class="ckt-sub">C1</text>
+        <line x1="74" y1="170" x2="112" y2="170" class="ckt-wire"/>
+        <circle cx="112" cy="170" r="3.5" class="ckt-dot"/>
+        <text x="236" y="162" class="ckt-sub">IB →</text>
+        <!-- BJT NPN (center 304,170, r=22) -->
+        <circle cx="304" cy="170" r="22" class="ckt-comp"/>
+        <line x1="296" y1="154" x2="296" y2="186" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="282" y1="170" x2="296" y2="170" class="ckt-wire"/>
+        <line x1="296" y1="162" x2="318" y2="148" class="ckt-wire"/>
+        <line x1="296" y1="178" x2="318" y2="192" class="ckt-wire"/>
+        <polygon points="317,191 307,189 311,182" class="ckt-dot"/>
         <!-- RE + CE -->
-        <line x1="290" y1="178" x2="290" y2="188" class="ckt-wire"/>
-        <rect x="281" y="188" width="18" height="36" rx="2" class="ckt-comp"/>
-        <text x="260" y="210" class="ckt-label">RE</text>
-        <line x1="290" y1="224" x2="290" y2="235" class="ckt-wire"/>
-        <line x1="276" y1="235" x2="304" y2="235" class="ckt-wire"/>
-        <line x1="281" y1="240" x2="299" y2="240" class="ckt-wire"/>
-        <polyline points="290,183 345,183 345,202" class="ckt-wire"/>
-        <line x1="335" y1="202" x2="355" y2="202" class="ckt-wire"/>
-        <line x1="335" y1="209" x2="355" y2="209" class="ckt-wire"/>
-        <text x="364" y="210" class="ckt-sub">CE</text>
-        <polyline points="345,209 345,235 290,235" class="ckt-wire"/>
+        <line x1="318" y1="192" x2="318" y2="206" class="ckt-wire"/>
+        <circle cx="318" cy="198" r="3.2" class="ckt-dot"/>
+        <rect x="309" y="206" width="18" height="38" rx="2" class="ckt-comp"/>
+        <text x="284" y="229" class="ckt-label">RE</text>
+        <line x1="318" y1="244" x2="318" y2="256" class="ckt-wire"/>
+        <polyline points="318,198 378,198 378,220" class="ckt-wire"/>
+        <line x1="367" y1="220" x2="389" y2="220" class="ckt-wire"/>
+        <line x1="367" y1="227" x2="389" y2="227" class="ckt-wire"/>
+        <text x="396" y="228" class="ckt-sub">CE</text>
+        <polyline points="378,227 378,256 318,256" class="ckt-wire"/>
+        <!-- Ground -->
+        <line x1="318" y1="256" x2="318" y2="262" class="ckt-wire"/>
+        <line x1="304" y1="262" x2="332" y2="262" class="ckt-wire"/>
+        <line x1="309" y1="267" x2="327" y2="267" class="ckt-wire"/>
+        <line x1="314" y1="272" x2="322" y2="272" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch phân cực BJT hồi tiếp cực góp (RB = R1 + R2 ở chế độ DC, tụ chỉ nối tắt AC)</div>
     </div>
   `,
   bjt_div: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 430 245" width="400" role="img" aria-label="Mạch phân cực BJT phân áp 4 điện trở">
-        <line x1="120" y1="24" x2="290" y2="24" class="ckt-wire"/>
-        <circle cx="205" cy="14" r="4" class="ckt-comp"/>
-        <line x1="205" y1="18" x2="205" y2="24" class="ckt-wire"/>
-        <text x="216" y="18" class="ckt-label">+VCC</text>
+      <svg class="ckt-svg" viewBox="0 0 460 265" width="440" role="img" aria-label="Mạch phân cực BJT phân áp 4 điện trở">
+        <line x1="126" y1="28" x2="300" y2="28" class="ckt-wire"/>
+        <circle cx="213" cy="14" r="4" class="ckt-comp"/>
+        <line x1="213" y1="18" x2="213" y2="28" class="ckt-wire"/>
+        <text x="225" y="18" class="ckt-label">+VCC</text>
         <!-- R1, R2 -->
-        <line x1="120" y1="24" x2="120" y2="52" class="ckt-wire"/>
-        <rect x="111" y="52" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="90" y="78" class="ckt-label">R1</text>
-        <line x1="120" y1="96" x2="120" y2="156" class="ckt-wire"/>
-        <circle cx="120" cy="134" r="3.5" class="ckt-dot"/>
-        <rect x="111" y="156" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="90" y="182" class="ckt-label">R2</text>
-        <line x1="120" y1="200" x2="120" y2="228" class="ckt-wire"/>
-        <!-- Input Vi -->
-        <circle cx="32" cy="134" r="3.5" class="ckt-comp"/>
-        <text x="22" y="124" class="ckt-label">Vi</text>
-        <line x1="36" y1="134" x2="66" y2="134" class="ckt-wire"/>
-        <line x1="66" y1="123" x2="66" y2="145" class="ckt-wire"/>
-        <line x1="74" y1="123" x2="74" y2="145" class="ckt-wire"/>
-        <line x1="74" y1="134" x2="248" y2="134" class="ckt-wire"/>
+        <line x1="126" y1="28" x2="126" y2="52" class="ckt-wire"/>
+        <rect x="117" y="52" width="18" height="46" rx="2" class="ckt-comp"/>
+        <text x="94" y="79" class="ckt-label">R1</text>
+        <line x1="126" y1="98" x2="126" y2="162" class="ckt-wire"/>
+        <circle cx="126" cy="136" r="3.5" class="ckt-dot"/>
+        <rect x="117" y="162" width="18" height="46" rx="2" class="ckt-comp"/>
+        <text x="94" y="189" class="ckt-label">R2</text>
+        <line x1="126" y1="208" x2="126" y2="236" class="ckt-wire"/>
+        <!-- Input Vi + C1 -->
+        <circle cx="32" cy="136" r="3.5" class="ckt-comp"/>
+        <text x="20" y="126" class="ckt-label">Vi</text>
+        <line x1="36" y1="136" x2="68" y2="136" class="ckt-wire"/>
+        <line x1="68" y1="124" x2="68" y2="148" class="ckt-wire"/>
+        <line x1="76" y1="124" x2="76" y2="148" class="ckt-wire"/>
+        <text x="72" y="118" text-anchor="middle" class="ckt-sub">C1</text>
+        <line x1="76" y1="136" x2="264" y2="136" class="ckt-wire"/>
         <!-- RC -->
-        <line x1="290" y1="24" x2="290" y2="48" class="ckt-wire"/>
-        <rect x="281" y="48" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="306" y="74" class="ckt-label">RC</text>
-        <line x1="290" y1="92" x2="290" y2="112" class="ckt-wire"/>
-        <circle cx="290" cy="102" r="3.5" class="ckt-dot"/>
-        <line x1="290" y1="102" x2="380" y2="102" class="ckt-wire"/>
-        <circle cx="384" cy="102" r="3.5" class="ckt-comp"/>
-        <text x="392" y="106" class="ckt-label">Vo</text>
-        <!-- BJT -->
-        <circle cx="274" cy="134" r="24" class="ckt-comp"/>
-        <line x1="264" y1="118" x2="264" y2="150" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="248" y1="134" x2="264" y2="134" class="ckt-wire"/>
-        <line x1="264" y1="126" x2="290" y2="112" class="ckt-wire"/>
-        <line x1="264" y1="142" x2="290" y2="156" class="ckt-wire"/>
-        <polygon points="288,155 278,153 282,145" class="ckt-dot"/>
+        <line x1="300" y1="28" x2="300" y2="48" class="ckt-wire"/>
+        <rect x="291" y="48" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="316" y="74" class="ckt-label">RC</text>
+        <line x1="300" y1="92" x2="300" y2="114" class="ckt-wire"/>
+        <circle cx="300" cy="102" r="3.5" class="ckt-dot"/>
+        <!-- Output C2 -> Vo -->
+        <line x1="300" y1="102" x2="352" y2="102" class="ckt-wire"/>
+        <line x1="352" y1="90" x2="352" y2="114" class="ckt-wire"/>
+        <line x1="360" y1="90" x2="360" y2="114" class="ckt-wire"/>
+        <text x="356" y="84" text-anchor="middle" class="ckt-sub">C2</text>
+        <line x1="360" y1="102" x2="404" y2="102" class="ckt-wire"/>
+        <circle cx="408" cy="102" r="3.5" class="ckt-comp"/>
+        <text x="418" y="106" class="ckt-label">Vo</text>
+        <!-- BJT NPN -->
+        <circle cx="286" cy="136" r="22" class="ckt-comp"/>
+        <line x1="278" y1="120" x2="278" y2="152" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="264" y1="136" x2="278" y2="136" class="ckt-wire"/>
+        <line x1="278" y1="128" x2="300" y2="114" class="ckt-wire"/>
+        <line x1="278" y1="144" x2="300" y2="158" class="ckt-wire"/>
+        <polygon points="299,157 289,155 293,148" class="ckt-dot"/>
         <!-- RE -->
-        <line x1="290" y1="156" x2="290" y2="168" class="ckt-wire"/>
-        <rect x="281" y="168" width="18" height="40" rx="2" class="ckt-comp"/>
-        <text x="306" y="192" class="ckt-label">RE</text>
-        <line x1="290" y1="208" x2="290" y2="228" class="ckt-wire"/>
-        <line x1="100" y1="228" x2="310" y2="228" class="ckt-wire"/>
-        <line x1="192" y1="234" x2="218" y2="234" class="ckt-wire"/>
-        <line x1="198" y1="239" x2="212" y2="239" class="ckt-wire"/>
+        <line x1="300" y1="158" x2="300" y2="174" class="ckt-wire"/>
+        <rect x="291" y="174" width="18" height="42" rx="2" class="ckt-comp"/>
+        <text x="316" y="199" class="ckt-label">RE</text>
+        <line x1="300" y1="216" x2="300" y2="236" class="ckt-wire"/>
+        <!-- Ground rail -->
+        <line x1="126" y1="236" x2="300" y2="236" class="ckt-wire"/>
+        <line x1="213" y1="236" x2="213" y2="246" class="ckt-wire"/>
+        <line x1="199" y1="246" x2="227" y2="246" class="ckt-wire"/>
+        <line x1="204" y1="251" x2="222" y2="251" class="ckt-wire"/>
+        <line x1="209" y1="256" x2="217" y2="256" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch phân cực phân áp BJT (dùng tương đương Thevenin: Rth = R1 // R2, Vth = VCC·R2/(R1+R2))</div>
     </div>
   `,
   jfet_div: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 430 245" width="400" role="img" aria-label="Mạch phân cực JFET kênh N phân áp">
-        <line x1="120" y1="24" x2="280" y2="24" class="ckt-wire"/>
-        <circle cx="200" cy="14" r="4" class="ckt-comp"/>
-        <line x1="200" y1="18" x2="200" y2="24" class="ckt-wire"/>
-        <text x="212" y="18" class="ckt-label">+VDD</text>
+      <svg class="ckt-svg" viewBox="0 0 460 265" width="440" role="img" aria-label="Mạch phân cực JFET kênh N phân áp">
+        <line x1="124" y1="28" x2="300" y2="28" class="ckt-wire"/>
+        <circle cx="212" cy="14" r="4" class="ckt-comp"/>
+        <line x1="212" y1="18" x2="212" y2="28" class="ckt-wire"/>
+        <text x="224" y="18" class="ckt-label">+VDD</text>
         <!-- R1, R2 -->
-        <line x1="120" y1="24" x2="120" y2="52" class="ckt-wire"/>
-        <rect x="111" y="52" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="88" y="78" class="ckt-label">R1</text>
-        <line x1="120" y1="96" x2="120" y2="156" class="ckt-wire"/>
-        <circle cx="120" cy="134" r="3.5" class="ckt-dot"/>
-        <rect x="111" y="156" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="88" y="182" class="ckt-label">R2</text>
-        <line x1="120" y1="200" x2="120" y2="228" class="ckt-wire"/>
+        <line x1="124" y1="28" x2="124" y2="52" class="ckt-wire"/>
+        <rect x="115" y="52" width="18" height="46" rx="2" class="ckt-comp"/>
+        <text x="92" y="79" class="ckt-label">R1</text>
+        <line x1="124" y1="98" x2="124" y2="162" class="ckt-wire"/>
+        <circle cx="124" cy="138" r="3.5" class="ckt-dot"/>
+        <rect x="115" y="162" width="18" height="46" rx="2" class="ckt-comp"/>
+        <text x="92" y="189" class="ckt-label">R2</text>
+        <line x1="124" y1="208" x2="124" y2="236" class="ckt-wire"/>
         <!-- Input Vi + C1 -->
-        <circle cx="32" cy="134" r="3.5" class="ckt-comp"/>
-        <text x="22" y="124" class="ckt-label">Vi</text>
-        <line x1="36" y1="134" x2="66" y2="134" class="ckt-wire"/>
-        <line x1="66" y1="123" x2="66" y2="145" class="ckt-wire"/>
-        <line x1="74" y1="123" x2="74" y2="145" class="ckt-wire"/>
-        <line x1="74" y1="134" x2="255" y2="134" class="ckt-wire"/>
-        <text x="234" y="126" class="ckt-sub">G</text>
+        <circle cx="32" cy="138" r="3.5" class="ckt-comp"/>
+        <text x="20" y="128" class="ckt-label">Vi</text>
+        <line x1="36" y1="138" x2="68" y2="138" class="ckt-wire"/>
+        <line x1="68" y1="126" x2="68" y2="150" class="ckt-wire"/>
+        <line x1="76" y1="126" x2="76" y2="150" class="ckt-wire"/>
+        <text x="72" y="120" text-anchor="middle" class="ckt-sub">C1</text>
+        <line x1="76" y1="138" x2="282" y2="138" class="ckt-wire"/>
+        <text x="252" y="130" class="ckt-sub">G</text>
         <!-- RD -->
-        <line x1="280" y1="24" x2="280" y2="48" class="ckt-wire"/>
-        <rect x="271" y="48" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="296" y="74" class="ckt-label">RD</text>
-        <line x1="280" y1="92" x2="280" y2="120" class="ckt-wire"/>
-        <circle cx="280" cy="102" r="3.5" class="ckt-dot"/>
-        <line x1="280" y1="102" x2="335" y2="102" class="ckt-wire"/>
-        <line x1="335" y1="91" x2="335" y2="113" class="ckt-wire"/>
-        <line x1="343" y1="91" x2="343" y2="113" class="ckt-wire"/>
-        <line x1="343" y1="102" x2="386" y2="102" class="ckt-wire"/>
-        <circle cx="390" cy="102" r="3.5" class="ckt-comp"/>
-        <text x="398" y="106" class="ckt-label">Vo</text>
-        <!-- JFET N-channel -->
-        <circle cx="272" cy="134" r="24" class="ckt-comp"/>
-        <line x1="268" y1="118" x2="268" y2="150" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="255" y1="134" x2="266" y2="134" class="ckt-wire"/>
-        <polygon points="267,134 259,129 259,139" class="ckt-dot"/>
-        <polyline points="268,120 280,120 280,112" class="ckt-wire"/>
-        <polyline points="268,148 280,148 280,164" class="ckt-wire"/>
+        <line x1="300" y1="28" x2="300" y2="48" class="ckt-wire"/>
+        <rect x="291" y="48" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="316" y="74" class="ckt-label">RD</text>
+        <line x1="300" y1="92" x2="300" y2="124" class="ckt-wire"/>
+        <circle cx="300" cy="102" r="3.5" class="ckt-dot"/>
+        <!-- Output C2 -> Vo -->
+        <line x1="300" y1="102" x2="352" y2="102" class="ckt-wire"/>
+        <line x1="352" y1="90" x2="352" y2="114" class="ckt-wire"/>
+        <line x1="360" y1="90" x2="360" y2="114" class="ckt-wire"/>
+        <text x="356" y="84" text-anchor="middle" class="ckt-sub">C2</text>
+        <line x1="360" y1="102" x2="404" y2="102" class="ckt-wire"/>
+        <circle cx="408" cy="102" r="3.5" class="ckt-comp"/>
+        <text x="418" y="106" class="ckt-label">Vo</text>
+        <!-- JFET N-channel (center 292,138, r=22) -->
+        <circle cx="292" cy="138" r="22" class="ckt-comp"/>
+        <line x1="285" y1="120" x2="285" y2="156" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="270" y1="138" x2="283" y2="138" class="ckt-wire"/>
+        <polygon points="284,138 276,133 276,143" class="ckt-dot"/>
+        <polyline points="285,124 300,124 300,114" class="ckt-wire"/>
+        <polyline points="285,152 300,152 300,174" class="ckt-wire"/>
+        <text x="307" y="122" class="ckt-sub">D</text>
+        <text x="307" y="162" class="ckt-sub">S</text>
         <!-- RS + CS -->
-        <rect x="271" y="164" width="18" height="40" rx="2" class="ckt-comp"/>
-        <text x="247" y="188" class="ckt-label">RS</text>
-        <line x1="280" y1="204" x2="280" y2="228" class="ckt-wire"/>
-        <polyline points="280,160 335,160 335,180" class="ckt-wire"/>
-        <line x1="325" y1="180" x2="345" y2="180" class="ckt-wire"/>
-        <line x1="325" y1="187" x2="345" y2="187" class="ckt-wire"/>
-        <text x="352" y="188" class="ckt-sub">CS</text>
-        <polyline points="335,187 335,228 110,228" class="ckt-wire"/>
-        <line x1="205" y1="234" x2="231" y2="234" class="ckt-wire"/>
-        <line x1="211" y1="239" x2="225" y2="239" class="ckt-wire"/>
+        <circle cx="300" cy="166" r="3.2" class="ckt-dot"/>
+        <rect x="291" y="174" width="18" height="42" rx="2" class="ckt-comp"/>
+        <text x="266" y="199" class="ckt-label">RS</text>
+        <line x1="300" y1="216" x2="300" y2="236" class="ckt-wire"/>
+        <polyline points="300,166 360,166 360,192" class="ckt-wire"/>
+        <line x1="349" y1="192" x2="371" y2="192" class="ckt-wire"/>
+        <line x1="349" y1="199" x2="371" y2="199" class="ckt-wire"/>
+        <text x="378" y="200" class="ckt-sub">CS</text>
+        <polyline points="360,199 360,236 124,236" class="ckt-wire"/>
+        <!-- Ground -->
+        <line x1="240" y1="236" x2="240" y2="246" class="ckt-wire"/>
+        <line x1="226" y1="246" x2="254" y2="246" class="ckt-wire"/>
+        <line x1="231" y1="251" x2="249" y2="251" class="ckt-wire"/>
+        <line x1="236" y1="256" x2="244" y2="256" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch phân cực JFET kênh N phân áp (IG ≈ 0 nên VG = VDD·R2/(R1+R2), VGS = VG − ID·RS)</div>
     </div>
   `,
   opamp_3: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 540 230" width="510" role="img" aria-label="Mạch Op-Amp 3 tầng ghép liên tiếp">
+      <svg class="ckt-svg" viewBox="0 0 580 268" width="550" role="img" aria-label="Mạch Op-Amp 3 tầng ghép liên tiếp">
         <!-- Input Uv -->
-        <circle cx="24" cy="118" r="3.5" class="ckt-comp"/>
-        <text x="12" y="108" class="ckt-label">Uv</text>
-        <line x1="28" y1="118" x2="54" y2="118" class="ckt-wire"/>
-        <circle cx="54" cy="118" r="3.5" class="ckt-dot"/>
-        <!-- Branch 1 to IC1 (voltage follower) -->
-        <polyline points="54,118 54,58 76,58" class="ckt-wire"/>
-        <rect x="76" y="50" width="38" height="16" rx="2" class="ckt-comp"/>
-        <text x="95" y="44" text-anchor="middle" class="ckt-label">R1</text>
-        <line x1="114" y1="58" x2="142" y2="58" class="ckt-wire"/>
+        <circle cx="22" cy="130" r="3.5" class="ckt-comp"/>
+        <text x="12" y="118" class="ckt-label">Uv</text>
+        <line x1="26" y1="130" x2="54" y2="130" class="ckt-wire"/>
+        <circle cx="54" cy="130" r="3.5" class="ckt-dot"/>
+        <!-- Branch 1 -> R1 -> IC1 (voltage follower) -->
+        <polyline points="54,130 54,68 78,68" class="ckt-wire"/>
+        <rect x="78" y="60" width="40" height="16" rx="2" class="ckt-comp"/>
+        <text x="98" y="53" text-anchor="middle" class="ckt-label">R1</text>
+        <line x1="118" y1="68" x2="152" y2="68" class="ckt-wire"/>
         <!-- IC1 -->
-        <polygon points="142,30 142,74 192,52" class="ckt-comp"/>
-        <text x="148" y="45" class="ckt-sub">−</text>
-        <text x="148" y="63" class="ckt-sub">+</text>
-        <text x="160" y="56" class="ckt-sub">IC1</text>
+        <polygon points="152,32 152,84 210,58" class="ckt-comp"/>
+        <text x="159" y="50" class="ckt-label">−</text>
+        <text x="159" y="72" class="ckt-label">+</text>
+        <text x="174" y="62" class="ckt-sub">IC1</text>
         <!-- IC1 unity feedback -->
-        <polyline points="192,52 212,52 212,18 128,18 128,42 142,42" class="ckt-wire"/>
-        <circle cx="212" cy="52" r="3" class="ckt-dot"/>
-        <text x="218" y="42" class="ckt-sub">Ura1</text>
+        <polyline points="210,58 232,58 232,16 136,16 136,46 152,46" class="ckt-wire"/>
+        <circle cx="232" cy="58" r="3.2" class="ckt-dot"/>
+        <text x="238" y="48" class="ckt-sub">Ura1</text>
         <!-- R5 -->
-        <line x1="212" y1="52" x2="250" y2="52" class="ckt-wire"/>
-        <rect x="250" y="44" width="38" height="16" rx="2" class="ckt-comp"/>
-        <text x="269" y="38" text-anchor="middle" class="ckt-label">R5</text>
-        <polyline points="288,52 325,52 325,112" class="ckt-wire"/>
-        <!-- Branch 2 to IC2 (non-inverting) -->
-        <line x1="54" y1="118" x2="76" y2="118" class="ckt-wire"/>
-        <rect x="76" y="110" width="38" height="16" rx="2" class="ckt-comp"/>
-        <text x="95" y="104" text-anchor="middle" class="ckt-label">R2</text>
-        <line x1="114" y1="118" x2="142" y2="118" class="ckt-wire"/>
+        <line x1="232" y1="58" x2="274" y2="58" class="ckt-wire"/>
+        <rect x="274" y="50" width="42" height="16" rx="2" class="ckt-comp"/>
+        <text x="295" y="43" text-anchor="middle" class="ckt-label">R5</text>
+        <polyline points="316,58 356,58 356,114" class="ckt-wire"/>
+        <!-- Branch 2 -> R2 -> IC2 (non-inverting) -->
+        <line x1="54" y1="130" x2="78" y2="130" class="ckt-wire"/>
+        <rect x="78" y="122" width="40" height="16" rx="2" class="ckt-comp"/>
+        <text x="98" y="115" text-anchor="middle" class="ckt-label">R2</text>
+        <line x1="118" y1="130" x2="152" y2="130" class="ckt-wire"/>
         <!-- IC2 -->
-        <polygon points="142,102 142,146 192,124" class="ckt-comp"/>
-        <text x="148" y="120" class="ckt-sub">+</text>
-        <text x="148" y="138" class="ckt-sub">−</text>
-        <text x="160" y="128" class="ckt-sub">IC2</text>
-        <!-- IC2 feedback R3, R4 -->
-        <polyline points="142,135 124,135 124,182 152,182" class="ckt-wire"/>
-        <circle cx="124" cy="182" r="3" class="ckt-dot"/>
-        <line x1="124" y1="182" x2="124" y2="210" class="ckt-wire"/>
-        <rect x="116" y="186" width="16" height="22" rx="2" class="ckt-comp"/>
-        <text x="98" y="201" class="ckt-label">R4</text>
-        <line x1="114" y1="214" x2="134" y2="214" class="ckt-wire"/>
-        <line x1="118" y1="219" x2="130" y2="219" class="ckt-wire"/>
-        <rect x="152" y="174" width="40" height="16" rx="2" class="ckt-comp"/>
-        <text x="172" y="204" text-anchor="middle" class="ckt-label">R3</text>
-        <polyline points="192,182 212,182 212,124 192,124" class="ckt-wire"/>
-        <circle cx="212" cy="124" r="3" class="ckt-dot"/>
-        <text x="218" y="142" class="ckt-sub">Ura2</text>
+        <polygon points="152,116 152,168 210,142" class="ckt-comp"/>
+        <text x="159" y="135" class="ckt-label">+</text>
+        <text x="159" y="158" class="ckt-label">−</text>
+        <text x="174" y="146" class="ckt-sub">IC2</text>
+        <!-- IC2 feedback R3 & R4 -->
+        <polyline points="152,154 132,154 132,196 164,196" class="ckt-wire"/>
+        <circle cx="132" cy="196" r="3.2" class="ckt-dot"/>
+        <line x1="132" y1="196" x2="132" y2="208" class="ckt-wire"/>
+        <rect x="124" y="208" width="16" height="32" rx="2" class="ckt-comp"/>
+        <text x="104" y="229" class="ckt-label">R4</text>
+        <line x1="132" y1="240" x2="132" y2="250" class="ckt-wire"/>
+        <line x1="120" y1="250" x2="144" y2="250" class="ckt-wire"/>
+        <line x1="124" y1="255" x2="140" y2="255" class="ckt-wire"/>
+        <line x1="128" y1="260" x2="136" y2="260" class="ckt-wire"/>
+        <!-- R3 -->
+        <rect x="164" y="188" width="44" height="16" rx="2" class="ckt-comp"/>
+        <text x="186" y="219" text-anchor="middle" class="ckt-label">R3</text>
+        <polyline points="208,196 232,196 232,142 210,142" class="ckt-wire"/>
+        <circle cx="232" cy="142" r="3.2" class="ckt-dot"/>
+        <text x="238" y="133" class="ckt-sub">Ura2</text>
         <!-- R6 -->
-        <line x1="212" y1="124" x2="250" y2="124" class="ckt-wire"/>
-        <rect x="250" y="116" width="38" height="16" rx="2" class="ckt-comp"/>
-        <text x="269" y="110" text-anchor="middle" class="ckt-label">R6</text>
-        <polyline points="288,124 325,124 325,112 365,112" class="ckt-wire"/>
-        <circle cx="325" cy="112" r="3.5" class="ckt-dot"/>
+        <line x1="232" y1="142" x2="274" y2="142" class="ckt-wire"/>
+        <rect x="274" y="134" width="42" height="16" rx="2" class="ckt-comp"/>
+        <text x="295" y="127" text-anchor="middle" class="ckt-label">R6</text>
+        <polyline points="316,142 356,142 356,114 396,114" class="ckt-wire"/>
+        <circle cx="356" cy="114" r="3.5" class="ckt-dot"/>
         <!-- IC3 inverting summer -->
-        <polygon points="365,98 365,146 420,122" class="ckt-comp"/>
-        <text x="371" y="116" class="ckt-sub">−</text>
-        <text x="371" y="136" class="ckt-sub">+</text>
-        <text x="384" y="126" class="ckt-sub">IC3</text>
-        <polyline points="365,134 348,134 348,164" class="ckt-wire"/>
-        <line x1="338" y1="164" x2="358" y2="164" class="ckt-wire"/>
-        <line x1="342" y1="169" x2="354" y2="169" class="ckt-wire"/>
+        <polygon points="396,98 396,154 458,126" class="ckt-comp"/>
+        <text x="403" y="118" class="ckt-label">−</text>
+        <text x="403" y="142" class="ckt-label">+</text>
+        <text x="418" y="130" class="ckt-sub">IC3</text>
+        <polyline points="396,138 378,138 378,176" class="ckt-wire"/>
+        <line x1="366" y1="176" x2="390" y2="176" class="ckt-wire"/>
+        <line x1="370" y1="181" x2="386" y2="181" class="ckt-wire"/>
+        <line x1="374" y1="186" x2="382" y2="186" class="ckt-wire"/>
         <!-- R7 feedback -->
-        <polyline points="325,112 325,68 370,68" class="ckt-wire"/>
-        <rect x="370" y="60" width="42" height="16" rx="2" class="ckt-comp"/>
-        <text x="391" y="54" text-anchor="middle" class="ckt-label">R7</text>
-        <polyline points="412,68 450,68 450,122 420,122" class="ckt-wire"/>
-        <circle cx="450" cy="122" r="3.5" class="ckt-dot"/>
-        <line x1="450" y1="122" x2="492" y2="122" class="ckt-wire"/>
-        <circle cx="496" cy="122" r="3.5" class="ckt-comp"/>
-        <text x="504" y="126" class="ckt-label">Ura</text>
+        <polyline points="356,114 356,66 404,66" class="ckt-wire"/>
+        <rect x="404" y="58" width="44" height="16" rx="2" class="ckt-comp"/>
+        <text x="426" y="51" text-anchor="middle" class="ckt-label">R7</text>
+        <polyline points="448,66 488,66 488,126 458,126" class="ckt-wire"/>
+        <circle cx="488" cy="126" r="3.5" class="ckt-dot"/>
+        <line x1="488" y1="126" x2="530" y2="126" class="ckt-wire"/>
+        <circle cx="534" cy="126" r="3.5" class="ckt-comp"/>
+        <text x="544" y="130" class="ckt-label">Ura</text>
       </svg>
       <div class="ckt-caption">Mạch Op-Amp 3 tầng (Câu 3 KT1): IC1 lặp áp, IC2 khuếch đại không đảo, IC3 cộng đảo</div>
     </div>
   `,
   otl_b: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 460 230" width="430" role="img" aria-label="Mạch khuếch đại công suất đẩy kéo bổ phụ chế độ B OTL">
-        <circle cx="240" cy="18" r="4" class="ckt-comp"/>
-        <text x="252" y="22" class="ckt-label">+E</text>
-        <line x1="240" y1="22" x2="240" y2="48" class="ckt-wire"/>
-        <!-- T1 NPN -->
-        <circle cx="228" cy="70" r="22" class="ckt-comp"/>
-        <line x1="219" y1="56" x2="219" y2="84" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="172" y1="70" x2="219" y2="70" class="ckt-wire"/>
-        <line x1="219" y1="62" x2="240" y2="48" class="ckt-wire"/>
-        <line x1="219" y1="78" x2="240" y2="92" class="ckt-wire"/>
-        <polygon points="238,91 229,89 233,82" class="ckt-dot"/>
-        <text x="256" y="72" class="ckt-label">T1 (NPN)</text>
+      <svg class="ckt-svg" viewBox="0 0 480 250" width="450" role="img" aria-label="Mạch khuếch đại công suất đẩy kéo bổ phụ chế độ B OTL">
+        <circle cx="256" cy="18" r="4" class="ckt-comp"/>
+        <text x="268" y="22" class="ckt-label">+E</text>
+        <line x1="256" y1="22" x2="256" y2="52" class="ckt-wire"/>
+        <!-- T1 NPN (center 242,74, r=22) -->
+        <circle cx="242" cy="74" r="22" class="ckt-comp"/>
+        <line x1="234" y1="58" x2="234" y2="90" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="186" y1="74" x2="234" y2="74" class="ckt-wire"/>
+        <line x1="234" y1="66" x2="256" y2="52" class="ckt-wire"/>
+        <line x1="234" y1="82" x2="256" y2="96" class="ckt-wire"/>
+        <polygon points="255,95 245,93 249,86" class="ckt-dot"/>
+        <text x="272" y="78" class="ckt-label">T1 (NPN)</text>
         <!-- Middle node -->
-        <line x1="240" y1="92" x2="240" y2="138" class="ckt-wire"/>
-        <circle cx="240" cy="115" r="3.5" class="ckt-dot"/>
+        <line x1="256" y1="96" x2="256" y2="148" class="ckt-wire"/>
+        <circle cx="256" cy="122" r="3.5" class="ckt-dot"/>
         <!-- Output Cp + Rr -->
-        <line x1="240" y1="115" x2="305" y2="115" class="ckt-wire"/>
-        <line x1="305" y1="103" x2="305" y2="127" class="ckt-wire"/>
-        <line x1="313" y1="103" x2="313" y2="127" class="ckt-wire"/>
-        <text x="309" y="96" text-anchor="middle" class="ckt-sub">Cp</text>
-        <polyline points="313,115 370,115 370,144" class="ckt-wire"/>
-        <rect x="361" y="144" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="386" y="170" class="ckt-label">Rr</text>
-        <line x1="370" y1="188" x2="370" y2="212" class="ckt-wire"/>
-        <!-- T2 PNP -->
-        <circle cx="228" cy="160" r="22" class="ckt-comp"/>
-        <line x1="219" y1="146" x2="219" y2="174" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="172" y1="160" x2="219" y2="160" class="ckt-wire"/>
-        <line x1="219" y1="152" x2="240" y2="138" class="ckt-wire"/>
-        <polygon points="220,151 229,149 225,142" class="ckt-dot"/>
-        <line x1="219" y1="168" x2="240" y2="182" class="ckt-wire"/>
-        <text x="256" y="164" class="ckt-label">T2 (PNP)</text>
-        <line x1="240" y1="182" x2="240" y2="212" class="ckt-wire"/>
-        <!-- Drive line -->
-        <line x1="172" y1="70" x2="172" y2="160" class="ckt-wire"/>
-        <circle cx="172" cy="115" r="3.5" class="ckt-dot"/>
-        <line x1="90" y1="115" x2="172" y2="115" class="ckt-wire"/>
-        <text x="48" y="119" class="ckt-label">Uv (tầng kích)</text>
+        <line x1="256" y1="122" x2="322" y2="122" class="ckt-wire"/>
+        <line x1="322" y1="110" x2="322" y2="134" class="ckt-wire"/>
+        <line x1="330" y1="110" x2="330" y2="134" class="ckt-wire"/>
+        <text x="326" y="103" text-anchor="middle" class="ckt-sub">Cp</text>
+        <polyline points="330,122 390,122 390,150" class="ckt-wire"/>
+        <rect x="381" y="150" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="406" y="176" class="ckt-label">Rr</text>
+        <line x1="390" y1="194" x2="390" y2="220" class="ckt-wire"/>
+        <!-- T2 PNP (center 242,170, r=22) -->
+        <circle cx="242" cy="170" r="22" class="ckt-comp"/>
+        <line x1="234" y1="154" x2="234" y2="186" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="186" y1="170" x2="234" y2="170" class="ckt-wire"/>
+        <line x1="234" y1="162" x2="256" y2="148" class="ckt-wire"/>
+        <polygon points="236,161 246,159 242,152" class="ckt-dot"/>
+        <line x1="234" y1="178" x2="256" y2="192" class="ckt-wire"/>
+        <text x="272" y="174" class="ckt-label">T2 (PNP)</text>
+        <line x1="256" y1="192" x2="256" y2="220" class="ckt-wire"/>
+        <!-- Drive input -->
+        <line x1="186" y1="74" x2="186" y2="170" class="ckt-wire"/>
+        <circle cx="186" cy="122" r="3.5" class="ckt-dot"/>
+        <line x1="126" y1="122" x2="186" y2="122" class="ckt-wire"/>
+        <circle cx="122" cy="122" r="3.5" class="ckt-comp"/>
+        <text x="112" y="126" text-anchor="end" class="ckt-label">Uv (tầng kích)</text>
         <!-- Ground rail -->
-        <line x1="190" y1="212" x2="400" y2="212" class="ckt-wire"/>
-        <line x1="286" y1="218" x2="314" y2="218" class="ckt-wire"/>
-        <line x1="292" y1="223" x2="308" y2="223" class="ckt-wire"/>
+        <line x1="210" y1="220" x2="410" y2="220" class="ckt-wire"/>
+        <line x1="318" y1="220" x2="318" y2="230" class="ckt-wire"/>
+        <line x1="304" y1="230" x2="332" y2="230" class="ckt-wire"/>
+        <line x1="309" y1="235" x2="327" y2="235" class="ckt-wire"/>
+        <line x1="314" y1="240" x2="322" y2="240" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch khuếch đại công suất đẩy-kéo bổ phụ chế độ B (OTL dùng tụ ghép tải Cp, nguồn đơn +E)</div>
     </div>
   `,
   wien: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 470 220" width="440" role="img" aria-label="Mạch dao động cầu Wien dùng Op-Amp">
+      <svg class="ckt-svg" viewBox="0 0 490 252" width="460" role="img" aria-label="Mạch dao động cầu Wien dùng Op-Amp">
         <!-- Op-Amp -->
-        <polygon points="210,72 210,136 280,104" class="ckt-comp"/>
-        <text x="218" y="96" class="ckt-sub">+</text>
-        <text x="218" y="122" class="ckt-sub">−</text>
+        <polygon points="222,82 222,146 294,114" class="ckt-comp"/>
+        <text x="230" y="105" class="ckt-label">+</text>
+        <text x="230" y="133" class="ckt-label">−</text>
         <!-- Output -->
-        <line x1="280" y1="104" x2="405" y2="104" class="ckt-wire"/>
-        <circle cx="409" cy="104" r="3.5" class="ckt-comp"/>
-        <text x="418" y="108" class="ckt-label">Ura</text>
-        <circle cx="350" cy="104" r="3.5" class="ckt-dot"/>
-        <!-- Positive feedback: series R, C -->
-        <polyline points="350,104 350,36 290,36" class="ckt-wire"/>
-        <rect x="248" y="28" width="42" height="16" rx="2" class="ckt-comp"/>
-        <text x="269" y="22" text-anchor="middle" class="ckt-label">R</text>
-        <line x1="248" y1="36" x2="208" y2="36" class="ckt-wire"/>
-        <line x1="208" y1="25" x2="208" y2="47" class="ckt-wire"/>
-        <line x1="200" y1="25" x2="200" y2="47" class="ckt-wire"/>
-        <text x="204" y="20" text-anchor="middle" class="ckt-label">C</text>
-        <polyline points="200,36 120,36 120,90 210,90" class="ckt-wire"/>
-        <circle cx="120" cy="90" r="3.5" class="ckt-dot"/>
+        <line x1="294" y1="114" x2="424" y2="114" class="ckt-wire"/>
+        <circle cx="428" cy="114" r="3.5" class="ckt-comp"/>
+        <text x="438" y="118" class="ckt-label">Ura</text>
+        <circle cx="366" cy="114" r="3.5" class="ckt-dot"/>
+        <!-- Positive feedback: series R & C -->
+        <polyline points="366,114 366,38 302,38" class="ckt-wire"/>
+        <rect x="260" y="30" width="42" height="16" rx="2" class="ckt-comp"/>
+        <text x="281" y="23" text-anchor="middle" class="ckt-label">R</text>
+        <line x1="260" y1="38" x2="218" y2="38" class="ckt-wire"/>
+        <line x1="218" y1="26" x2="218" y2="50" class="ckt-wire"/>
+        <line x1="210" y1="26" x2="210" y2="50" class="ckt-wire"/>
+        <text x="214" y="20" text-anchor="middle" class="ckt-label">C</text>
+        <polyline points="210,38 124,38 124,100 222,100" class="ckt-wire"/>
+        <circle cx="124" cy="100" r="3.5" class="ckt-dot"/>
         <!-- Parallel R || C to GND -->
-        <polyline points="120,90 80,90 80,126" class="ckt-wire"/>
-        <rect x="71" y="126" width="18" height="40" rx="2" class="ckt-comp"/>
-        <text x="54" y="150" class="ckt-label">R</text>
-        <line x1="80" y1="166" x2="80" y2="196" class="ckt-wire"/>
-        <polyline points="120,90 148,90 148,142" class="ckt-wire"/>
-        <line x1="137" y1="142" x2="159" y2="142" class="ckt-wire"/>
-        <line x1="137" y1="150" x2="159" y2="150" class="ckt-wire"/>
-        <text x="166" y="150" class="ckt-label">C</text>
-        <line x1="148" y1="150" x2="148" y2="196" class="ckt-wire"/>
-        <!-- Negative feedback Rf, R1 -->
-        <polyline points="350,104 350,164 300,164" class="ckt-wire"/>
-        <rect x="256" y="156" width="44" height="16" rx="2" class="ckt-comp"/>
-        <text x="278" y="185" text-anchor="middle" class="ckt-label">Rf</text>
-        <polyline points="256,164 196,164 196,118 210,118" class="ckt-wire"/>
-        <circle cx="196" cy="164" r="3.5" class="ckt-dot"/>
-        <rect x="188" y="168" width="16" height="24" rx="2" class="ckt-comp"/>
-        <text x="212" y="185" class="ckt-label">R1</text>
-        <line x1="196" y1="192" x2="196" y2="196" class="ckt-wire"/>
-        <!-- Ground -->
-        <line x1="60" y1="196" x2="220" y2="196" class="ckt-wire"/>
-        <line x1="126" y1="202" x2="154" y2="202" class="ckt-wire"/>
-        <line x1="132" y1="207" x2="148" y2="207" class="ckt-wire"/>
+        <polyline points="124,100 84,100 84,142" class="ckt-wire"/>
+        <rect x="75" y="142" width="18" height="42" rx="2" class="ckt-comp"/>
+        <text x="56" y="167" class="ckt-label">R</text>
+        <line x1="84" y1="184" x2="84" y2="224" class="ckt-wire"/>
+        <polyline points="124,100 152,100 152,158" class="ckt-wire"/>
+        <line x1="141" y1="158" x2="163" y2="158" class="ckt-wire"/>
+        <line x1="141" y1="166" x2="163" y2="166" class="ckt-wire"/>
+        <text x="170" y="166" class="ckt-label">C</text>
+        <line x1="152" y1="166" x2="152" y2="224" class="ckt-wire"/>
+        <!-- Negative feedback Rf & R1 -->
+        <polyline points="366,114 366,164 314,164" class="ckt-wire"/>
+        <rect x="270" y="156" width="44" height="16" rx="2" class="ckt-comp"/>
+        <text x="292" y="187" text-anchor="middle" class="ckt-label">Rf</text>
+        <polyline points="270,164 202,164 202,128 222,128" class="ckt-wire"/>
+        <circle cx="202" cy="164" r="3.5" class="ckt-dot"/>
+        <line x1="202" y1="164" x2="202" y2="176" class="ckt-wire"/>
+        <rect x="194" y="176" width="16" height="36" rx="2" class="ckt-comp"/>
+        <text x="218" y="199" class="ckt-label">R1</text>
+        <line x1="202" y1="212" x2="202" y2="224" class="ckt-wire"/>
+        <!-- Ground rail -->
+        <line x1="70" y1="224" x2="222" y2="224" class="ckt-wire"/>
+        <line x1="146" y1="224" x2="146" y2="234" class="ckt-wire"/>
+        <line x1="132" y1="234" x2="160" y2="234" class="ckt-wire"/>
+        <line x1="137" y1="239" x2="155" y2="239" class="ckt-wire"/>
+        <line x1="142" y1="244" x2="150" y2="244" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch dao động cầu Wien dùng Op-Amp: f0 = 1 / (2πRC), điều kiện duy trì dao động Ku = 1 + Rf/R1 ≥ 3</div>
     </div>
   `,
   zener_bjt: `
     <div class="ckt-box">
-      <svg class="ckt-svg" viewBox="0 0 470 215" width="440" role="img" aria-label="Mạch ổn áp nối tiếp dùng BJT và Diode Zener">
+      <svg class="ckt-svg" viewBox="0 0 490 232" width="460" role="img" aria-label="Mạch ổn áp nối tiếp dùng BJT và Diode Zener">
         <!-- Input U1 -->
         <circle cx="34" cy="48" r="3.5" class="ckt-comp"/>
-        <text x="16" y="42" class="ckt-label">+U1</text>
-        <line x1="38" y1="48" x2="188" y2="48" class="ckt-wire"/>
+        <text x="16" y="40" class="ckt-label">+U1</text>
+        <line x1="38" y1="48" x2="196" y2="48" class="ckt-wire"/>
         <circle cx="96" cy="48" r="3.5" class="ckt-dot"/>
-        <text x="148" y="40" class="ckt-sub">IC →</text>
+        <text x="148" y="39" class="ckt-sub">IC →</text>
         <!-- R1 -->
         <line x1="96" y1="48" x2="96" y2="66" class="ckt-wire"/>
-        <rect x="87" y="66" width="18" height="40" rx="2" class="ckt-comp"/>
-        <text x="64" y="90" class="ckt-label">R1</text>
-        <text x="110" y="90" class="ckt-sub">↓ IR1</text>
-        <polyline points="96,106 96,120 214,120 214,76" class="ckt-wire"/>
-        <circle cx="214" cy="120" r="3.5" class="ckt-dot"/>
-        <text x="222" y="106" class="ckt-sub">↑ IB</text>
+        <rect x="87" y="66" width="18" height="42" rx="2" class="ckt-comp"/>
+        <text x="64" y="92" class="ckt-label">R1</text>
+        <text x="112" y="92" class="ckt-sub">↓ IR1</text>
+        <polyline points="96,108 96,124 220,124 220,76" class="ckt-wire"/>
+        <circle cx="220" cy="124" r="3.5" class="ckt-dot"/>
+        <text x="228" y="108" class="ckt-sub">↑ IB</text>
         <!-- Zener Dz -->
-        <line x1="214" y1="120" x2="214" y2="142" class="ckt-wire"/>
-        <polygon points="204,162 224,162 214,142" class="ckt-comp"/>
-        <polyline points="202,138 206,142 222,142 226,146" class="ckt-wire"/>
-        <text x="178" y="158" class="ckt-label">Dz</text>
-        <text x="228" y="158" class="ckt-sub">↓ Iz</text>
-        <line x1="214" y1="162" x2="214" y2="192" class="ckt-wire"/>
-        <!-- BJT series pass T -->
-        <circle cx="214" cy="54" r="22" class="ckt-comp"/>
-        <line x1="198" y1="64" x2="230" y2="64" class="ckt-wire" style="stroke-width:3"/>
-        <line x1="214" y1="64" x2="214" y2="76" class="ckt-wire"/>
-        <line x1="188" y1="48" x2="205" y2="64" class="ckt-wire"/>
-        <line x1="223" y1="64" x2="240" y2="48" class="ckt-wire"/>
-        <polygon points="239,49 230,52 235,58" class="ckt-dot"/>
-        <text x="214" y="25" text-anchor="middle" class="ckt-label">T (NPN)</text>
+        <line x1="220" y1="124" x2="220" y2="146" class="ckt-wire"/>
+        <polygon points="209,168 231,168 220,146" class="ckt-comp"/>
+        <polyline points="205,141 210,146 230,146 235,151" class="ckt-wire"/>
+        <text x="184" y="162" class="ckt-label">Dz</text>
+        <text x="236" y="162" class="ckt-sub">↓ Iz</text>
+        <line x1="220" y1="168" x2="220" y2="202" class="ckt-wire"/>
+        <!-- BJT series pass T (center 220,58, r=22) -->
+        <circle cx="220" cy="58" r="22" class="ckt-comp"/>
+        <line x1="204" y1="67" x2="236" y2="67" class="ckt-wire" style="stroke-width:3"/>
+        <line x1="220" y1="67" x2="220" y2="80" class="ckt-wire"/>
+        <line x1="196" y1="48" x2="212" y2="67" class="ckt-wire"/>
+        <line x1="228" y1="67" x2="244" y2="48" class="ckt-wire"/>
+        <polygon points="243,49 233,53 239,59" class="ckt-dot"/>
+        <text x="220" y="28" text-anchor="middle" class="ckt-label">T (NPN)</text>
         <!-- Output U2 -->
-        <line x1="240" y1="48" x2="412" y2="48" class="ckt-wire"/>
-        <text x="268" y="40" class="ckt-sub">IE →</text>
-        <circle cx="305" cy="48" r="3.5" class="ckt-dot"/>
+        <line x1="244" y1="48" x2="432" y2="48" class="ckt-wire"/>
+        <text x="272" y="39" class="ckt-sub">IE →</text>
+        <circle cx="316" cy="48" r="3.5" class="ckt-dot"/>
         <!-- RE -->
-        <line x1="305" y1="48" x2="305" y2="96" class="ckt-wire"/>
-        <rect x="296" y="96" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="272" y="122" class="ckt-label">RE</text>
-        <text x="319" y="122" class="ckt-sub">↓ IRE</text>
-        <line x1="305" y1="140" x2="305" y2="192" class="ckt-wire"/>
+        <line x1="316" y1="48" x2="316" y2="100" class="ckt-wire"/>
+        <rect x="307" y="100" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="282" y="126" class="ckt-label">RE</text>
+        <text x="331" y="126" class="ckt-sub">↓ IRE</text>
+        <line x1="316" y1="144" x2="316" y2="202" class="ckt-wire"/>
         <!-- Rt -->
-        <circle cx="388" cy="48" r="3.5" class="ckt-dot"/>
-        <line x1="388" y1="48" x2="388" y2="96" class="ckt-wire"/>
-        <rect x="379" y="96" width="18" height="44" rx="2" class="ckt-comp"/>
-        <text x="403" y="122" class="ckt-label">Rt</text>
-        <text x="403" y="84" class="ckt-sub">↓ IRt</text>
-        <line x1="388" y1="140" x2="388" y2="192" class="ckt-wire"/>
-        <circle cx="416" cy="48" r="3.5" class="ckt-comp"/>
-        <text x="424" y="52" class="ckt-label">+U2</text>
+        <circle cx="402" cy="48" r="3.5" class="ckt-dot"/>
+        <line x1="402" y1="48" x2="402" y2="100" class="ckt-wire"/>
+        <rect x="393" y="100" width="18" height="44" rx="2" class="ckt-comp"/>
+        <text x="418" y="126" class="ckt-label">Rt</text>
+        <text x="418" y="86" class="ckt-sub">↓ IRt</text>
+        <line x1="402" y1="144" x2="402" y2="202" class="ckt-wire"/>
+        <circle cx="436" cy="48" r="3.5" class="ckt-comp"/>
+        <text x="446" y="52" class="ckt-label">+U2</text>
         <!-- Ground rail -->
-        <line x1="34" y1="192" x2="416" y2="192" class="ckt-wire"/>
-        <line x1="200" y1="198" x2="228" y2="198" class="ckt-wire"/>
-        <line x1="206" y1="203" x2="222" y2="203" class="ckt-wire"/>
+        <line x1="34" y1="202" x2="436" y2="202" class="ckt-wire"/>
+        <line x1="220" y1="202" x2="220" y2="212" class="ckt-wire"/>
+        <line x1="206" y1="212" x2="234" y2="212" class="ckt-wire"/>
+        <line x1="211" y1="217" x2="229" y2="217" class="ckt-wire"/>
+        <line x1="216" y1="222" x2="224" y2="222" class="ckt-wire"/>
       </svg>
       <div class="ckt-caption">Mạch ổn áp nối tiếp BJT + Diode Zener (Câu 2 KT2): U2 = Uz − UBE, IR1 = Iz + IB, IE = IRE + IRt</div>
     </div>
