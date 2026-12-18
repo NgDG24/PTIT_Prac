@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ôn thi cuối kỳ môn Linh kiện và Mạch điện tử (ELE13105 - PTIT): Lý thuyết 7 chương, 6 dạng bài tập tự luận chuẩn KT1 & KT2 có sơ đồ mạch SVG, sinh bài ngẫu nhiên, thi thử 90 phút và Tờ A4 công thức." />
+  <title>Prac_LKDT — Ôn Thi Linh Kiện &amp; Mạch Điện Tử (ELE13105)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">ELE13105</div>
+        <div>
+          <h1>Linh Kiện &amp; Mạch ĐT</h1>
+          <p>PTIT · 7 Chương · Tự luận</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan &amp; Tiến độ</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span>Roadmap ôn thi 7 ngày</span>
+        </button>
+
+        <div class="nav-section-label">ÔN 6 DẠNG BÀI TẬP CHUẨN PTIT</div>
+        <button class="nav-item" data-view="d1">
+          <span class="nav-icon">1️⃣</span>
+          <span>Dạng 1 · Phân cực BJT</span>
+        </button>
+        <button class="nav-item" data-view="d2">
+          <span class="nav-icon">2️⃣</span>
+          <span>Dạng 2 · Phân cực JFET/MOS</span>
+        </button>
+        <button class="nav-item" data-view="d3">
+          <span class="nav-icon">3️⃣</span>
+          <span>Dạng 3 · Mạch Op-Amp (KĐTT)</span>
+        </button>
+        <button class="nav-item" data-view="d4">
+          <span class="nav-icon">4️⃣</span>
+          <span>Dạng 4 · KĐ Công suất (OTL)</span>
+        </button>
+        <button class="nav-item" data-view="d5">
+          <span class="nav-icon">5️⃣</span>
+          <span>Dạng 5 · Dao động Cầu Wien</span>
+        </button>
+        <button class="nav-item" data-view="d6">
+          <span class="nav-icon">6️⃣</span>
+          <span>Dạng 6 · Nguồn &amp; Ổn áp Zener</span>
+        </button>
+
+        <div class="nav-section-label">LÝ THUYẾT, THI THỬ &amp; A4</div>
+        <button class="nav-item" data-view="theory">
+          <span class="nav-icon">📘</span>
+          <span>Lý thuyết 7 Chương &amp; Quiz</span>
+        </button>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">⏱️</span>
+          <span>Thi thử tự luận (2 đề · 90p)</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">📄</span>
+          <span>Tờ A4 Công thức (2 mặt)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="exam-rules-box">
+          <strong>Cấu trúc học phần ELE13105</strong>
+          <ul>
+            <li>7 chương (Thụ động → Nguồn)</li>
+            <li>Bám sát Đề KT1 &amp; KT2 D25CQVT02N</li>
+            <li>Có sinh bài mới &amp; chấm số tự động</li>
+          </ul>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../" style="text-decoration:none;text-align:center">← Về trang chung PTIT_Prac</a>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="themeToggle" title="Đổi giao diện Sáng/Tối">🌙 Giao diện tối</button>
+          <button class="btn btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Xóa tiến độ đã lưu">↺ Đặt lại</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="Tìm nhanh: BJT, JFET, Op-Amp, Cầu Wien, Zener, Barkhausen, ADC..." />
+        </div>
+        <div class="topbar-stats">
+          <span class="pill" id="topDangProgress">Bài tập 6 dạng: 0/12</span>
+          <span class="pill" id="topTheoryProgress">Lý thuyết: 0/7</span>
+          <span class="pill" id="topRoadmapProgress">Roadmap: 0/21</span>
+        </div>
+      </header>
+
+      <div class="content-container" id="appView">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="generators.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
