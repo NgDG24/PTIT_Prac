@@ -32,14 +32,14 @@ const LKDT_SVG = {
         <line x1="220" y1="96" x2="176" y2="96" class="ckt-wire"/>
         <!-- Middle bypass cap to GND -->
         <circle cx="198" cy="96" r="3.2" class="ckt-dot"/>
-        <line x1="198" y1="96" x2="198" y2="120" class="ckt-wire"/>
-        <line x1="187" y1="120" x2="209" y2="120" class="ckt-wire"/>
-        <line x1="187" y1="127" x2="209" y2="127" class="ckt-wire"/>
-        <text x="216" y="128" class="ckt-sub">10µF</text>
-        <line x1="198" y1="127" x2="198" y2="142" class="ckt-wire"/>
-        <line x1="186" y1="142" x2="210" y2="142" class="ckt-wire"/>
-        <line x1="190" y1="147" x2="206" y2="147" class="ckt-wire"/>
-        <line x1="194" y1="152" x2="202" y2="152" class="ckt-wire"/>
+        <line x1="198" y1="96" x2="198" y2="115" class="ckt-wire"/>
+        <line x1="187" y1="115" x2="209" y2="115" class="ckt-wire"/>
+        <line x1="187" y1="122" x2="209" y2="122" class="ckt-wire"/>
+        <text x="216" y="123" class="ckt-sub">10µF</text>
+        <line x1="198" y1="122" x2="198" y2="134" class="ckt-wire"/>
+        <line x1="186" y1="134" x2="210" y2="134" class="ckt-wire"/>
+        <line x1="190" y1="139" x2="206" y2="139" class="ckt-wire"/>
+        <line x1="194" y1="144" x2="202" y2="144" class="ckt-wire"/>
         <!-- R1 -->
         <rect x="134" y="88" width="42" height="16" rx="2" class="ckt-comp"/>
         <text x="155" y="81" text-anchor="middle" class="ckt-label">R1</text>
