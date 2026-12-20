@@ -134,11 +134,24 @@
       font-size: 12px;
     }
     @media print {
+      @page { size: A4 portrait; margin: 7mm; }
       .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      .print-card { border: 1px solid #333 !important; break-inside: avoid; }
+      body { background: #fff !important; color: #000 !important; font-size: 9.5pt !important; line-height: 1.32 !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #exam-a4-panel { gap: 0.5rem !important; }
+      #exam-a4-panel .space-y-2 > * + * { margin-top: 0.35rem !important; }
+      #exam-a4-panel .space-y-1\.5 > * + * { margin-top: 0.2rem !important; }
+      #exam-a4-panel .gap-4 { gap: 0.45rem !important; }
+      #exam-a4-panel .gap-3 { gap: 0.35rem !important; }
+      #exam-a4-panel .p-4 { padding: 0.45rem 0.55rem !important; }
+      #exam-a4-panel .text-xs { font-size: 8.2pt !important; line-height: 1.3 !important; }
+      #exam-a4-panel .text-sm { font-size: 9.2pt !important; }
+      #exam-a4-panel .katex { font-size: 0.94em !important; }
+      #exam-a4-panel .katex-display { margin: 0.25em 0 !important; }
+      .print-card { border: 1px solid #333 !important; border-radius: 6px !important; break-inside: avoid; background: #fff !important; }
+      .a4-side-2 { break-before: page; page-break-before: always; }
     }
-      .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
     .katex { font-size: 1.03em; }
   </style>
 </head>
@@ -856,118 +869,148 @@
 
       <!-- A4 Cheat Sheet Panel -->
       <div id="exam-a4-panel" class="hidden space-y-5">
-        <!-- Banner -->
-        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <!-- Banner (ẩn khi in để tối ưu diện tích 2 mặt A4) -->
+        <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-bold">Tài liệu A4 viết tay mang vào phòng thi (2 mặt — Thuần công thức &amp; Thao tác Casio)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Chỉ gồm công thức tổng quát và thao tác máy tính cơ bản — không vẽ hình, không chép đề hay bài giải mẫu, đúng quy định phòng thi.</p>
+            <h2 class="text-sm sm:text-base font-bold">Tài liệu A4 viết tay mang vào phòng thi (2 mặt — Đủ 100% Đề cương V2 &amp; Thao tác Casio)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Thuần công thức tổng quát, quy ước dấu, bảng góc phần tư và thao tác máy tính — không vẽ hình, không chép đề hay bài giải mẫu, vừa khít 1 tờ A4 (2 mặt).</p>
           </div>
         </div>
 
-        <!-- MẶT 1: CÔNG THỨC TỔNG QUÁT -->
+        <!-- MẶT 1: HỆ THỐNG CÔNG THỨC TỔNG QUÁT (BÁM SÁT 100% ĐỀ CƯƠNG V2) -->
         <div class="space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 1 — Hệ thống công thức tổng quát</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 1 — Hệ thống công thức tổng quát (Đề cương V2)</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- A4 Block 1 -->
-            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">1. Mạch xác lập điều hòa (Phương pháp số phức)</h3>
-              <p>• <strong>Nguồn phức hiệu dụng:</strong> $e(t) = E_m\cos(\omega t + \varphi) \Rightarrow \dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi = E(\cos\varphi + j\sin\varphi)$.</p>
+            <!-- A4 Block 1: Mạch xác lập điều hòa -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">1. Mạch xác lập điều hòa (Số phức)</h3>
+              <p>• <strong>Nguồn phức hiệu dụng:</strong> $e(t) = E_m\cos(\omega t + \varphi) \Rightarrow \dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi = E(\cos\varphi + j\sin\varphi)$. Nếu là $\sin(\omega t + \varphi)$ đổi về $\cos(\omega t + \varphi - 90^\circ)$.</p>
               <p>• <strong>Tổng trở phức:</strong> $Z_R = R;\; Z_L = j\omega L;\; Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$.</p>
-              <p>• <strong>Định luật Kirchhoff dạng phức:</strong> $\sum \dot{I}_{\text{nút}} = 0$ (KCL); &nbsp; $\sum Z_k\dot{I}_k = \sum \dot{E}_k$ (KVL).</p>
-              <p>• <strong>Công thức điện áp nút (chọn 1 nút làm chuẩn):</strong></p>
-              <p class="pl-3">$$\dot{U}_{ab} = \frac{\sum (\pm\,\dot{E}_k / Z_k)}{\sum (1 / Z_k)}$$</p>
-              <p>• <strong>Đổi sang dạng tức thời:</strong> $\dot{I} = a + jb \Rightarrow I = \sqrt{a^2 + b^2},\; \varphi = \operatorname{atan2}(b, a) \Rightarrow i(t) = \sqrt{2}\,I\cos(\omega t + \varphi)$ (A).</p>
-              <p>• <strong>Công suất tác dụng:</strong> $P = \sum R_k |\dot{I}_k|^2$ (W), với $R_k = \operatorname{Re}(Z_k)$ và $|\dot{I}_k|$ là <strong>trị hiệu dụng</strong>.</p>
-              <p>• <strong>Xếp chồng nguồn DC + AC:</strong> Tách riêng từng tần số ($i(t) = I_0 + i_1(t)$). Ở DC ($\omega = 0$): $L$ ngắn mạch, $C$ hở mạch. Trị hiệu dụng tổng: $I_{\text{rms}} = \sqrt{I_0^2 + I_1^2}$; công suất $P = R I_{\text{rms}}^2$.</p>
+              <p>• <strong>Kirchhoff dạng phức:</strong> KCL: $\sum \dot{I}_{\text{nút}} = 0$; &nbsp; KVL: $\sum Z_k\dot{I}_k = \sum \dot{E}_k$.</p>
+              <p>• <strong>Hệ chuẩn 2 nút – 3 nhánh:</strong> $\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$; &nbsp; $Z_1\dot{I}_1 + Z_2\dot{I}_2 = \dot{E}_1 - \dot{E}_2$; &nbsp; $-Z_2\dot{I}_2 + Z_3\dot{I}_3 = \dot{E}_2$; &nbsp; $\dot{U}_{ab} = Z_3\dot{I}_3$.</p>
+              <p>• <strong>Điện áp nút (nút chuẩn $b$, đặt $U = \dot{U}_{ab}$):</strong></p>
+              <p class="pl-2">$U = \dfrac{\dot{E}_1/Z_1 + \dot{E}_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_3}$ &nbsp; (tổng quát: $\dfrac{\sum \pm\dot{E}_k/Z_k}{\sum 1/Z_k}$); &nbsp; $\dot{I}_1 = \dfrac{\dot{E}_1 - U}{Z_1},\; \dot{I}_2 = \dfrac{U - \dot{E}_2}{Z_2},\; \dot{I}_3 = \dfrac{U}{Z_3}$.</p>
+              <p>• <strong>Đổi tức thời:</strong> $\dot{I} = a + jb \Rightarrow I = \sqrt{a^2 + b^2},\; \varphi = \arg(\dot{I}) \Rightarrow i(t) = \sqrt{2}\,I\cos(\omega t + \varphi)$ (A).</p>
+              <p>• <strong>Công suất tác dụng:</strong> $P = \sum R_k |\dot{I}_k|^2$ (W), với $R_k = \operatorname{Re}(Z_k)$, $|\dot{I}_k|$ là <strong>trị hiệu dụng</strong> (không dùng $I_m$).</p>
+              <p>• <strong>Xếp chồng DC + AC:</strong> Tách riêng từng tần số ($i(t) = I_0 + i_1(t)$). Ở DC: $L$ ngắn mạch, $C$ hở mạch. $I_{\text{rms}} = \sqrt{I_0^2 + I_1^2},\; P = R I_{\text{rms}}^2$.</p>
             </div>
 
-            <!-- A4 Block 2 -->
-            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">2. Quá trình quá độ RC / RL &amp; Toán tử Laplace</h3>
-              <p>• <strong>Xác lập DC ($t = 0^-$):</strong> Tụ $C$ <strong>hở mạch</strong> ($i_C = 0$); cuộn cảm $L$ <strong>ngắn mạch</strong> ($u_L = 0$).</p>
+            <!-- A4 Block 2: Quá trình quá độ RC / RL & Laplace -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">2. Quá trình quá độ RC / RL &amp; Toán tử Laplace</h3>
+              <p>• <strong>Xác lập DC ($t = 0^-$):</strong> Tụ $C$ <strong>hở mạch</strong> ($i_C(0^-) = 0$); cuộn cảm $L$ <strong>ngắn mạch</strong> ($u_L(0^-) = 0$).</p>
               <p>• <strong>Định luật đóng mở:</strong> $u_C(0^+) = u_C(0^-)$; &nbsp; $i_L(0^+) = i_L(0^-)$.</p>
-              <table class="w-full border-collapse text-xs mt-1">
+              <p>• <strong>ĐK đầu mạch 2 nhánh song song:</strong> Tụ $C$: $\frac{u_C(0^-) - E_1}{R_1} + \frac{u_C(0^-) - E_2}{R_2} = 0$; &nbsp; Cuộn $L$: $i_L(0^-) = \frac{E_1}{R_1} + \frac{E_2}{R_2}$.</p>
+              <table class="w-full border-collapse text-xs mt-0.5">
                 <thead>
                   <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                    <th class="py-1">Phần tử</th>
-                    <th class="py-1">Quan hệ miền $s$ (quy ước thụ động)</th>
-                    <th class="py-1">Chiều nguồn ĐK đầu</th>
+                    <th class="py-0.5">Phần tử</th>
+                    <th class="py-0.5">Quan hệ miền $s$ (quy ước thụ động)</th>
+                    <th class="py-0.5">Cực nguồn ĐK đầu (dòng vào cực $+$)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1">$R$</td><td>$U(s) = R I(s)$</td><td>Không có</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1">$L$</td><td>$U_L(s) = sL I_L(s) - L i_L(0^-)$</td><td>Ngược chiều sụt áp</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1">$C$</td><td>$U_C(s) = \frac{I_C(s)}{sC} + \frac{u_C(0^-)}{s}$</td><td>Cùng chiều sụt áp</td></tr>
-                  <tr><td class="py-1">Nguồn DC</td><td>$E(s) = \frac{E}{s}$</td><td>Theo chiều nguồn</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$R$</td><td>$U(s) = R I(s)$</td><td>Không có</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$L$</td><td>$U_L(s) = sL I_L(s) - L i_L(0^-)$</td><td>Cực âm ở phía dòng vào (ngược sụt áp)</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$C$</td><td>$U_C(s) = \frac{I_C(s)}{sC} + \frac{u_C(0^-)}{s}$</td><td>Cực dương ở phía dòng vào (cùng sụt áp)</td></tr>
+                  <tr><td class="py-0.5">Nguồn DC</td><td>$E(s) = \frac{E}{s}$</td><td>Giữ nguyên chiều nguồn</td></tr>
                 </tbody>
               </table>
-              <p class="pt-1">• <strong>Laplace ngược cơ bản:</strong> $\frac{K}{s} \leftrightarrow K$; &nbsp; $\frac{K}{s + \alpha} \leftrightarrow K e^{-\alpha t}$ ($t \ge 0$).</p>
-              <p>• <strong>Tách phân thức (Heaviside):</strong> $\frac{As + B}{s(s + \alpha)} = \frac{C_1}{s} + \frac{C_2}{s + \alpha}$, với $C_1 = \frac{B}{\alpha}$ và $C_2 = A - \frac{B}{\alpha}$.</p>
-              <p>• <strong>Nghiệm bậc nhất kích thích DC:</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$, với $\tau_{RC} = R_{\text{eq}}C$ và $\tau_{RL} = \frac{L}{R_{\text{eq}}}$.</p>
+              <p>• <strong>Laplace ngược &amp; Heaviside:</strong> $\frac{K}{s} \leftrightarrow K;\; \frac{K}{s+\alpha} \leftrightarrow K e^{-\alpha t}$ ($t \ge 0$). $\frac{As + B}{s(s + \alpha)} = \frac{C_1}{s} + \frac{C_2}{s + \alpha}$ với $C_1 = \frac{B}{\alpha},\; C_2 = A - \frac{B}{\alpha}$.</p>
+              <p>• <strong>Kiểm tra nghiệm bậc nhất DC:</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$; &nbsp; $\tau_{RC} = R_{\text{eq}}C;\; \tau_{RL} = \frac{L}{R_{\text{eq}}}$ (mở nhánh 2: $R_{\text{eq}} = R_1$; đóng 2 nhánh: $R_{\text{eq}} = R_1 \parallel R_2$).</p>
+              <p>• <strong>Đại lượng còn lại ($t \ge 0$):</strong> $i_C(t) = C\frac{du_C}{dt} = \frac{u_C(\infty) - u_C(0^+)}{R_{\text{eq}}}e^{-t/\tau_{RC}}$; &nbsp; $u_L(t) = L\frac{di_L}{dt} = R_{\text{eq}}[i_L(\infty) - i_L(0^+)]e^{-t/\tau_{RL}}$.</p>
             </div>
 
-            <!-- A4 Block 3 -->
-            <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">3. Mạng bốn cực &amp; Hàm truyền</h3>
+            <!-- A4 Block 3: Mạng bốn cực & Hàm truyền -->
+            <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">3. Mạng bốn cực &amp; Hàm truyền</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="space-y-1.5">
-                  <p>• <strong>Hệ phương trình truyền đạt ($I_1, I_2$ hướng vào mạng):</strong> $U_1 = AU_2 - BI_2$; &nbsp; $I_1 = CU_2 - DI_2$.</p>
-                  <p>• <strong>Phần tử cơ bản:</strong> Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$; &nbsp; Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$.</p>
-                  <p>• <strong>Mạng hình $\Gamma$ thuận</strong> ($Z$ nối tiếp trước, $Y$ song song sau): $\begin{bmatrix}1 + ZY & Z\\ Y & 1\end{bmatrix}$.</p>
-                  <p>• <strong>Mạng hình $\Gamma$ ngược</strong> ($Y$ song song trước, $Z$ nối tiếp sau): $\begin{bmatrix}1 & Z\\ Y & 1 + ZY\end{bmatrix}$.</p>
-                  <p>• <strong>Mạng hình $T$</strong> ($Z_1$ – $Y$ – $Z_2$): $\begin{bmatrix}1 + Z_1Y & Z_1 + Z_2 + Z_1Z_2Y\\ Y & 1 + Z_2Y\end{bmatrix}$.</p>
-                  <p>• <strong>Mạng hình $\Pi$</strong> ($Y_1$ – $Z$ – $Y_2$): $\begin{bmatrix}1 + ZY_2 & Z\\ Y_1 + Y_2 + ZY_1Y_2 & 1 + ZY_1\end{bmatrix}$.</p>
-                  <p>• <strong>Nhân nhanh 2 tầng giống nhau ($\mathbf{A} = \mathbf{A}_1^2$):</strong></p>
-                  <p class="pl-3">— Tổng quát $\mathbf{A}_1 = \begin{bmatrix}a & b\\ c & d\end{bmatrix} \Rightarrow \mathbf{A}_1^2 = \begin{bmatrix}a^2 + bc & b(a + d)\\ c(a + d) & bc + d^2\end{bmatrix}$.</p>
-                  <p class="pl-3">— 2 tầng $\Gamma$ thuận: $A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$.</p>
+                  <p>• <strong>Hệ truyền đạt ($I_1, I_2$ đều hướng vào mạng):</strong> $U_1 = AU_2 - BI_2;\; I_1 = CU_2 - DI_2$. <em>(Nếu $I_2'$ hướng ra thì đổi dấu $-B \to +B,\; -D \to +D$).</em></p>
+                  <p>• <strong>Ma trận cơ bản:</strong> Nối tiếp $Z$: $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$; &nbsp; Song song $Y$: $\begin{bmatrix}1 & 0\\ Y & 1\end{bmatrix}$.</p>
+                  <p>• <strong>1 tầng $\Gamma$ thuận</strong> ($Z$ trước, $Y$ sau): $\begin{bmatrix}1 + ZY & Z\\ Y & 1\end{bmatrix}$; &nbsp; <strong>$\Gamma$ ngược</strong> ($Y$ trước, $Z$ sau): $\begin{bmatrix}1 & Z\\ Y & 1 + ZY\end{bmatrix}$.</p>
+                  <p>• <strong>Mạng $T$</strong> ($Z_1$–$Y$–$Z_2$): $\begin{bmatrix}1 + Z_1Y & Z_1 + Z_2 + Z_1Z_2Y\\ Y & 1 + Z_2Y\end{bmatrix}$; &nbsp; <strong>Mạng $\Pi$</strong> ($Y_1$–$Z$–$Y_2$): $\begin{bmatrix}1 + ZY_2 & Z\\ Y_1 + Y_2 + ZY_1Y_2 & 1 + ZY_1\end{bmatrix}$.</p>
+                  <p>• <strong>Nhân nhanh 2 tầng giống nhau ($\mathbf{A} = \mathbf{A}_1^2$):</strong> $\begin{bmatrix}a & b\\ c & d\end{bmatrix}^2 = \begin{bmatrix}a^2 + bc & b(a + d)\\ c(a + d) & bc + d^2\end{bmatrix}$.</p>
+                  <p>• <strong>2 tầng $\Gamma$ thuận:</strong> $A = 1 + 3ZY + Z^2Y^2;\; B = 2Z + Z^2Y;\; C = 2Y + ZY^2;\; D = 1 + ZY$.</p>
+                  <p>• <strong>Tính chất &amp; Ghép mạng:</strong> Tương hỗ (thụ động $R,L,C$): $AD - BC = 1$; Đối xứng: $A = D$. Dây chuyền: $\mathbf{A} = \mathbf{A}_1\mathbf{A}_2$ (từ cửa vào $\to$ ra); Nối tiếp: $\mathbf{Z} = \mathbf{Z}_1 + \mathbf{Z}_2$; Song song: $\mathbf{Y} = \mathbf{Y}_1 + \mathbf{Y}_2$.</p>
                 </div>
                 <div class="space-y-1.5">
-                  <p>• <strong>Tính chất mạng:</strong> Tương hỗ (thụ động $R, L, C$): $\det(\mathbf{A}) = AD - BC = 1$; &nbsp; Đối xứng (cửa 1 $\leftrightarrow$ cửa 2): $A = D$.</p>
-                  <p>• <strong>Ghép 2 mạng bốn cực:</strong> Dây chuyền: $\mathbf{A} = \mathbf{A}_1\cdot\mathbf{A}_2$; &nbsp; Nối tiếp–nối tiếp: $\mathbf{Z} = \mathbf{Z}_1 + \mathbf{Z}_2$; &nbsp; Song song–song song: $\mathbf{Y} = \mathbf{Y}_1 + \mathbf{Y}_2$.</p>
-                  <p>• <strong>Hàm truyền điện áp ($K_u = U_2/U_1$):</strong></p>
-                  <p class="pl-3">— Cửa 2 hở mạch ($I_2 = 0$): $K_u = \frac{1}{A}$; &nbsp; Cửa 2 có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t} = \frac{Z_t}{AZ_t + B}$.</p>
-                  <p>• <strong>Hàm truyền dòng điện ($K_i = -I_2/I_1$):</strong></p>
-                  <p class="pl-3">— Cửa 2 ngắn mạch ($U_2 = 0$): $K_i = \frac{1}{D}$; &nbsp; Cửa 2 có tải $Z_t$: $K_i = \frac{1}{CZ_t + D}$.</p>
-                  <p>• <strong>Tổng trở vào ($Z_{\text{vào}} = U_1/I_1$):</strong> Có tải $Z_t$: $Z_{\text{vào}} = \frac{AZ_t + B}{CZ_t + D}$ (Hở mạch: $\frac{A}{C}$; Ngắn mạch: $\frac{B}{D}$).</p>
-                  <p>• <strong>Biên độ &amp; Pha:</strong> $K_u = \frac{1}{a + jb} \Rightarrow |K_u| = \frac{1}{\sqrt{a^2 + b^2}}$; &nbsp; $\varphi = -\operatorname{atan2}(b, a)$ (xét góc phần tư theo dấu của $a$ và $b$).</p>
-                  <p>• <strong>Ma trận $[Z]$ &amp; Sơ đồ $T$ khử hỗ cảm ($I_1, I_2$ vào mạng):</strong> $U_1 = Z_{11}I_1 + Z_{12}I_2;\; U_2 = Z_{21}I_1 + Z_{22}I_2$. Tương hỗ: $Z_{12} = Z_{21}$. Khử hỗ cảm: $Z_c = Z_{12},\; Z_a = Z_{11} - Z_{12},\; Z_b = Z_{22} - Z_{12}$. Hở tải ($I_2 = 0$): $K_u = \frac{Z_{21}}{Z_{11}}$. Dấu hỗ cảm: cùng cực nút $T \Rightarrow +j\omega M$; khác cực $\Rightarrow -j\omega M$.</p>
-                  <p>• <strong>Op-Amp lý tưởng &amp; Khâu lọc tích cực:</strong> $I_+ = I_- = 0$, hồi tiếp âm $\Rightarrow U_+ = U_-$. Tầng đảo: $\frac{U_2}{U_A} = -\frac{R_f}{R_{\text{in}}}$. Lọc thông cao bậc 1: $K_u(s) = -\frac{K s}{s + \omega_c} \Rightarrow |K_u(\omega_c)| = \frac{K}{\sqrt{2}}$ ($-3\text{ dB}$).</p>
+                  <p>• <strong>Hàm truyền điện áp ($K_u = U_2/U_1$):</strong> Cửa 2 hở mạch ($I_2=0$): $K_u = \frac{1}{A}$; &nbsp; Có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t} = \frac{Z_t}{AZ_t + B}$.</p>
+                  <p>• <strong>Hàm truyền dòng ($K_i = -I_2/I_1$) &amp; $Z_{\text{vào}}$:</strong> Ngắn mạch: $K_i = \frac{1}{D}$; Có tải $Z_t$: $K_i = \frac{1}{CZ_t + D}$; &nbsp; $Z_{\text{vào}} = \frac{AZ_t + B}{CZ_t + D}$.</p>
+                  <p>• <strong>2 tầng RL ($Z = j\omega L,\; Y = 1/R,\; x = \frac{\omega L}{R}$):</strong> $A = (1 - x^2) + j3x;\; B = R(-x^2 + j2x)$.</p>
+                  <p class="pl-2">— Hở mạch: $K_u = \frac{1}{(1-x^2)+j3x} \Rightarrow |K_u| = \frac{1}{\sqrt{x^4 + 7x^2 + 1}}$ ($x=0 \Rightarrow 1;\; x\to\infty \Rightarrow 0$).</p>
+                  <p class="pl-2">— Tải $R_t = kR$: $A + \frac{B}{kR} = \left(1 - x^2 - \frac{x^2}{k}\right) + j\left(3 + \frac{2}{k}\right)x$.</p>
+                  <p>• <strong>2 tầng RC ($Z = R,\; Y = j\omega C,\; x = \omega RC$):</strong> $A = (1 - x^2) + j3x;\; B = R(2 + jx)$ <em>(phân biệt $C$ ma trận và $C$ điện dung)</em>.</p>
+                  <p class="pl-2">— Tải $R_t = R$: $K_u = \frac{1}{(3-x^2)+j4x} \Rightarrow |K_u| = \frac{1}{\sqrt{x^4 + 10x^2 + 9}}$ ($x=0 \Rightarrow \frac{1}{3};\; x\to\infty \Rightarrow 0$).</p>
+                  <p class="pl-2">— Tải $R_t = kR$: $A + \frac{B}{kR} = \left(1 + \frac{2}{k} - x^2\right) + j\left(3 + \frac{1}{k}\right)x$.</p>
+                  <p>• <strong>Biên độ &amp; Pha:</strong> $K_u = \frac{1}{a + jb} \Rightarrow |K_u| = \frac{1}{\sqrt{a^2 + b^2}};\; \varphi = -\arg(a + jb)$.</p>
+                  <p>• <strong>Mở rộng $[Z]$ &amp; Op-Amp:</strong> $Z_c = Z_{12},\; Z_a = Z_{11}-Z_{12},\; Z_b = Z_{22}-Z_{12}$ (cùng cực nút $T \Rightarrow +j\omega M$). Op-Amp lý tưởng: $I_+=I_-=0,\; U_+=U_-$, đảo: $\frac{U_2}{U_A} = -\frac{R_f}{R_{\text{in}}}$.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- MẶT 2: THAO TÁC CASIO FX-580VN X & LƯU Ý CHUNG -->
-        <div class="space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 2 — Thao tác Casio fx-580VN X &amp; Lưu ý kiểm tra chung</div>
+        <!-- MẶT 2: GÓC PHẦN TƯ, TRÌNH TỰ GIẢI, CASIO FX-580VN X & RÀ SOÁT -->
+        <div class="a4-side-2 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 2 — Góc phần tư, Trình tự giải chuẩn &amp; Thao tác Casio fx-580VN X</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Casio Số phức -->
-            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">4. Thao tác số phức (MODE 2 — CMPLX)</h3>
-              <ul class="space-y-1.5 text-[var(--foreground)]">
-                <li>• <strong>Cài đơn vị Độ (Deg):</strong> Bấm <span class="mono">SHIFT → MENU → 2 → 1</span> (màn hình hiện chữ <strong>D</strong>). Vào chế độ số phức: <span class="mono">MENU → 2</span>.</li>
-                <li>• <strong>Nhập số phức:</strong> Bấm <span class="mono">ENG</span> để nhập <span class="mono">i</span>; bấm <span class="mono">SHIFT + ENG</span> để nhập dấu góc <span class="mono">∠</span>.</li>
-                <li>• <strong>Lưu kết quả trung gian:</strong> Sau khi bấm <span class="mono">=</span>, bấm <span class="mono">STO → A/B/C/D</span> để giữ nguyên độ chính xác, tránh sai số làm tròn dây chuyền.</li>
-                <li>• <strong>Đổi dạng đại số ↔ dạng cực:</strong> Bấm <span class="mono">OPTN → ▼ → 1 (▶r∠θ)</span> hoặc <span class="mono">2 (▶a+bi)</span>.</li>
-                <li>• <strong>Tính mô-đun $|z|$ và góc pha $\arg(z)$:</strong> Bấm <span class="mono">SHIFT + (</span> (<span class="mono">Abs</span>) để lấy $|z|$; bấm <span class="mono">OPTN → 1</span> (<span class="mono">Arg</span>) để lấy góc pha đúng góc phần tư.</li>
+            <!-- Mục 4: Bảng góc phần tư & Khảo sát đặc tuyến pha -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">4. Bảng góc phần tư $\arg(a + jb)$ &amp; Khảo sát đặc tuyến</h3>
+              <table class="w-full border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                    <th class="py-0.5">Điều kiện dấu của $a, b$</th>
+                    <th class="py-0.5">Góc phần tư</th>
+                    <th class="py-0.5">$\theta = \arg(a + jb)$</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$a > 0$, mọi $b$</td><td>I hoặc IV</td><td>$\arctan(b/a)$</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$a < 0,\; b \ge 0$</td><td>II</td><td>$\arctan(b/a) + 180^\circ$</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$a < 0,\; b < 0$</td><td>III</td><td>$\arctan(b/a) - 180^\circ$</td></tr>
+                  <tr><td class="py-0.5">$a = 0,\; b > 0$ / $b < 0$</td><td>Trục ảo</td><td>$+90^\circ$ / $-90^\circ$</td></tr>
+                </tbody>
+              </table>
+              <p class="pt-1">• <strong>Khảo sát pha hàm truyền $K_u(x) = \dfrac{1}{(a_0 - \alpha x^2) + j\beta x}$</strong> ($a_0, \alpha, \beta > 0$):</p>
+              <p class="pl-2">— Tại $x = 0$: $a = a_0 > 0, b = 0 \Rightarrow \varphi(0) = 0^\circ$.</p>
+              <p class="pl-2">— Tại $x = \sqrt{a_0/\alpha}$: $a = 0, b > 0 \Rightarrow \varphi = -90^\circ$ (điểm chuyển từ góc phần tư I sang II của mẫu số).</p>
+              <p class="pl-2">— Khi $x \to \infty$: $a < 0, b > 0$ và $|a| \gg b \Rightarrow \arg(\text{mẫu}) \to 180^\circ \Rightarrow \varphi(\infty) \to -180^\circ$.</p>
+              <p>• <strong>Đặc tuyến biên độ $|K_u(x)|$:</strong> Tính $|K_u(0)|$, chọn thêm 2–3 điểm đặc trưng ($x = 0.5;\; 1;\; \sqrt{a_0/\alpha};\; 2$), xét giới hạn $x \to \infty$ và kết luận tính đơn điệu (giảm đơn điệu ở mạch lọc thông thấp RL/RC 2 tầng).</p>
+            </div>
+
+            <!-- Mục 5: Thao tác Casio fx-580VN X -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">5. Thao tác Casio fx-580VN X (MODE 2 — CMPLX)</h3>
+              <ul class="space-y-1 text-[var(--foreground)]">
+                <li>• <strong>Cài đơn vị Độ (Deg):</strong> <span class="mono">SHIFT → MENU → 2 → 1</span> (màn hình hiện chữ <strong>D</strong>). Vào số phức: <span class="mono">MENU → 2</span>.</li>
+                <li>• <strong>Nhập số phức:</strong> Bấm <span class="mono">ENG</span> để nhập <span class="mono">i</span>; bấm <span class="mono">SHIFT + ENG</span> để nhập góc <span class="mono">∠</span>.</li>
+                <li>• <strong>Lưu biến nhớ (tránh sai số làm tròn):</strong> Sau khi bấm <span class="mono">=</span>, bấm <span class="mono">STO → A/B/C/D/x/y</span>. Tính công suất $P$ bằng các biến nhớ chưa làm tròn.</li>
+                <li>• <strong>Đổi dạng đại số ↔ dạng cực:</strong> <span class="mono">OPTN → ▼ → 1 (▶r∠θ)</span> hoặc <span class="mono">2 (▶a+bi)</span>.</li>
+                <li>• <strong>Lấy mô-đun &amp; góc pha đúng góc phần tư:</strong> <span class="mono">SHIFT + (</span> (<span class="mono">Abs</span>) lấy $|z|$; <span class="mono">OPTN → 1</span> (<span class="mono">Arg</span>) lấy $\arg(z)$ tự động xét góc phần tư.</li>
+                <li>• <strong>Giải PT 1 ẩn (<span class="mono">SOLVE</span>):</strong> Nhập PT theo <span class="mono">X</span>, bấm <span class="mono">SHIFT + CALC → =</span>.</li>
+                <li>• <strong>Lập bảng đặc tuyến (<span class="mono">Table</span>):</strong> <span class="mono">MENU → 8</span>, nhập $|K_u(x)|$ theo biến <span class="mono">X</span>, chọn <span class="mono">Start/End/Step</span> để lấy điểm vẽ đồ thị nhanh.</li>
               </ul>
             </div>
 
-            <!-- Casio Tiện ích & Lưu ý chung -->
-            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">5. Tiện ích máy tính &amp; Danh mục rà soát chung</h3>
-              <ul class="space-y-1.5 text-[var(--foreground)]">
-                <li>• <strong>Giải phương trình 1 ẩn (<span class="mono">SOLVE</span>):</strong> Nhập phương trình theo biến <span class="mono">X</span>, bấm <span class="mono">SHIFT + CALC → =</span> để tìm nhanh nghiệm.</li>
-                <li>• <strong>Lập bảng giá trị hàm số (<span class="mono">Table</span>):</strong> Vào <span class="mono">MENU → 8</span>, nhập hàm $f(x)$, chọn <span class="mono">Start</span>, <span class="mono">End</span>, <span class="mono">Step</span> để tính nhanh các điểm đặc trưng của đặc tuyến.</li>
-                <li>• <strong>Thử nghiệm KCL/KVL bằng biến nhớ:</strong> Thay lại các giá trị đã lưu vào phương trình gốc, hiệu hai vế xấp xỉ $0$ là đạt.</li>
-              </ul>
-              <div class="mt-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-                <div class="font-bold text-[var(--primary)]">Lưu ý kiểm tra cuối giờ:</div>
-                <div>1. Ghi đầy đủ <strong>đơn vị</strong> ($\text{V, A, W, }\Omega\text{, ms}$) và điều kiện xác định ($t \ge 0$).</div>
-                <div>2. Công suất tác dụng $P$ dùng <strong>trị hiệu dụng $|\dot{I}|$</strong>, không dùng biên độ đỉnh $I_m$.</div>
-                <div>3. Kiểm tra lại dấu nguồn điều kiện đầu miền $s$ và giá trị biên $x(0^+)$, $x(\infty)$, $\tau$.</div>
-                <div>4. Kiểm tra điều kiện tương hỗ $AD - BC = 1$ và xét đúng góc phần tư khi tìm pha $\varphi$.</div>
+            <!-- Mục 6: Trình tự giải chuẩn & Rà soát trước khi nộp -->
+            <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">6. Trình tự giải chuẩn (3 dạng trọng tâm) &amp; Danh mục rà soát cuối giờ</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <p>• <strong>Trình tự xác lập điều hòa (6 bước):</strong> (1) Đổi nguồn về phức hiệu dụng $\dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi$ → (2) Viết KCL tại nút $a$ → (3) Viết KVL 2 vòng độc lập (hoặc giải nhanh bằng điện áp nút $U$) → (4) Giải tìm $\dot{I}_1, \dot{I}_2, \dot{I}_3$ → (5) Tính $\dot{U}_{ab} = Z_3\dot{I}_3$ → (6) Đổi tức thời $i_k(t)$ và tính $P = \sum R_k|\dot{I}_k|^2$.</p>
+                  <p>• <strong>Trình tự quá độ RC/RL (6 bước):</strong> (1) Xét xác lập DC tại $t = 0^-$ tìm $u_C(0^-)$ hoặc $i_L(0^-)$ → (2) Xác định mạch sau chuyển mạch ($t \ge 0$) → (3) Vẽ sơ đồ toán tử miền $s$ đúng cực nguồn ĐK đầu → (4) Viết KCL/KVL miền $s$ → (5) Tách phân thức &amp; Laplace ngược → (6) Kiểm tra chéo bằng $x(0^+), x(\infty), \tau$.</p>
+                  <p>• <strong>Trình tự mạng bốn cực (5 bước):</strong> (1) Chọn quy ước $I_1, I_2$ hướng vào mạng → (2) Lập ma trận 1 tầng $\mathbf{A}_1$ → (3) Nhân dây chuyền $\mathbf{A} = \mathbf{A}_1\mathbf{A}_2$ và kiểm tra $AD - BC = 1$ → (4) Thay $Z_t$ tìm $K_u(x), |K_u(x)|, \varphi(x)$ → (5) Xét giới hạn $x = 0,\; x \to \infty$ và điểm đặc trưng.</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="font-bold text-[var(--primary)]">Danh mục rà soát trước khi nộp bài:</div>
+                  <div>1. Ghi đủ <strong>đơn vị</strong> ($\text{V, A, W, }\Omega\text{, ms}$) và điều kiện xác định ($t \ge 0$).</div>
+                  <div>2. Thay nghiệm phức ngược lại vào KCL và KVL (hiệu hai vế $\approx 0$).</div>
+                  <div>3. Công suất $P$ dùng <strong>trị hiệu dụng $|\dot{I}|$</strong> và số chưa làm tròn, tuyệt đối không dùng $I_m$.</div>
+                  <div>4. Kiểm tra đúng cực tính nguồn ĐK đầu miền $s$ ($C$ cùng chiều sụt áp, $L$ ngược chiều sụt áp) và kiểm tra $x(0^+)$, $x(\infty)$, $\tau$.</div>
+                  <div>5. Kiểm tra $AD - BC = 1$, phân biệt $C$ ma trận với $C$ điện dung, xét đúng góc phần tư khi tìm pha $\varphi$ và chiều dòng $I_2$.</div>
+                </div>
               </div>
             </div>
           </div>
