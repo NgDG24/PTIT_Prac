@@ -168,23 +168,26 @@
       </div>
     </div>
     <!-- Navigation Tabs -->
-    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">
+    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">
         Tổng quan
       </button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">
         Học bài &amp; Cách giải
       </button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang1" aria-selected="false">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang1" aria-selected="false">
         Dạng 1 · Xác lập AC (4đ)
       </button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang2" aria-selected="false">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang2" aria-selected="false">
         Dạng 2 · Quá độ RC/RL (3đ)
       </button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang3" aria-selected="false">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="dang3" aria-selected="false">
         Dạng 3 · Mạng 4 cực (3đ)
       </button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="morong" aria-selected="false">
+        Mở rộng · 4 dạng mới
+      </button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">
         Thi thử 90p &amp; Tờ A4
       </button>
     </nav>
@@ -234,6 +237,37 @@
           </div>
           <button onclick="switchTab('dang3')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
             Luyện Dạng 3 (Bài 3.1 & 3.2) →
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 dạng mở rộng từ Đề số 04 PTIT miền Bắc (chỉ lấy bài tập, không lý thuyết) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Mở rộng · Đề số 04 (PTIT miền Bắc)</span>
+            <h2 class="text-sm sm:text-base font-bold">4 dạng bài tập tính toán bổ sung (không lấy câu lý thuyết)</h2>
+          </div>
+          <button onclick="switchTab('morong')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            Mở tab Mở rộng →
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <button onclick="openMrSub('mr1')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
+            <strong class="block text-[var(--primary)] mb-0.5">MR1 · Lọc Op-Amp</strong>
+            <span class="text-[var(--muted-foreground)]">Hàm truyền $K_u(s)$, $\omega_c = \frac{2}{RC}$, đặc tuyến lọc thông cao.</span>
+          </button>
+          <button onclick="openMrSub('mr2')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
+            <strong class="block text-[var(--primary)] mb-0.5">MR2 · M4C hỗ cảm [Z]</strong>
+            <span class="text-[var(--muted-foreground)]">Ma trận $[Z]$, sơ đồ T khử hỗ cảm $M$, đáp ứng hở tải $u_2(t)$.</span>
+          </button>
+          <button onclick="openMrSub('mr3')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
+            <strong class="block text-[var(--primary)] mb-0.5">MR3 · Xếp chồng DC+AC</strong>
+            <span class="text-[var(--muted-foreground)]">Tách $\omega=0$ và AC, tính $i(t)$, $I_{\text{rms}}$ và $P$.</span>
+          </button>
+          <button onclick="openMrSub('mr4')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
+            <strong class="block text-[var(--primary)] mb-0.5">MR4 · Quá độ RC $E\cdot 1(t)$</strong>
+            <span class="text-[var(--muted-foreground)]">Laplace &amp; Thevenin, tìm $\tau$, $u_C(\infty)$, vẽ đáp ứng.</span>
           </button>
         </div>
       </div>
@@ -761,6 +795,20 @@
       </div>
     </section>
 
+    <!-- ==================== TAB MORONG: 4 DẠNG TỪ ĐỀ SỐ 04 (PTIT MIỀN BẮC) ==================== -->
+    <section id="tab-morong" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="mr-sub-mr1" onclick="setMrSub('mr1')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">MR1 · Lọc Op-Amp (Câu 2)</button>
+          <button id="mr-sub-mr2" onclick="setMrSub('mr2')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR2 · M4C hỗ cảm [Z] (Câu 3)</button>
+          <button id="mr-sub-mr3" onclick="setMrSub('mr3')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR3 · Xếp chồng DC+AC (Câu 4)</button>
+          <button id="mr-sub-mr4" onclick="setMrSub('mr4')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR4 · Quá độ RC bước nhảy (Câu 5)</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Chỉ gồm bài tập tính toán (bỏ Câu 1 lý thuyết)</span>
+      </div>
+      <div id="mr-container" class="space-y-4"></div>
+    </section>
+
     <!-- ==================== TAB 4: MOCK EXAM & A4 CHEAT SHEET ==================== -->
     <section id="tab-exam" class="hidden space-y-5">
       <!-- Sub-toggle -->
@@ -819,6 +867,7 @@
               <p class="pl-3">$$\dot{U}_{ab} = \frac{\sum (\pm\,\dot{E}_k / Z_k)}{\sum (1 / Z_k)}$$</p>
               <p>• <strong>Đổi sang dạng tức thời:</strong> $\dot{I} = a + jb \Rightarrow I = \sqrt{a^2 + b^2},\; \varphi = \operatorname{atan2}(b, a) \Rightarrow i(t) = \sqrt{2}\,I\cos(\omega t + \varphi)$ (A).</p>
               <p>• <strong>Công suất tác dụng:</strong> $P = \sum R_k |\dot{I}_k|^2$ (W), với $R_k = \operatorname{Re}(Z_k)$ và $|\dot{I}_k|$ là <strong>trị hiệu dụng</strong>.</p>
+              <p>• <strong>Xếp chồng nguồn DC + AC:</strong> Tách riêng từng tần số ($i(t) = I_0 + i_1(t)$). Ở DC ($\omega = 0$): $L$ ngắn mạch, $C$ hở mạch. Trị hiệu dụng tổng: $I_{\text{rms}} = \sqrt{I_0^2 + I_1^2}$; công suất $P = R I_{\text{rms}}^2$.</p>
             </div>
 
             <!-- A4 Block 2 -->
@@ -870,6 +919,8 @@
                   <p class="pl-3">— Cửa 2 ngắn mạch ($U_2 = 0$): $K_i = \frac{1}{D}$; &nbsp; Cửa 2 có tải $Z_t$: $K_i = \frac{1}{CZ_t + D}$.</p>
                   <p>• <strong>Tổng trở vào ($Z_{\text{vào}} = U_1/I_1$):</strong> Có tải $Z_t$: $Z_{\text{vào}} = \frac{AZ_t + B}{CZ_t + D}$ (Hở mạch: $\frac{A}{C}$; Ngắn mạch: $\frac{B}{D}$).</p>
                   <p>• <strong>Biên độ &amp; Pha:</strong> $K_u = \frac{1}{a + jb} \Rightarrow |K_u| = \frac{1}{\sqrt{a^2 + b^2}}$; &nbsp; $\varphi = -\operatorname{atan2}(b, a)$ (xét góc phần tư theo dấu của $a$ và $b$).</p>
+                  <p>• <strong>Ma trận $[Z]$ &amp; Sơ đồ $T$ khử hỗ cảm ($I_1, I_2$ vào mạng):</strong> $U_1 = Z_{11}I_1 + Z_{12}I_2;\; U_2 = Z_{21}I_1 + Z_{22}I_2$. Tương hỗ: $Z_{12} = Z_{21}$. Khử hỗ cảm: $Z_c = Z_{12},\; Z_a = Z_{11} - Z_{12},\; Z_b = Z_{22} - Z_{12}$. Hở tải ($I_2 = 0$): $K_u = \frac{Z_{21}}{Z_{11}}$. Dấu hỗ cảm: cùng cực nút $T \Rightarrow +j\omega M$; khác cực $\Rightarrow -j\omega M$.</p>
+                  <p>• <strong>Op-Amp lý tưởng &amp; Khâu lọc tích cực:</strong> $I_+ = I_- = 0$, hồi tiếp âm $\Rightarrow U_+ = U_-$. Tầng đảo: $\frac{U_2}{U_A} = -\frac{R_f}{R_{\text{in}}}$. Lọc thông cao bậc 1: $K_u(s) = -\frac{K s}{s + \omega_c} \Rightarrow |K_u(\omega_c)| = \frac{K}{\sqrt{2}}$ ($-3\text{ dB}$).</p>
                 </div>
               </div>
             </div>
@@ -983,7 +1034,8 @@
             { left: '$$', right: '$$', display: true },
             { left: '$', right: '$', display: false }
           ],
-          throwOnError: false
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
         });
       }
     }
@@ -998,12 +1050,13 @@
       document.querySelectorAll('[role="tab"]').forEach(btn => {
         btn.setAttribute('aria-selected', btn.dataset.tab === tab ? 'true' : 'false');
       });
-      ['overview', 'theory', 'dang1', 'dang2', 'dang3', 'exam'].forEach(id => {
+      ['overview', 'theory', 'dang1', 'dang2', 'dang3', 'morong', 'exam'].forEach(id => {
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
       });
       if (tab === 'dang1') { renderD1(); }
       if (tab === 'dang2') { renderD2(); }
       if (tab === 'dang3') { renderD3(); }
+      if (tab === 'morong' && typeof renderMrActive === 'function') { renderMrActive(); }
       renderMath(document.getElementById('tab-' + tab));
     }
     document.querySelectorAll('[role="tab"]').forEach(btn => {
@@ -1402,7 +1455,11 @@
       { id: 'c7', label: 'Nhân đúng ma trận truyền đạt A hai tầng và kiểm tra AD − BC = 1.' },
       { id: 'c8', label: 'Tự giải đúng Bài 3.1 (Mạng 4 cực RL hở mạch) và vẽ |Kᵤ|, φ.' },
       { id: 'c9', label: 'Tự giải đúng Bài 3.2 (Mạng 4 cực RC tải Rt = R) và vẽ |Kᵤ|, φ.' },
-      { id: 'c10', label: 'Hoàn thành ít nhất 1 đề thi thử 90 phút và chuẩn bị tờ A4 viết tay.' }
+      { id: 'c10', label: 'Hoàn thành ít nhất 1 đề thi thử 90 phút và chuẩn bị tờ A4 viết tay.' },
+      { id: 'c11', label: 'MR1 (Đề 04): Lập hàm truyền Ku(s) và vẽ đặc tuyến khâu lọc tích cực Op-Amp.' },
+      { id: 'c12', label: 'MR2 (Đề 04): Lập ma trận [Z], khử hỗ cảm M ra sơ đồ T và tính u₂(t) hở tải.' },
+      { id: 'c13', label: 'MR3 (Đề 04): Xếp chồng nguồn DC + AC tính i(t), I_rms và công suất P.' },
+      { id: 'c14', label: 'MR4 (Đề 04): Giải quá độ RC tác động bước nhảy u(t) = E·1(t) bằng Laplace.' }
     ];
     let checkState = JSON.parse(localStorage.getItem('prac_ltm_check') || '{}');
 
@@ -2714,6 +2771,7 @@
       if (activeTab === 'dang1' && d1LastResult) drawD1Phasor(d1LastResult.res);
       if (activeTab === 'dang2' && d2Last) drawD2Chart();
       if (activeTab === 'dang3') drawD3Chart();
+      if (activeTab === 'morong' && typeof redrawMrCanvas === 'function') redrawMrCanvas();
     }
     window.addEventListener('themechange', redrawAllCanvases);
     window.addEventListener('resize', redrawAllCanvases);
@@ -2738,5 +2796,6 @@
     loadD3Preset('rl');
     generateMockExam();
   </script>
+  <script src="morong.js?v=1"></script>
 </body>
 </html>
