@@ -262,8 +262,8 @@
             <span class="text-[var(--muted-foreground)]">Ma trận $[Z]$, sơ đồ T khử hỗ cảm $M$, đáp ứng hở tải $u_2(t)$.</span>
           </button>
           <button onclick="openMrSub('mr3')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
-            <strong class="block text-[var(--primary)] mb-0.5">MR3 · Xếp chồng DC+AC</strong>
-            <span class="text-[var(--muted-foreground)]">Tách $\omega=0$ và AC, tính $i(t)$, $I_{\text{rms}}$ và $P$.</span>
+            <strong class="block text-[var(--primary)] mb-0.5">MR3 · Mạch xác lập điều hòa (DC+AC)</strong>
+            <span class="text-[var(--muted-foreground)]">Xếp chồng $\omega=0$ và AC, tính $i(t)$, $I_{\text{rms}}$ và $P$.</span>
           </button>
           <button onclick="openMrSub('mr4')" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition-colors">
             <strong class="block text-[var(--primary)] mb-0.5">MR4 · Quá độ RC $E\cdot 1(t)$</strong>
@@ -801,7 +801,7 @@
         <div class="flex flex-wrap gap-2">
           <button id="mr-sub-mr1" onclick="setMrSub('mr1')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">MR1 · Lọc Op-Amp (Câu 2)</button>
           <button id="mr-sub-mr2" onclick="setMrSub('mr2')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR2 · M4C hỗ cảm [Z] (Câu 3)</button>
-          <button id="mr-sub-mr3" onclick="setMrSub('mr3')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR3 · Xếp chồng DC+AC (Câu 4)</button>
+          <button id="mr-sub-mr3" onclick="setMrSub('mr3')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR3 · Mạch xác lập điều hòa (Câu 4)</button>
           <button id="mr-sub-mr4" onclick="setMrSub('mr4')" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">MR4 · Quá độ RC bước nhảy (Câu 5)</button>
         </div>
         <span class="text-xs text-[var(--muted-foreground)]">Chỉ gồm bài tập tính toán (bỏ Câu 1 lý thuyết)</span>
@@ -1458,7 +1458,7 @@
       { id: 'c10', label: 'Hoàn thành ít nhất 1 đề thi thử 90 phút và chuẩn bị tờ A4 viết tay.' },
       { id: 'c11', label: 'MR1 (Đề 04): Lập hàm truyền Ku(s) và vẽ đặc tuyến khâu lọc tích cực Op-Amp.' },
       { id: 'c12', label: 'MR2 (Đề 04): Lập ma trận [Z], khử hỗ cảm M ra sơ đồ T và tính u₂(t) hở tải.' },
-      { id: 'c13', label: 'MR3 (Đề 04): Xếp chồng nguồn DC + AC tính i(t), I_rms và công suất P.' },
+      { id: 'c13', label: 'MR3 (Đề 04): Mạch xác lập điều hòa có nguồn DC + AC (xếp chồng tính i(t), I_rms và P).' },
       { id: 'c14', label: 'MR4 (Đề 04): Giải quá độ RC tác động bước nhảy u(t) = E·1(t) bằng Laplace.' }
     ];
     let checkState = JSON.parse(localStorage.getItem('prac_ltm_check') || '{}');
@@ -2796,6 +2796,6 @@
     loadD3Preset('rl');
     generateMockExam();
   </script>
-  <script src="morong.js?v=1"></script>
+  <script src="morong.js?v=2"></script>
 </body>
 </html>

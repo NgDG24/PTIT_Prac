@@ -799,10 +799,10 @@ function renderMr3(box) {
 
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
       <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-        <h3 class="text-sm font-bold">Mạch RL nối tiếp</h3>
+        <h3 class="text-sm font-bold">Mạch xác lập điều hòa RL (nguồn DC + AC)</h3>
         ${svgMr3()}
         <div class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
-          <strong>Đề bài:</strong> Cho $R = ${s.R}\\ \\Omega$, $L = ${s.LmH}\\text{ mH}$, nguồn $u(t) = ${s.U0} + ${s.U1rms}\\sqrt{2}\\cos(${s.w}t ${mrFmtSignedDeg(s.phi)})\\text{ V}$. Tính dòng điện $i(t)$ chạy qua mạch (mở rộng $I_{\\text{rms}}$ và $P$).
+          <strong>Đề bài (Mạch xác lập điều hòa):</strong> Cho $R = ${s.R}\\ \\Omega$, $L = ${s.LmH}\\text{ mH}$, nguồn $u(t) = ${s.U0} + ${s.U1rms}\\sqrt{2}\\cos(${s.w}t ${mrFmtSignedDeg(s.phi)})\\text{ V}$. Tính dòng điện $i(t)$ chạy qua mạch (mở rộng $I_{\\text{rms}}$ và $P$).
         </div>
       </div>
       <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
