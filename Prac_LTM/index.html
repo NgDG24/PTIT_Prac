@@ -208,7 +208,7 @@
             <p class="text-xs text-[var(--muted-foreground)]">Đổi nguồn phức hiệu dụng, lập hệ KCL/KVL hoặc Điện áp nút, tìm dòng tức thời và công suất tác dụng $P$.</p>
           </div>
           <button onclick="switchTab('dang1')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            Luyện Dạng 1 (Bài 1.1 & 1.2) →
+            Luyện Dạng 1 (5 bài + Sinh đề) →
           </button>
         </div>
 
@@ -222,7 +222,7 @@
             <p class="text-xs text-[var(--muted-foreground)]">Tìm điều kiện đầu uC(0⁻), iL(0⁻), vẽ sơ đồ toán tử miền s, biến đổi Laplace ngược và kiểm tra theo $\tau$.</p>
           </div>
           <button onclick="switchTab('dang2')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            Luyện Dạng 2 (Bài 2.1 & 2.2) →
+            Luyện Dạng 2 (8 bài + Sinh đề) →
           </button>
         </div>
 
@@ -236,7 +236,7 @@
             <p class="text-xs text-[var(--muted-foreground)]">Nhân ma trận truyền đạt A cho mạng 2 tầng RL/RC, kiểm tra AD − BC = 1, vẽ đặc tuyến biên độ và pha.</p>
           </div>
           <button onclick="switchTab('dang3')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            Luyện Dạng 3 (Bài 3.1 & 3.2) →
+            Luyện Dạng 3 (6 bài) →
           </button>
         </div>
       </div>
@@ -538,6 +538,9 @@
         <div class="flex flex-wrap items-center gap-2">
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.1" data-active="true" onclick="loadD1Preset('1.1')">Bài 1.1 (Đề cương)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.2" data-active="false" onclick="loadD1Preset('1.2')">Bài 1.2 (Đề cương)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.3" data-active="false" onclick="loadD1Preset('1.3')">Bài 1.3 · Nhánh 3 có R</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.4" data-active="false" onclick="loadD1Preset('1.4')">Bài 1.4 · Cộng hưởng</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="1.5" data-active="false" onclick="loadD1Preset('1.5')">Bài 1.5 · Dung cảm mạnh</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="random" data-active="false" onclick="loadD1Preset('random')">🎲 Sinh bài mới</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d1-preset="custom" data-active="false" onclick="toggleD1Custom()">✏️ Tự nhập số</button>
         </div>
@@ -658,6 +661,10 @@
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc-close" data-active="false" onclick="loadD2Preset('rc', 'close')">Bài 2.1b · RC (Đóng K)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-open" data-active="false" onclick="loadD2Preset('rl', 'open')">Bài 2.2 · RL (Mở K)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-close" data-active="false" onclick="loadD2Preset('rl', 'close')">Bài 2.2b · RL (Đóng K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc-open-2" data-active="false" onclick="loadD2Preset('rc-open-2')">Bài 2.3 · RC (Mở K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rc-close-2" data-active="false" onclick="loadD2Preset('rc-close-2')">Bài 2.4 · RC (Đóng K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-open-2" data-active="false" onclick="loadD2Preset('rl-open-2')">Bài 2.5 · RL (Mở K)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="rl-close-2" data-active="false" onclick="loadD2Preset('rl-close-2')">Bài 2.6 · RL (Đóng K)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d2-preset="random" data-active="false" onclick="loadD2Random()">🎲 Sinh bài mới</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" onclick="toggleD2Custom()">✏️ Tự nhập số</button>
         </div>
@@ -742,6 +749,10 @@
         <div class="flex flex-wrap items-center gap-2">
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rl" data-active="true" onclick="loadD3Preset('rl')">Bài 3.1 · Mạng RL (Hở mạch)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rc" data-active="false" onclick="loadD3Preset('rc')">Bài 3.2 · Mạng RC (Tải Rt = R)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rl-R" data-active="false" onclick="loadD3Preset('rl', 'R', 'rl-R', 'Bài 3.3 · RL (Rt = R)')">Bài 3.3 · RL (Tải Rt = R)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rc-open" data-active="false" onclick="loadD3Preset('rc', 'open', 'rc-open', 'Bài 3.4 · RC (Hở mạch)')">Bài 3.4 · RC (Hở mạch)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rc-2R" data-active="false" onclick="loadD3Preset('rc', '2R', 'rc-2R', 'Bài 3.5 · RC (Rt = 2R)')">Bài 3.5 · RC (Tải Rt = 2R)</button>
+          <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-d3-preset="rl-2R" data-active="false" onclick="loadD3Preset('rl', '2R', 'rl-2R', 'Bài 3.6 · RL (Rt = 2R)')">Bài 3.6 · RL (Tải Rt = 2R)</button>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <label class="text-[var(--muted-foreground)]">Tải cửa 2:</label>
@@ -1493,7 +1504,10 @@
     // ==================== DANG 1: AC STEADY STATE ====================
     const D1_PRESETS = {
       '1.1': { title: 'Bài 1.1 (Đề cương)', e1: 20, p1: 0, e2: 10, p2: 30, w: 100, r1: 3, x1: 4, r2: 4, x2: -3, r3: 0, x3: 5 },
-      '1.2': { title: 'Bài 1.2 (Đề cương)', e1: 25, p1: 30, e2: 15, p2: -30, w: 100, r1: 6, x1: 8, r2: 8, x2: -6, r3: 0, x3: -5 }
+      '1.2': { title: 'Bài 1.2 (Đề cương)', e1: 25, p1: 30, e2: 15, p2: -30, w: 100, r1: 6, x1: 8, r2: 8, x2: -6, r3: 0, x3: -5 },
+      '1.3': { title: 'Bài 1.3 · Nhánh 3 có R', e1: 20, p1: 0, e2: 15, p2: -30, w: 100, r1: 4, x1: 3, r2: 3, x2: -4, r3: 2, x3: 4 },
+      '1.4': { title: 'Bài 1.4 · Góc pha đối & cộng hưởng', e1: 30, p1: -30, e2: 20, p2: 60, w: 200, r1: 5, x1: 5, r2: 5, x2: -5, r3: 0, x3: 10 },
+      '1.5': { title: 'Bài 1.5 · Mạch dung cảm mạnh', e1: 15, p1: 45, e2: 10, p2: -45, w: 100, r1: 3, x1: 6, r2: 6, x2: -3, r3: 3, x3: -4 }
     };
     let d1Title = 'Bài 1.1 (Đề cương)';
     let d1VisibleSteps = 6;
@@ -1837,28 +1851,30 @@
     let d2ShowSteps = true;
     let d2Last = null;
 
-    function loadD2Preset(type, action = 'open') {
-      d2Type = type;
-      d2Action = action;
-      const presetKey = `${type}-${action}`;
+    const D2_PRESETS = {
+      'rc-open':    { type: 'rc', action: 'open',  r1: 60, r2: 20, lc: 100, e1: 24, e2: 8,  badge: 'Bài 2.1 · RC (Mở K)' },
+      'rc-close':   { type: 'rc', action: 'close', r1: 60, r2: 20, lc: 100, e1: 24, e2: 8,  badge: 'Bài 2.1b · RC (Đóng K)' },
+      'rl-open':    { type: 'rl', action: 'open',  r1: 6,  r2: 12, lc: 0.3, e1: 18, e2: 12, badge: 'Bài 2.2 · RL (Mở K)' },
+      'rl-close':   { type: 'rl', action: 'close', r1: 6,  r2: 12, lc: 0.3, e1: 18, e2: 12, badge: 'Bài 2.2b · RL (Đóng K)' },
+      'rc-open-2':  { type: 'rc', action: 'open',  r1: 40, r2: 40, lc: 200, e1: 30, e2: 10, badge: 'Bài 2.3 · RC (Mở K)' },
+      'rc-close-2': { type: 'rc', action: 'close', r1: 50, r2: 50, lc: 100, e1: 20, e2: 4,  badge: 'Bài 2.4 · RC (Đóng K)' },
+      'rl-open-2':  { type: 'rl', action: 'open',  r1: 8,  r2: 8,  lc: 0.4, e1: 24, e2: 16, badge: 'Bài 2.5 · RL (Mở K)' },
+      'rl-close-2': { type: 'rl', action: 'close', r1: 10, r2: 10, lc: 0.5, e1: 20, e2: 10, badge: 'Bài 2.6 · RL (Đóng K)' }
+    };
+
+    function loadD2Preset(typeOrKey, action = 'open') {
+      const presetKey = D2_PRESETS[typeOrKey] ? typeOrKey : `${typeOrKey}-${action}`;
+      const p = D2_PRESETS[presetKey] || D2_PRESETS['rc-open'];
+      d2Type = p.type;
+      d2Action = p.action;
       document.querySelectorAll('[data-d2-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d2-preset') === presetKey ? 'true' : 'false'));
-      if (type === 'rc') {
-        document.getElementById('d2-r1').value = 60;
-        document.getElementById('d2-r2').value = 20;
-        document.getElementById('d2-lc-label').textContent = 'C (µF)';
-        document.getElementById('d2-lc').value = 100;
-        document.getElementById('d2-e1').value = 24;
-        document.getElementById('d2-e2').value = 8;
-        document.getElementById('d2-badge').textContent = action === 'open' ? 'Bài 2.1 · RC (Mở K)' : 'Bài 2.1b · RC (Đóng K)';
-      } else {
-        document.getElementById('d2-r1').value = 6;
-        document.getElementById('d2-r2').value = 12;
-        document.getElementById('d2-lc-label').textContent = 'L (H)';
-        document.getElementById('d2-lc').value = 0.3;
-        document.getElementById('d2-e1').value = 18;
-        document.getElementById('d2-e2').value = 12;
-        document.getElementById('d2-badge').textContent = action === 'open' ? 'Bài 2.2 · RL (Mở K)' : 'Bài 2.2b · RL (Đóng K)';
-      }
+      document.getElementById('d2-r1').value = p.r1;
+      document.getElementById('d2-r2').value = p.r2;
+      document.getElementById('d2-lc-label').textContent = p.type === 'rc' ? 'C (µF)' : 'L (H)';
+      document.getElementById('d2-lc').value = p.lc;
+      document.getElementById('d2-e1').value = p.e1;
+      document.getElementById('d2-e2').value = p.e2;
+      document.getElementById('d2-badge').textContent = p.badge;
       renderD2();
     }
 
@@ -2346,11 +2362,14 @@
     let d3Type = 'rl'; // 'rl' | 'rc'
     let d3PlotMode = 'mag'; // 'mag' | 'phase' | 'both'
 
-    function loadD3Preset(type) {
+    function loadD3Preset(type, loadOpt, presetKey, badgeText) {
       d3Type = type;
-      document.querySelectorAll('[data-d3-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d3-preset') === type ? 'true' : 'false'));
-      document.getElementById('d3-load').value = (type === 'rl') ? 'open' : 'R';
-      document.getElementById('d3-badge').textContent = (type === 'rl') ? 'Bài 3.1 · RL' : 'Bài 3.2 · RC';
+      const resolvedLoad = loadOpt || ((type === 'rl') ? 'open' : 'R');
+      const resolvedKey = presetKey || type;
+      const resolvedBadge = badgeText || ((type === 'rl') ? 'Bài 3.1 · RL' : 'Bài 3.2 · RC');
+      document.querySelectorAll('[data-d3-preset]').forEach(b => b.setAttribute('data-active', b.getAttribute('data-d3-preset') === resolvedKey ? 'true' : 'false'));
+      document.getElementById('d3-load').value = resolvedLoad;
+      document.getElementById('d3-badge').textContent = resolvedBadge;
       renderD3();
     }
 
