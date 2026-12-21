@@ -1262,6 +1262,69 @@ const LKDT_CHEATSHEET = {
           • <b>Phân áp 4 điện trở (Thevenin):</b><br/>
           &nbsp;&nbsp;$V_{th}=V_{CC}\dfrac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\dfrac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$.<br/>
           &nbsp;&nbsp;$V_{CE} = V_{CC} - I_C R_C - I_E R_E$ (kiểm tra $V_{CE} > 0{,}2\text{V}$).
+          <div class="a4-fig-row">
+            <div class="a4-fig">
+              <svg viewBox="0 0 150 112" aria-label="BJT hồi tiếp cực góp">
+                <text x="96" y="10" text-anchor="middle" class="hl">+VCC</text>
+                <line x1="96" y1="13" x2="96" y2="19" class="w"/>
+                <rect x="92" y="19" width="8" height="20" class="c"/>
+                <text x="104" y="32">RC</text>
+                <line x1="96" y1="39" x2="96" y2="52" class="w"/>
+                <circle cx="96" cy="45" r="2" class="d"/>
+                <polyline points="96,45 46,45 46,64 82,64" class="a"/>
+                <rect x="61" y="41" width="20" height="8" class="c"/>
+                <text x="71" y="38" text-anchor="middle" class="hl">RB</text>
+                <circle cx="88" cy="64" r="13" class="w"/>
+                <line x1="82" y1="56" x2="82" y2="72" class="w"/>
+                <line x1="82" y1="60" x2="96" y2="52" class="w"/>
+                <line x1="82" y1="68" x2="96" y2="76" class="w"/>
+                <polygon points="95,75 89,74 92,70" class="d"/>
+                <text x="72" y="75" text-anchor="end">B</text>
+                <text x="105" y="55">C</text>
+                <text x="105" y="77">E</text>
+                <line x1="96" y1="76" x2="96" y2="81" class="w"/>
+                <rect x="92" y="81" width="8" height="19" class="c"/>
+                <text x="104" y="94">RE</text>
+                <line x1="96" y1="100" x2="96" y2="105" class="w"/>
+                <line x1="89" y1="105" x2="103" y2="105" class="w"/>
+                <line x1="92" y1="108" x2="100" y2="108" class="w"/>
+                <line x1="94.5" y1="110.5" x2="97.5" y2="110.5" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">Hồi tiếp cực góp</div>
+            </div>
+            <div class="a4-fig">
+              <svg viewBox="0 0 150 112" aria-label="BJT phân áp 4 điện trở">
+                <text x="75" y="10" text-anchor="middle" class="hl">+VCC</text>
+                <line x1="42" y1="14" x2="106" y2="14" class="w"/>
+                <line x1="42" y1="14" x2="42" y2="21" class="w"/>
+                <rect x="38" y="21" width="8" height="20" class="c"/>
+                <text x="34" y="34" text-anchor="end">R1</text>
+                <line x1="42" y1="41" x2="42" y2="77" class="w"/>
+                <circle cx="42" cy="64" r="2" class="d"/>
+                <line x1="42" y1="64" x2="88" y2="64" class="a"/>
+                <rect x="38" y="77" width="8" height="20" class="c"/>
+                <text x="34" y="90" text-anchor="end">R2</text>
+                <line x1="42" y1="97" x2="42" y2="105" class="w"/>
+                <line x1="106" y1="14" x2="106" y2="21" class="w"/>
+                <rect x="102" y="21" width="8" height="20" class="c"/>
+                <text x="114" y="34">RC</text>
+                <line x1="106" y1="41" x2="106" y2="52" class="w"/>
+                <circle cx="98" cy="64" r="13" class="w"/>
+                <line x1="92" y1="56" x2="92" y2="72" class="w"/>
+                <line x1="92" y1="60" x2="106" y2="52" class="w"/>
+                <line x1="92" y1="68" x2="106" y2="76" class="w"/>
+                <polygon points="105,75 99,74 102,70" class="d"/>
+                <line x1="106" y1="76" x2="106" y2="81" class="w"/>
+                <rect x="102" y="81" width="8" height="19" class="c"/>
+                <text x="114" y="94">RE</text>
+                <line x1="106" y1="100" x2="106" y2="105" class="w"/>
+                <line x1="35" y1="105" x2="113" y2="105" class="w"/>
+                <line x1="69" y1="108" x2="79" y2="108" class="w"/>
+                <line x1="72" y1="110.5" x2="76" y2="110.5" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">Phân áp 4 điện trở</div>
+            </div>
+          </div>
         `
       },
       {
@@ -1274,6 +1337,69 @@ const LKDT_CHEATSHEET = {
           • <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS} = -I_D R_S$.<br/>
           • <b>Chọn nghiệm:</b> Bắt buộc $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$.<br/>
           • <b>Vòng ra:</b> $V_{DS} = V_{DD} - I_D(R_D + R_S)$ (bão hòa: $V_{DS} > V_{GS}-V_P$).
+          <div class="a4-fig-row">
+            <div class="a4-fig">
+              <svg viewBox="0 0 150 110" aria-label="JFET phân áp">
+                <text x="75" y="10" text-anchor="middle" class="hl">+VDD</text>
+                <line x1="42" y1="14" x2="106" y2="14" class="w"/>
+                <line x1="42" y1="14" x2="42" y2="21" class="w"/>
+                <rect x="38" y="21" width="8" height="20" class="c"/>
+                <text x="34" y="34" text-anchor="end">R1</text>
+                <line x1="42" y1="41" x2="42" y2="75" class="w"/>
+                <circle cx="42" cy="63" r="2" class="d"/>
+                <line x1="42" y1="63" x2="92" y2="63" class="a"/>
+                <polygon points="92,63 86,60 86,66" class="d"/>
+                <text x="67" y="59" text-anchor="middle" class="hl">IG=0</text>
+                <rect x="38" y="75" width="8" height="20" class="c"/>
+                <text x="34" y="88" text-anchor="end">R2</text>
+                <line x1="42" y1="95" x2="42" y2="103" class="w"/>
+                <line x1="106" y1="14" x2="106" y2="21" class="w"/>
+                <rect x="102" y="21" width="8" height="20" class="c"/>
+                <text x="114" y="34">RD</text>
+                <line x1="106" y1="41" x2="106" y2="54" class="w"/>
+                <circle cx="99" cy="63" r="12" class="w"/>
+                <line x1="93" y1="53" x2="93" y2="73" class="w"/>
+                <polyline points="93,54 106,54" class="w"/>
+                <polyline points="93,72 106,72" class="w"/>
+                <line x1="106" y1="72" x2="106" y2="78" class="w"/>
+                <rect x="102" y="78" width="8" height="18" class="c"/>
+                <text x="114" y="90">RS</text>
+                <line x1="106" y1="96" x2="106" y2="103" class="w"/>
+                <line x1="35" y1="103" x2="113" y2="103" class="w"/>
+                <line x1="69" y1="106" x2="79" y2="106" class="w"/>
+                <line x1="72" y1="108.5" x2="76" y2="108.5" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">JFET phân áp (VG ≠ 0)</div>
+            </div>
+            <div class="a4-fig">
+              <svg viewBox="0 0 150 110" aria-label="JFET tự phân cực">
+                <text x="98" y="10" text-anchor="middle" class="hl">+VDD</text>
+                <line x1="98" y1="14" x2="98" y2="21" class="w"/>
+                <rect x="94" y="21" width="8" height="20" class="c"/>
+                <text x="106" y="34">RD</text>
+                <line x1="98" y1="41" x2="98" y2="54" class="w"/>
+                <circle cx="91" cy="63" r="12" class="w"/>
+                <line x1="85" y1="53" x2="85" y2="73" class="w"/>
+                <polyline points="85,54 98,54" class="w"/>
+                <polyline points="85,72 98,72" class="w"/>
+                <line x1="46" y1="63" x2="84" y2="63" class="a"/>
+                <polygon points="84,63 78,60 78,66" class="d"/>
+                <text x="63" y="58" text-anchor="middle" class="hl">VG=0</text>
+                <line x1="46" y1="63" x2="46" y2="75" class="w"/>
+                <rect x="42" y="75" width="8" height="20" class="c"/>
+                <text x="38" y="88" text-anchor="end">RG</text>
+                <line x1="46" y1="95" x2="46" y2="103" class="w"/>
+                <line x1="98" y1="72" x2="98" y2="78" class="w"/>
+                <rect x="94" y="78" width="8" height="18" class="c"/>
+                <text x="106" y="90">RS</text>
+                <line x1="98" y1="96" x2="98" y2="103" class="w"/>
+                <line x1="39" y1="103" x2="106" y2="103" class="w"/>
+                <line x1="67" y1="106" x2="77" y2="106" class="w"/>
+                <line x1="70" y1="108.5" x2="74" y2="108.5" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">JFET tự phân cực (VG = 0)</div>
+            </div>
+          </div>
         `
       }
     ],
@@ -1292,6 +1418,56 @@ const LKDT_CHEATSHEET = {
             <tr><td>Tích phân / Vi phân</td><td>$-\frac{1}{RC}\int U_v dt$ &nbsp;/&nbsp; $-RC\frac{dU_v}{dt}$</td></tr>
           </table>
           • <i>Mẹo nhiều tầng:</i> Tính độc lập từng tầng từ trái sang phải; điện trở nối tiếp cửa $(+)$ không gây sụt áp vì $I_+ = 0$.
+          <div class="a4-fig-row">
+            <div class="a4-fig">
+              <svg viewBox="0 0 160 88" aria-label="Op-Amp khuếch đại đảo">
+                <text x="12" y="45" text-anchor="middle" class="hl">Uv</text>
+                <line x1="21" y1="42" x2="29" y2="42" class="w"/>
+                <rect x="29" y="38" width="22" height="8" class="c"/>
+                <text x="40" y="34" text-anchor="middle">R1</text>
+                <line x1="51" y1="42" x2="72" y2="42" class="w"/>
+                <circle cx="62" cy="42" r="2" class="d"/>
+                <polyline points="62,42 62,16 132,16 132,50" class="a"/>
+                <rect x="85" y="12" width="24" height="8" class="c"/>
+                <text x="97" y="9" text-anchor="middle" class="hl">Rf</text>
+                <polygon points="72,30 72,70 112,50" class="c"/>
+                <text x="76" y="45">−</text>
+                <text x="76" y="61">+</text>
+                <polyline points="72,58 58,58 58,76" class="w"/>
+                <line x1="51" y1="76" x2="65" y2="76" class="w"/>
+                <line x1="54" y1="79" x2="62" y2="79" class="w"/>
+                <line x1="56.5" y1="81.5" x2="59.5" y2="81.5" class="w"/>
+                <line x1="112" y1="50" x2="142" y2="50" class="w"/>
+                <circle cx="132" cy="50" r="2" class="d"/>
+                <text x="148" y="53" text-anchor="middle" class="hl">Ura</text>
+              </svg>
+              <div class="a4-fig-cap">KĐ đảo (Uv vào cửa −)</div>
+            </div>
+            <div class="a4-fig">
+              <svg viewBox="0 0 160 88" aria-label="Op-Amp khuếch đại không đảo">
+                <text x="15" y="68" text-anchor="middle" class="hl">Uv</text>
+                <polyline points="24,65 60,65 60,59 72,59" class="a"/>
+                <polygon points="72,29 72,71 112,50" class="c"/>
+                <text x="76" y="44">−</text>
+                <text x="76" y="62">+</text>
+                <polyline points="72,41 58,41 58,16 132,16 132,50" class="a"/>
+                <rect x="85" y="12" width="24" height="8" class="c"/>
+                <text x="97" y="9" text-anchor="middle" class="hl">Rf</text>
+                <circle cx="58" cy="41" r="2" class="d"/>
+                <line x1="58" y1="41" x2="50" y2="41" class="w"/>
+                <rect x="28" y="37" width="22" height="8" class="c"/>
+                <text x="39" y="33" text-anchor="middle">R1</text>
+                <polyline points="28,41 18,41 18,50" class="w"/>
+                <line x1="12" y1="50" x2="24" y2="50" class="w"/>
+                <line x1="14.5" y1="53" x2="21.5" y2="53" class="w"/>
+                <line x1="16.5" y1="55.5" x2="19.5" y2="55.5" class="w"/>
+                <line x1="112" y1="50" x2="142" y2="50" class="w"/>
+                <circle cx="132" cy="50" r="2" class="d"/>
+                <text x="148" y="53" text-anchor="middle" class="hl">Ura</text>
+              </svg>
+              <div class="a4-fig-cap">KĐ không đảo (Uv vào cửa +)</div>
+            </div>
+          </div>
         `
       },
       {
@@ -1303,6 +1479,53 @@ const LKDT_CHEATSHEET = {
           &nbsp;&nbsp;– $U_{CE0} = U_{rm} + U_{\text{dư}}$; &nbsp; $E = 2U_{CE0}$ (nguồn đối xứng: $E_c = U_{CE0}$).<br/>
           &nbsp;&nbsp;– $P_0 = \dfrac{E}{\pi}I_{cm}$; &nbsp; $\eta = \dfrac{P_{ra}}{P_0} \le \dfrac{\pi}{4}\approx 78{,}5\%$; &nbsp; $I_{bm}=\dfrac{I_{cm}}{\beta_{\min}}$.<br/>
           &nbsp;&nbsp;– Tiêu tán cực đại 1 BJT: $P_{c1\max} = \dfrac{U_{CE0}^2}{\pi^2 R_r}$ (tại $U_{rm}=\frac{2}{\pi}U_{CE0}$).
+          <div class="a4-fig-row single">
+            <div class="a4-fig">
+              <svg viewBox="0 0 260 96" aria-label="Mạch khuếch đại công suất đẩy kéo OTL nguồn đơn">
+                <text x="112" y="10" text-anchor="middle" class="hl">+E (2·UCE0)</text>
+                <line x1="112" y1="13" x2="112" y2="21" class="w"/>
+                <!-- T1 NPN -->
+                <circle cx="105" cy="30" r="11" class="w"/>
+                <line x1="100" y1="23" x2="100" y2="37" class="w"/>
+                <line x1="100" y1="26" x2="112" y2="21" class="w"/>
+                <line x1="100" y1="34" x2="112" y2="40" class="w"/>
+                <polygon points="111,39 106,38.5 108,35" class="d"/>
+                <text x="122" y="33">T1 (NPN)</text>
+                <!-- Input uv -->
+                <text x="26" y="51" text-anchor="middle" class="hl">uv</text>
+                <line x1="36" y1="48" x2="76" y2="48" class="a"/>
+                <circle cx="76" cy="48" r="2" class="d"/>
+                <polyline points="76,48 76,30 100,30" class="w"/>
+                <polyline points="76,48 76,66 100,66" class="w"/>
+                <!-- Midpoint E1-E2 -->
+                <line x1="112" y1="40" x2="112" y2="56" class="w"/>
+                <circle cx="112" cy="48" r="2" class="d"/>
+                <!-- T2 PNP -->
+                <circle cx="105" cy="66" r="11" class="w"/>
+                <line x1="100" y1="59" x2="100" y2="73" class="w"/>
+                <line x1="100" y1="62" x2="112" y2="56" class="w"/>
+                <polygon points="101,61.5 106,61 104,57.5" class="d"/>
+                <line x1="100" y1="70" x2="112" y2="76" class="w"/>
+                <text x="122" y="70">T2 (PNP)</text>
+                <line x1="112" y1="76" x2="112" y2="86" class="w"/>
+                <!-- Coupling C + Load Rr -->
+                <line x1="112" y1="48" x2="176" y2="48" class="a"/>
+                <line x1="176" y1="41" x2="176" y2="55" class="w"/>
+                <line x1="181" y1="41" x2="181" y2="55" class="w"/>
+                <text x="178" y="37" text-anchor="middle">C</text>
+                <line x1="181" y1="48" x2="214" y2="48" class="a"/>
+                <line x1="214" y1="48" x2="214" y2="56" class="w"/>
+                <rect x="210" y="56" width="8" height="22" class="c"/>
+                <text x="223" y="70" class="hl">Rr</text>
+                <line x1="214" y1="78" x2="214" y2="86" class="w"/>
+                <!-- Ground rail -->
+                <line x1="104" y1="86" x2="222" y2="86" class="w"/>
+                <line x1="158" y1="89" x2="168" y2="89" class="w"/>
+                <line x1="161" y1="92" x2="165" y2="92" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">Mạch KĐCS đẩy-kéo OTL nguồn đơn (+E) — T1 đẩy nửa dương, T2 kéo nửa âm</div>
+            </div>
+          </div>
         `
       }
     ]
@@ -1322,6 +1545,55 @@ const LKDT_CHEATSHEET = {
           &nbsp;&nbsp;– <i>Colpitts (điện dung):</i> $C_{td}=\frac{C_1 C_2}{C_1+C_2}$, $K_{u\min}=C_2/C_1$.<br/>
           &nbsp;&nbsp;– <i>Hartley (điện cảm):</i> $L_{td}=L_1+L_2$, $K_{u\min}=L_1/L_2$.<br/>
           • <b>Thạch anh:</b> $Q$ cực lớn $\Rightarrow$ ổn định tần số rất cao.
+          <div class="a4-fig-row single">
+            <div class="a4-fig">
+              <svg viewBox="0 0 260 98" aria-label="Mạch dao động Cầu Wien">
+                <!-- Op-Amp -->
+                <polygon points="104,24 104,64 144,44" class="c"/>
+                <text x="108" y="39">−</text>
+                <text x="108" y="55">+</text>
+                <!-- Negative feedback Rf, R1 -->
+                <polyline points="104,35 84,35 84,12 162,12 162,44" class="w"/>
+                <rect x="114" y="8" width="22" height="8" class="c"/>
+                <text x="125" y="7" text-anchor="middle">Rf</text>
+                <circle cx="84" cy="35" r="2" class="d"/>
+                <polyline points="84,35 56,35 56,42" class="w"/>
+                <rect x="52" y="42" width="8" height="20" class="c"/>
+                <text x="48" y="55" text-anchor="end">R1</text>
+                <line x1="56" y1="62" x2="56" y2="88" class="w"/>
+                <!-- Output -->
+                <line x1="144" y1="44" x2="232" y2="44" class="w"/>
+                <circle cx="162" cy="44" r="2" class="d"/>
+                <circle cx="218" cy="44" r="2" class="d"/>
+                <text x="244" y="47" text-anchor="middle" class="hl">Ura</text>
+                <!-- Positive feedback: series R-C -->
+                <polyline points="218,44 218,74 188,74" class="a"/>
+                <rect x="166" y="70" width="22" height="8" class="c"/>
+                <text x="177" y="67" text-anchor="middle" class="hl">R</text>
+                <line x1="166" y1="74" x2="152" y2="74" class="a"/>
+                <line x1="152" y1="68" x2="152" y2="80" class="w"/>
+                <line x1="147" y1="68" x2="147" y2="80" class="w"/>
+                <text x="149" y="65" text-anchor="middle" class="hl">C</text>
+                <polyline points="147,74 90,74 90,53 104,53" class="a"/>
+                <circle cx="114" cy="74" r="2" class="d"/>
+                <circle cx="90" cy="74" r="2" class="d"/>
+                <!-- Parallel R || C to GND -->
+                <line x1="90" y1="74" x2="90" y2="78" class="w"/>
+                <rect x="86" y="78" width="8" height="10" class="c"/>
+                <text x="82" y="86" text-anchor="end">R</text>
+                <line x1="114" y1="74" x2="114" y2="80" class="w"/>
+                <line x1="108" y1="80" x2="120" y2="80" class="w"/>
+                <line x1="108" y1="84" x2="120" y2="84" class="w"/>
+                <text x="123" y="86">C</text>
+                <line x1="114" y1="84" x2="114" y2="88" class="w"/>
+                <!-- Ground rail -->
+                <line x1="48" y1="88" x2="126" y2="88" class="w"/>
+                <line x1="82" y1="91" x2="92" y2="91" class="w"/>
+                <line x1="85" y1="94" x2="89" y2="94" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">Dao động Cầu Wien — Hồi tiếp dương R-C nối tiếp &amp; R∥C (f0 = 1/2πRC, Rf ≥ 2R1)</div>
+            </div>
+          </div>
         `
       },
       {
@@ -1349,6 +1621,43 @@ const LKDT_CHEATSHEET = {
           • Với diode Si ($U_D=0{,}7\text{V}$): cầu trừ $2U_D$ vào $U_{2m}$; 2 diode trừ $1U_D$.<br/>
           • Dòng trung bình mỗi diode (cầu/2D): $I_{D\text{tb}} = I_0 / 2$.<br/>
           • <b>Lọc tụ $C$:</b> $U_0 \approx U_{2m} - \frac{I_0}{4fC}$ (cả chu kỳ); chọn $R_t C \gg T/2$.
+          <div class="a4-fig-row single">
+            <div class="a4-fig">
+              <svg viewBox="0 0 260 80" aria-label="Chỉnh lưu cầu 4 diode và lọc tụ C">
+                <!-- AC input U2 -->
+                <circle cx="24" cy="40" r="11" class="c"/>
+                <path d="M19,40 Q21.5,35 24,40 T29,40" class="w"/>
+                <text x="24" y="23" text-anchor="middle" class="hl">U2 (~)</text>
+                <polyline points="35,34 62,34 62,14 102,14" class="w"/>
+                <polyline points="35,46 62,46 62,66 102,66" class="w"/>
+                <!-- Bridge diamond -->
+                <polygon points="102,14 134,40 102,66 70,40" class="a"/>
+                <text x="102" y="43" text-anchor="middle" class="hl">Cầu 4D</text>
+                <circle cx="102" cy="14" r="2" class="d"/>
+                <circle cx="102" cy="66" r="2" class="d"/>
+                <circle cx="134" cy="40" r="2" class="d"/>
+                <circle cx="70" cy="40" r="2" class="d"/>
+                <!-- + output rail from right vertex, - rail from left vertex -->
+                <polyline points="134,40 154,40 154,18 228,18" class="w"/>
+                <polyline points="70,40 54,40 54,74 228,74" class="w"/>
+                <!-- Filter capacitor C -->
+                <line x1="176" y1="18" x2="176" y2="42" class="w"/>
+                <line x1="168" y1="42" x2="184" y2="42" class="w"/>
+                <line x1="168" y1="47" x2="184" y2="47" class="w"/>
+                <line x1="176" y1="47" x2="176" y2="74" class="w"/>
+                <text x="187" y="48">C</text>
+                <!-- Load Rt -->
+                <line x1="214" y1="18" x2="214" y2="32" class="w"/>
+                <rect x="210" y="32" width="8" height="24" class="c"/>
+                <line x1="214" y1="56" x2="214" y2="74" class="w"/>
+                <text x="223" y="47" class="hl">Rt</text>
+                <text x="236" y="21" class="hl">+</text>
+                <text x="242" y="48" class="hl">U0</text>
+                <text x="236" y="76">−</text>
+              </svg>
+              <div class="a4-fig-cap">Chỉnh lưu cầu 4 Diode + Tụ lọc C (trừ 2·UD, tần số gợn 2f)</div>
+            </div>
+          </div>
         `
       },
       {
@@ -1362,6 +1671,58 @@ const LKDT_CHEATSHEET = {
           &nbsp;&nbsp;– Có tải $R_t$: $I_E = I_{RE} + I_{Rt} = \dfrac{U_2}{R_E} + \dfrac{U_2}{R_t}$.<br/>
           &nbsp;&nbsp;– $I_B = \dfrac{I_E}{\beta + 1} \Rightarrow \mathbf{I_z = I_{R1} - I_B}$.<br/>
           • <b>Nguồn chuyển mạch:</b> BJT/MOSFET đóng-ngắt cao tần $\Rightarrow \eta = 80\div 95\%$, gọn nhẹ.
+          <div class="a4-fig-row single">
+            <div class="a4-fig">
+              <svg viewBox="0 0 260 92" aria-label="Mạch ổn áp nối tiếp BJT và Diode Zener">
+                <!-- Input U1 -->
+                <text x="16" y="21" text-anchor="middle" class="hl">+U1</text>
+                <line x1="28" y1="18" x2="108" y2="18" class="w"/>
+                <circle cx="56" cy="18" r="2" class="d"/>
+                <!-- R1 + Zener branch -->
+                <line x1="56" y1="18" x2="56" y2="23" class="w"/>
+                <rect x="52" y="23" width="8" height="19" class="c"/>
+                <text x="48" y="36" text-anchor="end">R1</text>
+                <line x1="56" y1="42" x2="56" y2="57" class="w"/>
+                <circle cx="56" cy="49" r="2" class="d"/>
+                <!-- Zener symbol pointing UP (reverse biased) -->
+                <polygon points="50,69 62,69 56,57" class="c"/>
+                <polyline points="49,59 51,57 61,57 63,55" class="a"/>
+                <text x="45" y="68" text-anchor="end" class="hl">Dz</text>
+                <text x="66" y="68">Uz</text>
+                <line x1="56" y1="69" x2="56" y2="82" class="w"/>
+                <!-- Base connection to BJT (horizontal pass transistor) -->
+                <polyline points="56,49 124,49 124,33" class="a"/>
+                <text x="90" y="45" text-anchor="middle" class="hl">IB</text>
+                <!-- Pass BJT NPN horizontal -->
+                <circle cx="124" cy="24" r="12" class="w"/>
+                <line x1="115" y1="31" x2="133" y2="31" class="w"/>
+                <line x1="119" y1="31" x2="108" y2="18" class="w"/>
+                <line x1="129" y1="31" x2="140" y2="18" class="w"/>
+                <polygon points="139,19 133,21 136,24.5" class="d"/>
+                <text x="124" y="10" text-anchor="middle">T (NPN)</text>
+                <!-- Output U2 rail -->
+                <line x1="140" y1="18" x2="226" y2="18" class="w"/>
+                <text x="242" y="21" text-anchor="middle" class="hl">+U2</text>
+                <!-- RE -->
+                <circle cx="176" cy="18" r="2" class="d"/>
+                <line x1="176" y1="18" x2="176" y2="38" class="w"/>
+                <rect x="172" y="38" width="8" height="22" class="c"/>
+                <text x="168" y="53" text-anchor="end">RE</text>
+                <line x1="176" y1="60" x2="176" y2="82" class="w"/>
+                <!-- Rt -->
+                <circle cx="212" cy="18" r="2" class="d"/>
+                <line x1="212" y1="18" x2="212" y2="38" class="w"/>
+                <rect x="208" y="38" width="8" height="22" class="c"/>
+                <text x="221" y="53" class="hl">Rt</text>
+                <line x1="212" y1="60" x2="212" y2="82" class="w"/>
+                <!-- GND rail -->
+                <line x1="48" y1="82" x2="222" y2="82" class="w"/>
+                <line x1="130" y1="85" x2="140" y2="85" class="w"/>
+                <line x1="133" y1="88" x2="137" y2="88" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">Ổn áp nối tiếp BJT + Zener — U2 = Uz − UBE, Iz = IR1 − IB</div>
+            </div>
+          </div>
         `
       }
     ]
