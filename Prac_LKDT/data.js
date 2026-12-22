@@ -1258,7 +1258,7 @@ const LKDT_CHEATSHEET = {
           • <i>DC:</i> Tụ <b>hở mạch</b>. <b>Hồi tiếp góp ($R_B=R_1+R_2$):</b> $I_B = \dfrac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}$; $V_C=V_{CC}-I_E R_C$.<br/>
           • <b>Phân áp 4R:</b> $V_{th}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\frac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$, $V_{CE}=V_{CC}-I_C R_C-I_E R_E$.<br/>
           • <b>Ổn định nhiệt:</b> $S=\frac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$ ($S$ nhỏ $\Rightarrow$ ổn định). <b>AC:</b> $r_e=\frac{26\text{mV}}{I_E}$, $r_\pi=\beta r_e$.<br/>
-          • <b>CE có $C_E$:</b> $A_v=-\frac{R_C\parallel R_L}{r_e}$ ($R_L=Z_{\text{in,sau}}$; lưu ý $A\parallel B=\frac{AB}{A+B}$), $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $Z_{\text{out}}=R_C$. <b>Không $C_E$:</b> $A_v\approx-\frac{R_C\parallel R_L}{r_e+R_E}$, $Z_{\text{in}}=R_{th}\parallel\beta(r_e+R_E)$.<br/>
+          • <b>CE có $C_E$:</b> $A_v=-\frac{R_C\parallel R_L}{r_e}$ ($R_L=Z_{\text{in,sau}}$; $A\parallel B=\frac{AB}{A+B}$), $Z_{\text{in}}=R_{th}\parallel r_\pi=\frac{R_{th}r_\pi}{R_{th}+r_\pi}$, $Z_{\text{out}}=R_C$. <b>Không $C_E$:</b> $A_v\approx-\frac{R_C\parallel R_L}{r_e+R_E}$, $Z_{\text{in}}=R_{th}\parallel\beta(r_e+R_E)$.<br/>
           • <b>CB:</b> $A_v=+\frac{R_C\parallel R_L}{r_e}$, $Z_{\text{in}}=R_E\parallel r_e$. <b>Cascode:</b> $A_v\approx-\frac{R_C}{r_e}$, $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$, $Z_{\text{out}}=R_C$.
           <div class="a4-fig-row">
             <div class="a4-fig">

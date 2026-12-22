@@ -157,10 +157,10 @@ const LKDT_CHEATSHEET_2 = {
           <b>B5 (Ý e — Tính TỪ PHẢI SANG TRÁI để lấy $Z_{\text{in2}}$ làm tải tầng 1!):</b><br/>
           &nbsp;&nbsp;(1) <i>Tham số nội:</i> JFET: $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$; BJT: $r_e=\frac{26\text{mV}}{I_E}$, $r_\pi=\beta r_e$.<br/>
           &nbsp;&nbsp;(2) <i>Tầng 2 ($Z_{\text{in2}}, A_{v2}, Z_{\text{out}}$):</i><br/>
-          &nbsp;&nbsp;&nbsp;– BJT (CE có $C_E$): $Z_{\text{in2}}=R_{th2}\parallel\beta r_{e2}$; $A_{v2}=-\frac{R_{C2}}{r_{e2}}$; $Z_{\text{out}}=R_{C2}$.<br/>
+          &nbsp;&nbsp;&nbsp;– BJT (CE có $C_E$): $Z_{\text{in2}}=R_{th2}\parallel r_\pi=\dfrac{R_{th2}\cdot r_\pi}{R_{th2}+r_\pi}$ ($r_\pi=\beta r_{e2}$); $A_{v2}=-\frac{R_{C2}}{r_{e2}}$; $Z_{\text{out}}=R_{C2}$.<br/>
           &nbsp;&nbsp;&nbsp;– JFET (CS có $C_S$): $Z_{\text{in2}}=R_{G2}$; $A_{v2}=-g_{m2}R_{D2}$; $Z_{\text{out}}=R_{D2}$.<br/>
           &nbsp;&nbsp;(3) <i>Tầng 1 (tải $R_{L1}=R_{D1\text{ (hoặc }C1)}\parallel Z_{\text{in2}}=\dfrac{R\cdot Z_{\text{in2}}}{R+Z_{\text{in2}}}$):</i><br/>
-          &nbsp;&nbsp;&nbsp;– Tầng 1 JFET: $A_{v1}=-g_{m1}R_{L1}$; $Z_{\text{in}}=R_{G1}$. (BJT: $A_{v1}=-\frac{R_{L1}}{r_{e1}}$; $Z_{\text{in}}=R_{th1}\parallel\beta r_{e1}$).<br/>
+          &nbsp;&nbsp;&nbsp;– Tầng 1 JFET: $A_{v1}=-g_{m1}R_{L1}$; $Z_{\text{in}}=R_{G1}$. (BJT: $A_{v1}=-\frac{R_{L1}}{r_{e1}}$; $Z_{\text{in}}=R_{th1}\parallel r_{\pi 1}$).<br/>
           &nbsp;&nbsp;(4) <i>Toàn mạch:</i> $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; $\mathbf{V_o=A_v\cdot V_i}$; $\text{dB}=20\log|A_v|$.<br/>
           &nbsp;&nbsp;(5) <i>Riêng Cascode:</i> $A_{v1}=-1$, $A_{v2}=+\frac{R_C}{r_{e2}}\Rightarrow A_v=-\frac{R_C}{r_e}$; $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$; $Z_{\text{out}}=R_C$.
           <div class="a4-fig-row single">
