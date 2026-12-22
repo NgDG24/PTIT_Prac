@@ -631,7 +631,22 @@ function recalcExamScore(examId) {
 }
 
 /* ==================== TỜ A4 CÔNG THỨC (2 MẶT) ==================== */
+let activeCheatsheetMode = "cs2"; // 'cs1' (Tổng hợp 7 chương) | 'cs2' (Thứ tự giải Đề GV D25VT02)
+
+function setCheatsheetMode(mode) {
+  activeCheatsheetMode = mode;
+  const root = document.getElementById("appView");
+  if (root) {
+    renderCheatsheetView(root);
+    renderMath(root);
+  }
+}
+
 function renderCheatsheetView(root) {
+  const sheetData = (activeCheatsheetMode === "cs2" && typeof LKDT_CHEATSHEET_2 !== "undefined")
+    ? LKDT_CHEATSHEET_2
+    : LKDT_CHEATSHEET;
+
   const renderBlock = b => `
     <div class="a4-block">
       <div class="a4-block-head">
@@ -648,31 +663,36 @@ function renderCheatsheetView(root) {
   root.innerHTML = `
     <div class="page-header no-print">
       <div>
-        <h2>Tờ A4 Công thức &amp; Lý thuyết trọng tâm (1 tờ · 2 mặt)</h2>
-        <p>Đã căn chỉnh vừa khít đúng 2 mặt giấy A4 dọc — dùng để ôn nhanh hoặc chép tay trước kỳ thi.</p>
+        <h2>Tờ A4 Công thức &amp; Quy trình giải (1 tờ · 2 mặt)</h2>
+        <p>Chọn giữa <strong>Cheatsheet 1</strong> (tổng hợp 7 chương) hoặc <strong>Cheatsheet 2</strong> (thứ tự giải từng bước 100% Đề GV D25VT02 kèm sơ đồ) — mỗi bản đều căn chỉnh vừa khít đúng 2 mặt A4.</p>
       </div>
-      <button class="btn btn-primary" onclick="window.print()">🖨️ In bản nháp 2 mặt A4</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ In bản đang xem (2 mặt A4)</button>
+    </div>
+
+    <div class="filter-bar no-print" style="margin-bottom:14px">
+      <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (10 hình)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV D25VT02 (8 hình)</button>
     </div>
 
     <div class="a4-sheet">
       <div class="a4-sheet-header">
-        <strong>${LKDT_CHEATSHEET.side1.title}</strong>
+        <strong>${sheetData.side1.title}</strong>
         <span class="badge badge-teal">Mặt 1 / 2</span>
       </div>
       <div class="a4-columns">
-        <div>${LKDT_CHEATSHEET.side1.col1.map(renderBlock).join("")}</div>
-        <div>${LKDT_CHEATSHEET.side1.col2.map(renderBlock).join("")}</div>
+        <div>${sheetData.side1.col1.map(renderBlock).join("")}</div>
+        <div>${sheetData.side1.col2.map(renderBlock).join("")}</div>
       </div>
     </div>
 
     <div class="a4-sheet">
       <div class="a4-sheet-header">
-        <strong>${LKDT_CHEATSHEET.side2.title}</strong>
+        <strong>${sheetData.side2.title}</strong>
         <span class="badge badge-amber">Mặt 2 / 2</span>
       </div>
       <div class="a4-columns">
-        <div>${LKDT_CHEATSHEET.side2.col1.map(renderBlock).join("")}</div>
-        <div>${LKDT_CHEATSHEET.side2.col2.map(renderBlock).join("")}</div>
+        <div>${sheetData.side2.col1.map(renderBlock).join("")}</div>
+        <div>${sheetData.side2.col2.map(renderBlock).join("")}</div>
       </div>
     </div>
   `;
