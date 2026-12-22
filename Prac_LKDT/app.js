@@ -118,6 +118,7 @@ function renderCurrentView() {
 
   switch (currentView) {
     case "dashboard": renderDashboard(root); break;
+    case "gv": if (typeof renderGvReviewView === "function") renderGvReviewView(root); break;
     case "roadmap": renderRoadmap(root); break;
     case "bridge": if (typeof renderBridgeView === "function") renderBridgeView(root); break;
     case "d1": case "d2": case "d3": case "d4": case "d5": case "d6":
