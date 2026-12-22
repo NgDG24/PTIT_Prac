@@ -1332,7 +1332,7 @@ const LKDT_CHEATSHEET = {
           • <b>Phân áp:</b> $V_G=V_{DD}\frac{R_2}{R_1+R_2}$, $V_{GS}=V_G-I_D R_S$. <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS}=-I_D R_S$.<br/>
           • <b>Chọn nghiệm:</b> $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$; $V_{DS}=V_{DD}-I_D(R_D+R_S)$.<br/>
           • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $Z_{\text{out}}=R_D$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$ với $R_D\parallel Z_{\text{in,sau}}=\dfrac{R_D\cdot Z_{\text{in,sau}}}{R_D+Z_{\text{in,sau}}}$ (tầng cuối hở tải: $=R_D$).<br/>
-          • <b>CS không $C_S$:</b> $A_v=\frac{-g_m R_D}{1+g_m R_S}$. <b>CD:</b> $A_v\approx 1, Z_{\text{out}}\approx\frac{1}{g_m}$. <b>2 tầng:</b> $A_v=A_{v1}A_{v2}$; $\text{dB}=20\log|A_v|$.
+          • <b>CS không $C_S$:</b> $A_v=\frac{-g_m R_D}{1+g_m R_S}$. <b>CD:</b> $A_v\approx 1, Z_{\text{out}}\approx\frac{1}{g_m}$. <b>2 tầng:</b> $A_v=A_{v1}A_{v2}$; $V_o=A_v V_i$; $\text{dB}=20\log|A_v|$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 110" aria-label="JFET phân áp">
