@@ -1244,24 +1244,21 @@ const LKDT_CHEATSHEET = {
     title: "MẶT 1 – Chương 1, 2 & 3 (Linh kiện, Phân cực BJT/FET, Op-Amp)",
     col1: [
       {
-        id: "la1", title: "1. Linh kiện thụ động & Bán dẫn (Ch.1–2)",
+        id: "la1", title: "1. Linh kiện thụ động, Mã màu & Bán dẫn (Ch.1–2)",
         html: R`
-          • <b>Tụ $C$:</b> $X_C=\frac{1}{\omega C}$ (chặn DC, qua AC). <b>Cuộn $L$:</b> $X_L=\omega L$ (qua DC, cản AC cao tần).<br/>
-          • <b>Biến áp:</b> $n=\frac{W_1}{W_2}=\frac{U_1}{U_2}=\frac{I_2}{I_1}$, $Z_1=n^2 Z_2$.<br/>
-          • <b>Diode:</b> Si $U_\gamma\approx 0{,}7\text{V}$, Ge $\approx 0{,}3\text{V}$. <b>Zener:</b> làm việc vùng đánh thủng ngược, giữ $U_z$ ổn định.<br/>
-          • <b>BJT:</b> $I_C=\beta I_B$, $I_E=(\beta+1)I_B$. Khuếch đại: BE thuận, BC ngược; Bão hòa: $V_{CE\text{sat}}\approx 0{,}2\text{V}$.<br/>
-          • <b>3 kiểu mắc BJT:</b> <b>EC</b> ($K_u, K_i$ lớn, đảo pha); <b>BC</b> ($R_v$ nhỏ, tần cao); <b>CC</b> ($K_u\approx 1, R_v$ lớn, $R_{ra}$ nhỏ).
+          • <b>Tụ $C$:</b> $X_C=\frac{1}{\omega C}$ (chặn DC, qua AC). <b>Cuộn $L$:</b> $X_L=\omega L$. <b>Biến áp:</b> $n=\frac{W_1}{W_2}=\frac{U_1}{U_2}=\frac{I_2}{I_1}$, $Z_1=n^2 Z_2$.<br/>
+          • <b>Mã màu 4 vạch:</b> Đen(0) Nâu(1) Đỏ(2) Cam(3) Vàng(4) Lục(5) Lam(6) Tím(7) Xám(8) Trắng(9). V1–V2: 2 số, V3: $\times 10^n$, V4: Vàng kim $\pm 5\%$, Bạc $\pm 10\%$.<br/>
+          • <b>Diode:</b> Si $0{,}7\text{V}$, Ge $0{,}3\text{V}$. <b>Zener:</b> đánh thủng ngược giữ $U_z$. <b>BJT:</b> $I_C=\beta I_B, I_E=(\beta+1)I_B$; bão hòa $V_{CE\text{sat}}\approx 0{,}2\text{V}$.<br/>
+          • <b>3 kiểu mắc:</b> <b>EC</b> ($K_u, K_i$ lớn, đảo pha); <b>BC</b> ($R_v$ nhỏ, tần cao); <b>CC</b> ($K_u\approx 1, R_v$ lớn).
         `
       },
       {
-        id: "la2", title: "2. Phân cực DC cho BJT (Dạng 1)",
+        id: "la2", title: "2. Phân cực DC & Tín hiệu nhỏ AC — BJT / Cascode (Dạng 1)",
         html: R`
-          • <i>Chế độ DC:</i> Mọi tụ điện đều <b>hở mạch</b>.<br/>
-          • <b>Hồi tiếp cực góp (có $R_E$, $R_B=R_1+R_2$):</b><br/>
-          &nbsp;&nbsp;$I_B = \dfrac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}$; $I_E=(\beta+1)I_B$; $V_C=V_{CC}-I_E R_C$.<br/>
-          • <b>Phân áp 4 điện trở (Thevenin):</b><br/>
-          &nbsp;&nbsp;$V_{th}=V_{CC}\dfrac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\dfrac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$.<br/>
-          &nbsp;&nbsp;$V_{CE} = V_{CC} - I_C R_C - I_E R_E$ (kiểm tra $V_{CE} > 0{,}2\text{V}$).
+          • <i>DC:</i> Tụ <b>hở mạch</b>. <b>Hồi tiếp góp ($R_B=R_1+R_2$):</b> $I_B = \dfrac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}$; $V_C=V_{CC}-I_E R_C$.<br/>
+          • <b>Phân áp 4R:</b> $V_{th}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\frac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$, $V_{CE}=V_{CC}-I_C R_C-I_E R_E$.<br/>
+          • <b>Ổn định nhiệt $S$:</b> $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.<br/>
+          • <b>AC (CE có $C_E$):</b> $r_e=\frac{26\text{mV}}{I_E}$, $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $A_v=-\frac{R_C\parallel Z_{\text{in,sau}}}{r_e}$, $Z_{\text{out}}=R_C$. <b>Cascode (CE–CB):</b> $A_{v1}=-1, A_{v2}=+\frac{R_C}{r_{e2}} \Rightarrow A_v=-\frac{R_C}{r_e}$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 112" aria-label="BJT hồi tiếp cực góp">
@@ -1328,15 +1325,12 @@ const LKDT_CHEATSHEET = {
         `
       },
       {
-        id: "la3", title: "3. Phân cực DC cho JFET / MOSFET (Dạng 2)",
+        id: "la3", title: "3. Phân cực DC & AC tín hiệu nhỏ — JFET / MOS (Dạng 2)",
         html: R`
-          • <b>Đặc trưng:</b> $I_G \approx 0$ (trở kháng vào cực lớn).<br/>
-          • <b>Shockley (JFET / D-MOS):</b> $I_D = I_{DSS}\left(1-\dfrac{V_{GS}}{V_P}\right)^2$.<br/>
-          • <b>E-MOSFET:</b> $I_D = k(V_{GS}-V_{GS(\text{th})})^2$ ($V_{GS} > V_{GS(\text{th})}$).<br/>
-          • <b>Phân áp:</b> $V_G = V_{DD}\dfrac{R_2}{R_1+R_2}$; $V_{GS} = V_G - I_D R_S$.<br/>
-          • <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS} = -I_D R_S$.<br/>
-          • <b>Chọn nghiệm:</b> Bắt buộc $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$.<br/>
-          • <b>Vòng ra:</b> $V_{DS} = V_{DD} - I_D(R_D + R_S)$ (bão hòa: $V_{DS} > V_{GS}-V_P$).
+          • <b>Đặc trưng:</b> $I_G \approx 0$. <b>Shockley:</b> $I_D = I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$. <b>E-MOS:</b> $I_D=k(V_{GS}-V_{th})^2$.<br/>
+          • <b>Phân áp:</b> $V_G=V_{DD}\frac{R_2}{R_1+R_2}$, $V_{GS}=V_G-I_D R_S$. <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS}=-I_D R_S$.<br/>
+          • <b>Chọn nghiệm:</b> $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$; $V_{DS}=V_{DD}-I_D(R_D+R_S)$.<br/>
+          • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$, $Z_{\text{out}}=R_D$. <b>2 tầng:</b> $A_v=A_{v1}A_{v2}$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 110" aria-label="JFET phân áp">
@@ -1417,7 +1411,7 @@ const LKDT_CHEATSHEET = {
             <tr><td>Trừ cân bằng ($R_2/R_1=R_4/R_3$)</td><td>$U_{ra} = \dfrac{R_2}{R_1}(U_2 - U_1)$</td></tr>
             <tr><td>Tích phân / Vi phân</td><td>$-\frac{1}{RC}\int U_v dt$ &nbsp;/&nbsp; $-RC\frac{dU_v}{dt}$</td></tr>
           </table>
-          • <i>Mẹo nhiều tầng:</i> Tính độc lập từng tầng từ trái sang phải; điện trở nối tiếp cửa $(+)$ không gây sụt áp vì $I_+ = 0$.
+          • <i>Nhiều tầng:</i> Tính từ trái sang phải; $R$ nối tiếp cửa $(+)$ không sụt áp ($I_+=0$). <b>Chú ý:</b> nếu $R_3$ nối tiếp $R_4$ vào cửa $(-)$ (đất ảo $0\text{V}$) thì $R_3, R_4$ tạo cầu phân áp $U_{+}=U_1\frac{R_4}{R_3+R_4}$!
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 160 88" aria-label="Op-Amp khuếch đại đảo">
@@ -1536,14 +1530,11 @@ const LKDT_CHEATSHEET = {
       {
         id: "la6", title: "6. Mạch tạo dao động điều hòa (Ch.4 — Dạng 5)",
         html: R`
-          • <b>Điều kiện Barkhausen:</b> $|K\beta| \ge 1$ và $\varphi_K + \varphi_\beta = 2n\pi$ (hồi tiếp dương).<br/>
-          • <b>Cầu Wien (RC — âm tần):</b><br/>
-          &nbsp;&nbsp;– $f_0 = \dfrac{1}{2\pi RC}$ (chọn $C$ cỡ $1\text{nF}\div 100\text{nF}$ để $R$ cỡ $1\div 100\text{k}\Omega$).<br/>
-          &nbsp;&nbsp;– Tại $f_0$: $\beta = \frac{1}{3}, \varphi_\beta=0 \Rightarrow K_u = 1+\dfrac{R_f}{R_1} \ge 3 \Leftrightarrow R_f \ge 2R_1$.<br/>
-          • <b>Dịch pha RC (3 mắt):</b> $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$, $K_u \ge 29$ (KĐ đảo).<br/>
-          • <b>3 điểm LC:</b> $f_0 = \dfrac{1}{2\pi\sqrt{L_{td}C_{td}}}$.<br/>
-          &nbsp;&nbsp;– <i>Colpitts (điện dung):</i> $C_{td}=\frac{C_1 C_2}{C_1+C_2}$, $K_{u\min}=C_2/C_1$.<br/>
-          &nbsp;&nbsp;– <i>Hartley (điện cảm):</i> $L_{td}=L_1+L_2$, $K_{u\min}=L_1/L_2$.<br/>
+          • <b>Barkhausen:</b> $|K\beta| \ge 1$ và $\varphi_K + \varphi_\beta = 2n\pi$ (hồi tiếp dương).<br/>
+          • <b>Cầu Wien (RC):</b> $f_0 = \frac{1}{2\pi RC} \Rightarrow C=\frac{1}{2\pi f_0 R}$; &nbsp; $K_u = 1+\frac{R_N}{R_1} \ge 3 \Leftrightarrow R_N \ge 2R_1$.<br/>
+          &nbsp;&nbsp;– <i>Diode $D_1, D_2$ song song ngược với $R_N$:</i> tự giảm $K_u \to 3$ khi biên độ lớn $\Rightarrow$ <b>ổn định biên độ &amp; giảm méo sin</b>.<br/>
+          • <b>Di pha RC (3 khâu):</b> $f_0 = \frac{1}{2\pi RC\sqrt{6}}$; $|K_u| \ge 29$. <b>Dùng FET:</b> $g_m(R_D\parallel r_{ds}) \ge 29$.<br/>
+          • <b>3 điểm LC:</b> $f_0 = \frac{1}{2\pi\sqrt{L_{td}C_{td}}} \Rightarrow C=\frac{1}{(2\pi f_0)^2 L_{td}}$. <i>Colpitts:</i> $C_{td}=\frac{C_1C_2}{C_1+C_2}$; <i>Hartley:</i> $L_{td}=L_1+L_2$.<br/>
           • <b>Thạch anh:</b> $Q$ cực lớn $\Rightarrow$ ổn định tần số rất cao.
           <div class="a4-fig-row single">
             <div class="a4-fig">
@@ -1597,14 +1588,14 @@ const LKDT_CHEATSHEET = {
         `
       },
       {
-        id: "la7", title: "7. Biến đổi tần số & ADC / DAC (Ch.5–6)",
+        id: "la7", title: "7. Biến đổi tần số & Chuyển đổi DAC / ADC (Ch.5–6)",
         html: R`
-          • <b>AM:</b> $u_{AM}=U_0(1+m\cos\Omega t)\cos\omega_0 t$ ($m\le 1$); $BW_{AM}=2F_{\max}$; tách sóng bằng diode + lọc $RC$.<br/>
-          • <b>FM / PM:</b> biên độ không đổi, chống nhiễu tốt, $BW_{FM}\approx 2(\Delta f + F_{\max})$.<br/>
-          • <b>Trộn tần:</b> $f_{tr} = |f_{nd} - f_{TH}|$ (dùng phần tử phi tuyến).<br/>
-          • <b>3 bước A/D:</b> Lấy mẫu ($f_s \ge 2f_{\max}$) $\to$ Lượng tử hóa ($q = \frac{U_{\text{ref}}}{2^n}$, sai số $\pm q/2$) $\to$ Mã hóa.<br/>
-          • <b>ADC:</b> <i>Flash</i> (nhanh nhất, $2^n-1$ bộ so sánh); <i>SAR</i> ($n$ nhịp, cân bằng); <i>2 sườn</i> (chống nhiễu tốt).<br/>
-          • <b>DAC:</b> Trọng số nhị phân ($R, 2R, 4R\dots$) và <b>Thang $R-2R$</b> (chỉ cần 2 trị số, chính xác cao).
+          • <b>AM/FM/Trộn tần:</b> $BW_{AM}=2F_{\max}$; $BW_{FM}\approx 2(\Delta f+F_{\max})$; $f_{tr}=|f_{nd}-f_{TH}|$.<br/>
+          • <b>DAC trọng số ($R, 2R, 4R, 8R$):</b> $U_A = -U_{ch}\frac{R_N}{2^{N-1}R}\cdot D_{10}$; $|1\,U_{\text{LSB}}|=U_{ch}\frac{R_N}{2^{N-1}R}$; $U_{FS}=(2^N-1)U_{\text{LSB}}$.<br/>
+          • <b>DAC 8-bit IC DA806 ($R_N=R_{14}$):</b> $1\,U_{\text{LSB}}=\frac{U_{\text{REF}}}{2^8}$; $U_{FS}=\frac{255}{256}U_{\text{REF}}$.<br/>
+          • <b>AD tiệm cận / đếm xung ($N$ bit):</b> $\Delta U=\frac{U_{A\max}}{2^N-1}$; bộ đếm dừng khi $U_M \ge U_A$.<br/>
+          • <b>Lấy mẫu &amp; độ rộng bit:</b> $f_{s\min}=2f_{\max}$; lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$; độ rộng 1 bit $T_b=\frac{T_s}{N}$.<br/>
+          • <b>Kiến trúc:</b> ADC <i>Flash</i> ($2^n-1$ so sánh, nhanh nhất), <i>SAR</i> ($n$ nhịp), <i>2 sườn</i>; DAC thang <b>$R-2R$</b>.
         `
       }
     ],
