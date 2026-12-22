@@ -458,6 +458,7 @@ function renderGvReviewView(root) {
       ${filtered.map(p => {
         const isOpen = !!gvOpenSolutions[p.id];
         const isDone = !!gvDoneMap[p.id];
+        const hasImg = p.id !== "gv_4_4";
         return `
           <div class="card" style="margin-bottom:0;${isDone ? "border-left:4px solid var(--success)" : ""}">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
@@ -471,6 +472,12 @@ function renderGvReviewView(root) {
               </label>
             </div>
             <h3 style="margin:4px 0 8px;font-size:15.5px">${p.title}</h3>
+            ${hasImg ? `
+              <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;margin-bottom:10px">
+                <img src="img/${p.id}.jpg" alt="${p.badge}" loading="lazy" onclick="openGvZoom('img/${p.id}.jpg', '${p.badge}')" style="max-width:100%;max-height:300px;height:auto;cursor:zoom-in;border-radius:4px;display:block;margin:0 auto" />
+                <div style="font-size:11.5px;color:#64748b;margin-top:4px">🔍 Bấm vào hình để phóng to xem rõ trị số linh kiện</div>
+              </div>
+            ` : ""}
             <div style="font-size:13.5px;background:var(--surface-alt);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:10px">
               ${p.promptHtml}
             </div>
@@ -487,4 +494,27 @@ function renderGvReviewView(root) {
       }).join("")}
     </div>
   `;
+}
+
+function openGvZoom(src, title) {
+  let modal = document.getElementById("gvZoomModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "gvZoomModal";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;";
+    modal.onclick = () => { modal.style.display = "none"; };
+    modal.innerHTML = `
+      <div style="background:#fff;border-radius:12px;padding:14px;max-width:95vw;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px">
+          <strong id="gvZoomTitle" style="color:#0f172a;font-size:14px"></strong>
+          <button onclick="document.getElementById('gvZoomModal').style.display='none'" style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600">✕ Đóng</button>
+        </div>
+        <img id="gvZoomImg" src="" alt="" style="max-width:100%;max-height:80vh;height:auto;display:block;margin:0 auto" />
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  document.getElementById("gvZoomTitle").textContent = title;
+  document.getElementById("gvZoomImg").src = src;
+  modal.style.display = "flex";
 }
