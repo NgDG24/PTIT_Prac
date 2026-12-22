@@ -1258,7 +1258,7 @@ const LKDT_CHEATSHEET = {
           • <i>DC:</i> Tụ <b>hở mạch</b>. <b>Hồi tiếp góp ($R_B=R_1+R_2$):</b> $I_B = \dfrac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}$; $V_C=V_{CC}-I_E R_C$.<br/>
           • <b>Phân áp 4R:</b> $V_{th}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\frac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$, $V_{CE}=V_{CC}-I_C R_C-I_E R_E$.<br/>
           • <b>Ổn định nhiệt:</b> $S=\frac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$ ($S$ nhỏ $\Rightarrow$ ổn định). <b>AC:</b> $r_e=\frac{26\text{mV}}{I_E}$, $r_\pi=\beta r_e$.<br/>
-          • <b>CE có $C_E$:</b> $A_v=-\frac{R_C\parallel R_L}{r_e}$, $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $Z_{\text{out}}=R_C$. <b>Không $C_E$:</b> $A_v\approx-\frac{R_C\parallel R_L}{r_e+R_E}$, $Z_{\text{in}}=R_{th}\parallel\beta(r_e+R_E)$.<br/>
+          • <b>CE có $C_E$:</b> $A_v=-\frac{R_C\parallel R_L}{r_e}$ ($R_L=Z_{\text{in,sau}}$; lưu ý $A\parallel B=\frac{AB}{A+B}$), $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $Z_{\text{out}}=R_C$. <b>Không $C_E$:</b> $A_v\approx-\frac{R_C\parallel R_L}{r_e+R_E}$, $Z_{\text{in}}=R_{th}\parallel\beta(r_e+R_E)$.<br/>
           • <b>CB:</b> $A_v=+\frac{R_C\parallel R_L}{r_e}$, $Z_{\text{in}}=R_E\parallel r_e$. <b>Cascode:</b> $A_v\approx-\frac{R_C}{r_e}$, $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$, $Z_{\text{out}}=R_C$.
           <div class="a4-fig-row">
             <div class="a4-fig">
@@ -1331,8 +1331,8 @@ const LKDT_CHEATSHEET = {
           • <b>Đặc trưng:</b> $I_G \approx 0$. <b>Shockley:</b> $I_D = I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$. <b>E-MOS:</b> $I_D=k(V_{GS}-V_{th})^2$.<br/>
           • <b>Phân áp:</b> $V_G=V_{DD}\frac{R_2}{R_1+R_2}$, $V_{GS}=V_G-I_D R_S$. <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS}=-I_D R_S$.<br/>
           • <b>Chọn nghiệm:</b> $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$; $V_{DS}=V_{DD}-I_D(R_D+R_S)$.<br/>
-          • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$, $Z_{\text{out}}=R_D$.<br/>
-          • <b>CS không $C_S$:</b> $A_v=\frac{-g_m R_D}{1+g_m R_S}$. <b>CD:</b> $A_v\approx 1, Z_{\text{out}}\approx\frac{1}{g_m}$. <b>Nhiều tầng:</b> $A_v=A_{v1}A_{v2}$; $\text{dB}=20\log|A_v|$.
+          • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $Z_{\text{out}}=R_D$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$ với $R_D\parallel Z_{\text{in,sau}}=\dfrac{R_D\cdot Z_{\text{in,sau}}}{R_D+Z_{\text{in,sau}}}$ (tầng cuối hở tải: $=R_D$).<br/>
+          • <b>CS không $C_S$:</b> $A_v=\frac{-g_m R_D}{1+g_m R_S}$. <b>CD:</b> $A_v\approx 1, Z_{\text{out}}\approx\frac{1}{g_m}$. <b>2 tầng:</b> $A_v=A_{v1}A_{v2}$; $\text{dB}=20\log|A_v|$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 110" aria-label="JFET phân áp">
