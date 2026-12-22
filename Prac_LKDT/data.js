@@ -1247,8 +1247,8 @@ const LKDT_CHEATSHEET = {
         id: "la1", title: "1. Linh kiện thụ động, Mã màu & Bán dẫn (Ch.1–2)",
         html: R`
           • <b>Tụ $C$:</b> $X_C=\frac{1}{\omega C}$ (chặn DC, qua AC). <b>Cuộn $L$:</b> $X_L=\omega L$. <b>Biến áp:</b> $n=\frac{W_1}{W_2}=\frac{U_1}{U_2}=\frac{I_2}{I_1}$, $Z_1=n^2 Z_2$.<br/>
-          • <b>Mã màu 4 vạch:</b> Đen(0) Nâu(1) Đỏ(2) Cam(3) Vàng(4) Lục(5) Lam(6) Tím(7) Xám(8) Trắng(9). V1–V2: 2 số, V3: $\times 10^n$, V4: Vàng kim $\pm 5\%$, Bạc $\pm 10\%$.<br/>
-          • <b>Diode:</b> Si $0{,}7\text{V}$, Ge $0{,}3\text{V}$. <b>Zener:</b> đánh thủng ngược giữ $U_z$. <b>BJT:</b> $I_C=\beta I_B, I_E=(\beta+1)I_B$; bão hòa $V_{CE\text{sat}}\approx 0{,}2\text{V}$.<br/>
+          • <b>Mã màu 4 vạch:</b> Đen(0) Nâu(1,$\pm 1\%$) Đỏ(2,$\pm 2\%$) Cam(3) Vàng(4) Lục(5) Lam(6) Tím(7) Xám(8) Trắng(9). V3: $\times 10^n$ (Kim $\times 0{,}1$, Bạc $\times 0{,}01$); V4: Kim $\pm 5\%$, Bạc $\pm 10\%$.<br/>
+          • <b>Diode:</b> Si $0{,}7\text{V}$, Ge $0{,}3\text{V}$. <b>Zener:</b> đánh thủng ngược giữ $U_z$. <b>BJT:</b> $I_C=\beta I_B, I_E=(\beta+1)I_B$; $V_{CE\text{sat}}\approx 0{,}2\text{V}$.<br/>
           • <b>3 kiểu mắc:</b> <b>EC</b> ($K_u, K_i$ lớn, đảo pha); <b>BC</b> ($R_v$ nhỏ, tần cao); <b>CC</b> ($K_u\approx 1, R_v$ lớn).
         `
       },
@@ -1257,8 +1257,9 @@ const LKDT_CHEATSHEET = {
         html: R`
           • <i>DC:</i> Tụ <b>hở mạch</b>. <b>Hồi tiếp góp ($R_B=R_1+R_2$):</b> $I_B = \dfrac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}$; $V_C=V_{CC}-I_E R_C$.<br/>
           • <b>Phân áp 4R:</b> $V_{th}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_{th}=R_1\parallel R_2$, $I_B=\frac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E}$, $V_{CE}=V_{CC}-I_C R_C-I_E R_E$.<br/>
-          • <b>Ổn định nhiệt $S$:</b> $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.<br/>
-          • <b>AC (CE có $C_E$):</b> $r_e=\frac{26\text{mV}}{I_E}$, $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $A_v=-\frac{R_C\parallel Z_{\text{in,sau}}}{r_e}$, $Z_{\text{out}}=R_C$. <b>Cascode (CE–CB):</b> $A_{v1}=-1, A_{v2}=+\frac{R_C}{r_{e2}} \Rightarrow A_v=-\frac{R_C}{r_e}$.
+          • <b>Ổn định nhiệt:</b> $S=\frac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$ ($S$ nhỏ $\Rightarrow$ ổn định). <b>AC:</b> $r_e=\frac{26\text{mV}}{I_E}$, $r_\pi=\beta r_e$.<br/>
+          • <b>CE có $C_E$:</b> $A_v=-\frac{R_C\parallel R_L}{r_e}$, $Z_{\text{in}}=R_{th}\parallel\beta r_e$, $Z_{\text{out}}=R_C$. <b>Không $C_E$:</b> $A_v\approx-\frac{R_C\parallel R_L}{r_e+R_E}$, $Z_{\text{in}}=R_{th}\parallel\beta(r_e+R_E)$.<br/>
+          • <b>CB:</b> $A_v=+\frac{R_C\parallel R_L}{r_e}$, $Z_{\text{in}}=R_E\parallel r_e$. <b>Cascode:</b> $A_v\approx-\frac{R_C}{r_e}$, $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$, $Z_{\text{out}}=R_C$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 112" aria-label="BJT hồi tiếp cực góp">
@@ -1330,7 +1331,8 @@ const LKDT_CHEATSHEET = {
           • <b>Đặc trưng:</b> $I_G \approx 0$. <b>Shockley:</b> $I_D = I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$. <b>E-MOS:</b> $I_D=k(V_{GS}-V_{th})^2$.<br/>
           • <b>Phân áp:</b> $V_G=V_{DD}\frac{R_2}{R_1+R_2}$, $V_{GS}=V_G-I_D R_S$. <b>Tự phân cực:</b> $V_G=0 \Rightarrow V_{GS}=-I_D R_S$.<br/>
           • <b>Chọn nghiệm:</b> $V_P < V_{GSQ} \le 0$ và $0 < I_{DQ} \le I_{DSS}$; $V_{DS}=V_{DD}-I_D(R_D+R_S)$.<br/>
-          • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$, $Z_{\text{out}}=R_D$. <b>2 tầng:</b> $A_v=A_{v1}A_{v2}$.
+          • <b>AC (CS có $C_S$):</b> $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$, $Z_{\text{in}}=R_G$, $A_v=-g_m(R_D\parallel Z_{\text{in,sau}})$, $Z_{\text{out}}=R_D$.<br/>
+          • <b>CS không $C_S$:</b> $A_v=\frac{-g_m R_D}{1+g_m R_S}$. <b>CD:</b> $A_v\approx 1, Z_{\text{out}}\approx\frac{1}{g_m}$. <b>Nhiều tầng:</b> $A_v=A_{v1}A_{v2}$; $\text{dB}=20\log|A_v|$.
           <div class="a4-fig-row">
             <div class="a4-fig">
               <svg viewBox="0 0 150 110" aria-label="JFET phân áp">
@@ -1533,7 +1535,7 @@ const LKDT_CHEATSHEET = {
           • <b>Barkhausen:</b> $|K\beta| \ge 1$ và $\varphi_K + \varphi_\beta = 2n\pi$ (hồi tiếp dương).<br/>
           • <b>Cầu Wien (RC):</b> $f_0 = \frac{1}{2\pi RC} \Rightarrow C=\frac{1}{2\pi f_0 R}$; &nbsp; $K_u = 1+\frac{R_N}{R_1} \ge 3 \Leftrightarrow R_N \ge 2R_1$.<br/>
           &nbsp;&nbsp;– <i>Diode $D_1, D_2$ song song ngược với $R_N$:</i> tự giảm $K_u \to 3$ khi biên độ lớn $\Rightarrow$ <b>ổn định biên độ &amp; giảm méo sin</b>.<br/>
-          • <b>Di pha RC (3 khâu):</b> $f_0 = \frac{1}{2\pi RC\sqrt{6}}$; $|K_u| \ge 29$. <b>Dùng FET:</b> $g_m(R_D\parallel r_{ds}) \ge 29$.<br/>
+          • <b>Di pha RC (3 khâu):</b> $C$ nối tiếp $R$ song song: $f_0 = \frac{1}{2\pi RC\sqrt{6}}$; ($R$ nối tiếp $C$ song song: $f_0 = \frac{\sqrt{6}}{2\pi RC}$); $|K_u| \ge 29$; <b>FET:</b> $g_m(R_D\parallel r_{ds}) \ge 29$.<br/>
           • <b>3 điểm LC:</b> $f_0 = \frac{1}{2\pi\sqrt{L_{td}C_{td}}} \Rightarrow C=\frac{1}{(2\pi f_0)^2 L_{td}}$. <i>Colpitts:</i> $C_{td}=\frac{C_1C_2}{C_1+C_2}$; <i>Hartley:</i> $L_{td}=L_1+L_2$.<br/>
           • <b>Thạch anh:</b> $Q$ cực lớn $\Rightarrow$ ổn định tần số rất cao.
           <div class="a4-fig-row single">
@@ -1591,11 +1593,11 @@ const LKDT_CHEATSHEET = {
         id: "la7", title: "7. Biến đổi tần số & Chuyển đổi DAC / ADC (Ch.5–6)",
         html: R`
           • <b>AM/FM/Trộn tần:</b> $BW_{AM}=2F_{\max}$; $BW_{FM}\approx 2(\Delta f+F_{\max})$; $f_{tr}=|f_{nd}-f_{TH}|$.<br/>
-          • <b>DAC trọng số ($R, 2R, 4R, 8R$):</b> $U_A = -U_{ch}\frac{R_N}{2^{N-1}R}\cdot D_{10}$; $|1\,U_{\text{LSB}}|=U_{ch}\frac{R_N}{2^{N-1}R}$; $U_{FS}=(2^N-1)U_{\text{LSB}}$.<br/>
-          • <b>DAC 8-bit IC DA806 ($R_N=R_{14}$):</b> $1\,U_{\text{LSB}}=\frac{U_{\text{REF}}}{2^8}$; $U_{FS}=\frac{255}{256}U_{\text{REF}}$.<br/>
-          • <b>AD tiệm cận / đếm xung ($N$ bit):</b> $\Delta U=\frac{U_{A\max}}{2^N-1}$; bộ đếm dừng khi $U_M \ge U_A$.<br/>
-          • <b>Lấy mẫu &amp; độ rộng bit:</b> $f_{s\min}=2f_{\max}$; lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$; độ rộng 1 bit $T_b=\frac{T_s}{N}$.<br/>
-          • <b>Kiến trúc:</b> ADC <i>Flash</i> ($2^n-1$ so sánh, nhanh nhất), <i>SAR</i> ($n$ nhịp), <i>2 sườn</i>; DAC thang <b>$R-2R$</b>.
+          • <b>DAC trọng số ($R,2R,4R,8R$):</b> $U_A = -U_{ch}\frac{R_N}{2^{N-1}R}\cdot D$; $|1\,U_{\text{LSB}}|=U_{ch}\frac{R_N}{2^{N-1}R}$; $U_{FS}=(2^N-1)U_{\text{LSB}}$.<br/>
+          • <b>Thang $R\text{–}2R$:</b> $U_A=-U_{ch}\frac{R_N}{R}\frac{D}{2^N}$. <b>DA806 (8-bit):</b> $I_{\text{ref}}=\frac{U_{\text{REF}}}{R_{14}}$, $1\,U_{\text{LSB}}=\frac{I_{\text{ref}}R_N}{256}$, $U_{FS}=255\,U_{\text{LSB}}$.<br/>
+          • <b>AD tiệm cận / đếm xung ($N$ bit):</b> $\Delta U=\frac{U_{A\max}}{2^N-1}$ (thử từ MSB hoặc dừng khi $U_M \ge U_A$).<br/>
+          • <b>Lấy mẫu &amp; độ rộng bit:</b> $f_{s\min}=2f_{\max}$; lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$; $T_b=\frac{T_s}{N}$.<br/>
+          • <b>Kiến trúc ADC:</b> <i>Flash</i> ($2^n-1$ so sánh, nhanh nhất), <i>SAR</i> ($n$ nhịp), <i>2 sườn</i> (chống nhiễu tốt).
         `
       }
     ],
@@ -1654,14 +1656,10 @@ const LKDT_CHEATSHEET = {
       {
         id: "la9", title: "9. Mạch Ổn áp nối tiếp BJT + Zener (Dạng 6)",
         html: R`
-          • <b>Điều kiện Zener dẫn ổn áp:</b> $U_1 > U_z$ (nếu $U_1 \le U_z \Rightarrow I_z = 0$).<br/>
-          • <b>Điện áp ra:</b> $U_2 = U_z - U_{BE}$.<br/>
-          • <b>Dòng qua điện trở hạn dòng $R_1$:</b> $I_{R1} = \dfrac{U_1 - U_z}{R_1}$.<br/>
-          • <b>Cân bằng dòng nút E &amp; nút B:</b><br/>
-          &nbsp;&nbsp;– Hở tải ($R_t=\infty$): $I_E = I_{RE} = \dfrac{U_2}{R_E}$.<br/>
-          &nbsp;&nbsp;– Có tải $R_t$: $I_E = I_{RE} + I_{Rt} = \dfrac{U_2}{R_E} + \dfrac{U_2}{R_t}$.<br/>
-          &nbsp;&nbsp;– $I_B = \dfrac{I_E}{\beta + 1} \Rightarrow \mathbf{I_z = I_{R1} - I_B}$.<br/>
-          • <b>Nguồn chuyển mạch:</b> BJT/MOSFET đóng-ngắt cao tần $\Rightarrow \eta = 80\div 95\%$, gọn nhẹ.
+          • <b>Zener dẫn ($U_1 > U_z$):</b> $U_2 = U_z - U_{BE}$; &nbsp; $I_{R1} = \frac{U_1 - U_z}{R_1}$.<br/>
+          • <b>Nút E &amp; B:</b> Hở tải: $I_E = \frac{U_2}{R_E}$; Có tải $R_t$: $I_E = \frac{U_2}{R_E} + \frac{U_2}{R_t}$; $I_B = \frac{I_E}{\beta + 1} \Rightarrow \mathbf{I_z = I_{R1} - I_B}$.<br/>
+          • <b>Khi $U_1 \le U_z$ (Zener ngắt, $I_z = 0$, hết ổn áp):</b> Đặt $R = R_E \parallel R_t \Rightarrow I_B = \frac{U_1 - U_{BE}}{R_1 + (\beta+1)R}$; &nbsp; $U_2 = (\beta+1)I_B R$.<br/>
+          • <b>Mẹo đơn vị &amp; Casio:</b> $\text{mA}\cdot\text{k}\Omega = \text{V}$; $\text{mS}\cdot\text{k}\Omega =$ số thuần; đổi BIN$\leftrightarrow$DEC: <code>MENU 3 (Base-N)</code>; nguồn xung $\eta = 80\div 95\%$.
           <div class="a4-fig-row single">
             <div class="a4-fig">
               <svg viewBox="0 0 260 92" aria-label="Mạch ổn áp nối tiếp BJT và Diode Zener">
