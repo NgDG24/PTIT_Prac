@@ -49,7 +49,7 @@ const LKDT_CHEATSHEET_2 = {
           <b>(c) Phân tích DC (tính riêng từng tầng):</b><br/>
           • <i>JFET tự phân cực:</i> (1) $I_G=0 \Rightarrow V_G=0, V_{GS}=-I_D R_S$ $\to$ (2) Thế vào Shockley $I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$ $\to$ (3) Giải bậc 2 (Casio <code>SOLVE</code> theo SI, đoán <code>X=0.003</code>), <b>loại nghiệm $\gt I_{DSS}$</b> $\to$ (4) Tính $V_{GS}$, $V_{DS}=V_{DD}-I_D(R_D+R_S)$ $\to$ (5) Kiểm tra $V_{DS}\gt 0$ và $V_P \lt V_{GS} \le 0$.<br/>
           • <i>BJT phân áp:</i> (1) $V_{TH}=V_{CC}\frac{R_2}{R_1+R_2}$; $R_{TH}=R_1\parallel R_2$ $\to$ (2) $I_B=\frac{V_{TH}-V_{BE}}{R_{TH}+(\beta+1)R_E}$ $\to$ (3) $I_C=\beta I_B$; $I_E=(\beta+1)I_B$ $\to$ (4) $V_{CE}=V_{CC}-I_C R_C-I_E R_E$ ($\gt 0{,}2\text{V}$) $\to$ (5) <b>Ổn định nhiệt:</b> $S=\dfrac{(1+\beta)(1+R_{TH}/R_E)}{1+\beta+R_{TH}/R_E}$.<br/>
-          • <i>Cascode:</i> Bỏ qua $I_B$, $R_\Sigma=R_{B1}+R_{B2}+R_{B3} \Rightarrow V_{B1}=V_{CC}\frac{R_{B3}}{R_\Sigma}$, $V_{B2}=V_{CC}\frac{R_{B2}+R_{B3}}{R_\Sigma}$; $V_{E1}=V_{B1}-0{,}7$; $I_E=\frac{V_{E1}}{R_E}\approx I_C$; $V_{C2}=V_{CC}-I_C R_C$; $V_{E2}=V_{C1}=V_{B2}-0{,}7 \Rightarrow V_{CE1}, V_{CE2}$.
+          • <b>Mạch 1.4 (Cascode — DC 5 bước):</b> (1) Bỏ qua $I_B$, tổng cầu $R_\Sigma=R_{B1}+R_{B2}+R_{B3}$ $\to$ (2) $V_{B1}=V_{CC}\frac{R_{B3}}{R_\Sigma}$; $V_{B2}=V_{CC}\frac{R_{B2}+R_{B3}}{R_\Sigma}$ $\to$ (3) $V_{E1}=V_{B1}-0{,}7$; $I_E=\frac{V_{E1}}{R_E}\approx I_{C1}\approx I_{C2}$ $\to$ (4) $V_{C2}=V_{CC}-I_C R_C$; $V_{E2}=V_{C1}=V_{B2}-0{,}7$ $\to$ (5) $V_{CE1}=V_{C1}-V_{E1}$; $V_{CE2}=V_{C2}-V_{E2}$ ($\gt 0{,}2\text{V}$).
           <div class="a4-fig-row">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 320 156" aria-label="KĐ 2 tầng ghép RC JFET + BJT">
@@ -213,8 +213,8 @@ const LKDT_CHEATSHEET_2 = {
           &nbsp;&nbsp;(4) $A_{v1}=-g_m(R_D\parallel Z_{in2})$ (nếu tầng 1 là BJT: $A_{v1}=-\dfrac{R_C\parallel Z_{in2}}{r_e}$).<br/>
           &nbsp;&nbsp;(5) $A_{v2}=-\dfrac{R_C}{r_e}$ (nếu tầng 2 là JFET: $A_{v2}=-g_m R_D$).<br/>
           &nbsp;&nbsp;(6) $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; &nbsp; (7) $\mathbf{V_o=A_v\cdot V_i}$; &nbsp; (8) $Z_{in}=$ tầng đầu, $Z_{out}=$ tầng cuối.<br/>
-          • <i>Riêng Cascode:</i> $C_1$ nối đất $B_2 \Rightarrow R_{B1}$ không vào $Z_{in}$. $r_e=\frac{0{,}026}{I_E}$; $A_{v1}\approx -1$, $A_{v2}\approx\frac{R_C}{r_e} \Rightarrow A_v\approx -\frac{R_C}{r_e}$; $Z_{in}=R_{B2}\parallel R_{B3}\parallel\beta r_e$; $Z_{out}=R_C$.
-          <div class="a4-fig-row single">
+          • <b>Mạch 1.4 (Cascode — AC 5 bước):</b> (1) $C_1$ nối đất $B_2 \Rightarrow R_{B1}$ không vào $Z_{in}$; $C_E$ loại $R_E$ $\to$ (2) $r_e=\frac{0{,}026}{I_E}$, $r_\pi=\beta r_e$ $\to$ (3) $A_{v1}\approx -1$ (tải $Q_1$ là $r_e$ của $Q_2$); $A_{v2}\approx +\frac{R_C}{r_e}$ $\to$ (4) $A_v\approx -\frac{R_C}{r_e}$, $V_o=A_v V_i$ $\to$ (5) $Z_{in}=R_{B2}\parallel R_{B3}\parallel r_\pi$; $Z_{out}=R_C$.
+          <div class="a4-fig-row">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 340 110" aria-label="Sơ đồ tương đương AC tín hiệu nhỏ 2 tầng">
                 <!-- Input Vi + RG -->
@@ -268,7 +268,56 @@ const LKDT_CHEATSHEET_2 = {
                 <line x1="164" y1="96" x2="184" y2="96" class="w"/>
                 <line x1="169" y1="101" x2="179" y2="101" class="w"/>
               </svg>
-              <div class="a4-fig-cap">🔍 Hình 3: Mạch tương đương AC tín hiệu nhỏ (RL1 = RD ∥ Rth ∥ rπ) — bấm để phóng to</div>
+              <div class="a4-fig-cap">🔍 Hình 3a: AC tương đương ghép RC (JFET–BJT)</div>
+            </div>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 340 110" aria-label="Sơ đồ tương đương AC mạch Cascode 1.4">
+                <!-- Input Vi -> RB2 || RB3 || r_pi -->
+                <text x="14" y="34" text-anchor="middle" class="hl">Vi</text>
+                <line x1="25" y1="30" x2="122" y2="30" class="a"/>
+                <line x1="48" y1="30" x2="48" y2="42" class="w"/>
+                <rect x="42" y="42" width="12" height="32" class="c"/>
+                <line x1="48" y1="74" x2="48" y2="90" class="w"/>
+                <text x="38" y="62" text-anchor="end">RB2</text>
+                <line x1="84" y1="30" x2="84" y2="42" class="w"/>
+                <rect x="78" y="42" width="12" height="32" class="c"/>
+                <line x1="84" y1="74" x2="84" y2="90" class="w"/>
+                <text x="74" y="62" text-anchor="end">RB3</text>
+                <line x1="122" y1="30" x2="122" y2="42" class="w"/>
+                <rect x="116" y="42" width="12" height="32" class="c"/>
+                <line x1="122" y1="74" x2="122" y2="90" class="w"/>
+                <text x="132" y="62" class="hl">rπ1</text>
+                <!-- Q1 output: beta*ib1 into re2 (CB input) -->
+                <circle cx="176" cy="58" r="14" class="c"/>
+                <line x1="176" y1="48" x2="176" y2="67" class="w"/>
+                <polygon points="176,69 172,62 180,62" class="d"/>
+                <text x="176" y="18" text-anchor="middle" class="hl">β·ib1</text>
+                <line x1="176" y1="30" x2="176" y2="44" class="w"/>
+                <line x1="176" y1="72" x2="176" y2="90" class="w"/>
+                <line x1="176" y1="30" x2="218" y2="30" class="a"/>
+                <line x1="218" y1="30" x2="218" y2="42" class="w"/>
+                <rect x="212" y="42" width="12" height="32" class="c"/>
+                <line x1="218" y1="74" x2="218" y2="90" class="w"/>
+                <text x="228" y="62" class="hl">re2</text>
+                <!-- Q2 output: alpha*ie2 || RC -> Vo -->
+                <circle cx="268" cy="58" r="14" class="c"/>
+                <line x1="268" y1="48" x2="268" y2="67" class="w"/>
+                <polygon points="268,69 264,62 272,62" class="d"/>
+                <text x="268" y="18" text-anchor="middle" class="hl">ic2≈ic1</text>
+                <line x1="268" y1="30" x2="268" y2="44" class="w"/>
+                <line x1="268" y1="72" x2="268" y2="90" class="w"/>
+                <line x1="268" y1="30" x2="322" y2="30" class="a"/>
+                <line x1="302" y1="30" x2="302" y2="42" class="w"/>
+                <rect x="296" y="42" width="12" height="32" class="c"/>
+                <line x1="302" y1="74" x2="302" y2="90" class="w"/>
+                <text x="312" y="62">RC</text>
+                <text x="331" y="34" text-anchor="middle" class="hl">Vo</text>
+                <!-- GND rail -->
+                <line x1="38" y1="90" x2="316" y2="90" class="w"/>
+                <line x1="166" y1="96" x2="186" y2="96" class="w"/>
+                <line x1="171" y1="101" x2="181" y2="101" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">🔍 Hình 3b: AC tương đương Mạch 1.4 Cascode (Av1 ≈ −1, Av2 ≈ RC/re)</div>
             </div>
           </div>
         `
