@@ -1,7 +1,40 @@
 /* ==========================================================================
    Prac_LKDT — Cheatsheet 2: Thứ tự giải từng bước 100% Đề GV D25CQVT02N
-   (Gồm 2 mặt A4, có đầy đủ sơ đồ mini SVG theo từng dạng bài)
+   (2 mặt A4, 8 sơ đồ SVG nét to rõ ràng dễ chép tay + bấm để phóng to)
    ========================================================================== */
+
+function openCs2Zoom(figEl) {
+  const svg = figEl.querySelector("svg");
+  const cap = figEl.querySelector(".a4-fig-cap")?.textContent || "Sơ đồ mạch";
+  if (!svg) return;
+  let modal = document.getElementById("cs2ZoomModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "cs2ZoomModal";
+    modal.className = "no-print";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.84);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out;";
+    modal.onclick = () => { modal.style.display = "none"; };
+    modal.innerHTML = `
+      <div style="background:#fff;border-radius:14px;padding:16px 20px;max-width:92vw;width:760px;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px">
+          <strong id="cs2ZoomTitle" style="color:#0f172a;font-size:15px"></strong>
+          <button onclick="document.getElementById('cs2ZoomModal').style.display='none'" style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:7px;padding:5px 12px;cursor:pointer;font-weight:700">✕ Đóng</button>
+        </div>
+        <div id="cs2ZoomBody" class="a4-sheet cs2-mode" style="border:none;box-shadow:none;padding:4px;margin:0;background:#fff"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  document.getElementById("cs2ZoomTitle").textContent = cap;
+  const body = document.getElementById("cs2ZoomBody");
+  body.innerHTML = `<div class="a4-fig" style="border:none;cursor:default;padding:4px">${svg.outerHTML}</div>`;
+  const bigSvg = body.querySelector("svg");
+  if (bigSvg) {
+    bigSvg.style.maxHeight = "72vh";
+    bigSvg.style.width = "100%";
+  }
+  modal.style.display = "flex";
+}
 
 const LKDT_CHEATSHEET_2 = {
   side1: {
@@ -22,128 +55,152 @@ const LKDT_CHEATSHEET_2 = {
           &nbsp;&nbsp;(5) <b>Hệ số ổn định nhiệt:</b> $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.<br/>
           • <i>Cascode (3 trở $R_{B1},R_{B2},R_{B3}$, tổng $R_\Sigma$):</i> $V_{B1}\approx V_{CC}\frac{R_{B3}}{R_\Sigma}$; $V_{B2}\approx V_{CC}\frac{R_{B2}+R_{B3}}{R_\Sigma}$; $I_{E1}=\frac{V_{B1}-0{,}7}{R_E}\approx I_{C1}\approx I_{C2}$; $V_{C1}=V_{B2}-0{,}7$; $V_{CE1}=V_{C1}-V_{E1}$; $V_{CE2}=(V_{CC}-I_{C2}R_C)-V_{C1}$.
           <div class="a4-fig-row">
-            <div class="a4-fig">
-              <svg viewBox="0 0 175 104" aria-label="KĐ 2 tầng ghép RC JFET + BJT">
-                <text x="90" y="9" text-anchor="middle" class="hl">+VCC (+20V)</text>
-                <line x1="48" y1="12" x2="146" y2="12" class="w"/>
-                <!-- JFET stage -->
-                <line x1="48" y1="12" x2="48" y2="18" class="w"/>
-                <rect x="44" y="18" width="8" height="16" class="c"/>
-                <text x="41" y="29" text-anchor="end">RD</text>
-                <line x1="48" y1="34" x2="48" y2="48" class="w"/>
-                <circle cx="48" cy="41" r="2" class="d"/>
-                <circle cx="42" cy="56" r="10" class="w"/>
-                <line x1="37" y1="49" x2="37" y2="63" class="w"/>
-                <line x1="37" y1="50" x2="48" y2="50" class="w"/>
-                <line x1="37" y1="62" x2="48" y2="62" class="w"/>
-                <line x1="12" y1="56" x2="36" y2="56" class="w"/>
-                <polygon points="36,56 31,53.5 31,58.5" class="d"/>
-                <text x="10" y="53" text-anchor="middle" class="hl">Vi</text>
-                <line x1="22" y1="56" x2="22" y2="68" class="w"/>
-                <rect x="18" y="68" width="8" height="16" class="c"/>
-                <text x="16" y="79" text-anchor="end">RG</text>
-                <line x1="22" y1="84" x2="22" y2="95" class="w"/>
-                <line x1="48" y1="62" x2="48" y2="68" class="w"/>
-                <rect x="44" y="68" width="8" height="16" class="c"/>
-                <text x="41" y="79" text-anchor="end">RS</text>
-                <line x1="48" y1="84" x2="48" y2="95" class="w"/>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 320 156" aria-label="KĐ 2 tầng ghép RC JFET + BJT">
+                <!-- +VCC rail -->
+                <text x="165" y="14" text-anchor="middle" class="hl">+VCC (+20V)</text>
+                <line x1="88" y1="20" x2="262" y2="20" class="w"/>
+                <!-- Stage 1: JFET -->
+                <line x1="88" y1="20" x2="88" y2="28" class="w"/>
+                <rect x="82" y="28" width="12" height="26" class="c"/>
+                <text x="76" y="45" text-anchor="end">RD</text>
+                <line x1="88" y1="54" x2="88" y2="76" class="w"/>
+                <circle cx="88" cy="64" r="2.6" class="d"/>
+                <!-- JFET symbol -->
+                <circle cx="79" cy="88" r="15" class="w"/>
+                <line x1="72" y1="77" x2="72" y2="99" class="w"/>
+                <line x1="72" y1="78" x2="88" y2="78" class="w"/>
+                <line x1="72" y1="98" x2="88" y2="98" class="w"/>
+                <text x="95" y="80">D</text>
+                <text x="95" y="102">S</text>
+                <!-- Vi + RG -->
+                <text x="16" y="92" text-anchor="middle" class="hl">Vi</text>
+                <line x1="28" y1="88" x2="71" y2="88" class="a"/>
+                <polygon points="71,88 63,84.5 63,91.5" class="d"/>
+                <circle cx="44" cy="88" r="2.5" class="d"/>
+                <line x1="44" y1="88" x2="44" y2="104" class="w"/>
+                <rect x="38" y="104" width="12" height="26" class="c"/>
+                <text x="33" y="121" text-anchor="end">RG</text>
+                <line x1="44" y1="130" x2="44" y2="142" class="w"/>
+                <!-- RS + CS -->
+                <line x1="88" y1="98" x2="88" y2="104" class="w"/>
+                <rect x="82" y="104" width="12" height="26" class="c"/>
+                <text x="76" y="121" text-anchor="end">RS</text>
+                <line x1="88" y1="130" x2="88" y2="142" class="w"/>
+                <polyline points="88,101 118,101 118,116" class="w"/>
+                <line x1="111" y1="116" x2="125" y2="116" class="w"/>
+                <line x1="111" y1="122" x2="125" y2="122" class="w"/>
+                <line x1="118" y1="122" x2="118" y2="142" class="w"/>
+                <text x="128" y="123">CS</text>
                 <!-- Coupling C -->
-                <line x1="48" y1="41" x2="72" y2="41" class="a"/>
-                <line x1="72" y1="35" x2="72" y2="47" class="w"/>
-                <line x1="76" y1="35" x2="76" y2="47" class="w"/>
-                <text x="74" y="33" text-anchor="middle" class="hl">C</text>
-                <polyline points="76,41 96,41 96,56 130,56" class="a"/>
-                <!-- BJT R1, R2 -->
-                <line x1="96" y1="12" x2="96" y2="18" class="w"/>
-                <rect x="92" y="18" width="8" height="16" class="c"/>
-                <text x="90" y="29" text-anchor="end">R1</text>
-                <line x1="96" y1="34" x2="96" y2="68" class="w"/>
-                <circle cx="96" cy="56" r="2" class="d"/>
-                <rect x="92" y="68" width="8" height="16" class="c"/>
-                <text x="90" y="79" text-anchor="end">R2</text>
-                <line x1="96" y1="84" x2="96" y2="95" class="w"/>
-                <!-- BJT RC, Q2, RE -->
-                <line x1="146" y1="12" x2="146" y2="18" class="w"/>
-                <rect x="142" y="18" width="8" height="16" class="c"/>
-                <text x="153" y="29">RC</text>
-                <line x1="146" y1="34" x2="146" y2="48" class="w"/>
-                <circle cx="146" cy="41" r="2" class="d"/>
-                <line x1="146" y1="41" x2="165" y2="41" class="a"/>
-                <text x="167" y="44" class="hl">Vo</text>
-                <circle cx="139" cy="56" r="10" class="w"/>
-                <line x1="134" y1="49" x2="134" y2="63" class="w"/>
-                <line x1="134" y1="53" x2="146" y2="47" class="w"/>
-                <line x1="134" y1="59" x2="146" y2="65" class="w"/>
-                <polygon points="145,64 140,63.5 142,60.5" class="d"/>
-                <line x1="146" y1="65" x2="146" y2="68" class="w"/>
-                <rect x="142" y="68" width="8" height="16" class="c"/>
-                <text x="153" y="79">RE</text>
-                <line x1="146" y1="84" x2="146" y2="95" class="w"/>
-                <!-- GND -->
-                <line x1="16" y1="95" x2="154" y2="95" class="w"/>
-                <line x1="78" y1="98" x2="90" y2="98" class="w"/>
-                <line x1="81" y1="101" x2="87" y2="101" class="w"/>
+                <line x1="88" y1="64" x2="132" y2="64" class="a"/>
+                <line x1="132" y1="55" x2="132" y2="73" class="w"/>
+                <line x1="138" y1="55" x2="138" y2="73" class="w"/>
+                <text x="135" y="50" text-anchor="middle" class="hl">Cg</text>
+                <polyline points="138,64 176,64 176,88 238,88" class="a"/>
+                <!-- Stage 2: BJT R1, R2 -->
+                <line x1="176" y1="20" x2="176" y2="28" class="w"/>
+                <rect x="170" y="28" width="12" height="26" class="c"/>
+                <text x="164" y="45" text-anchor="end">R1</text>
+                <line x1="176" y1="54" x2="176" y2="104" class="w"/>
+                <circle cx="176" cy="88" r="2.6" class="d"/>
+                <rect x="170" y="104" width="12" height="26" class="c"/>
+                <text x="164" y="121" text-anchor="end">R2</text>
+                <line x1="176" y1="130" x2="176" y2="142" class="w"/>
+                <!-- BJT RC, Q2, RE, CE -->
+                <line x1="262" y1="20" x2="262" y2="28" class="w"/>
+                <rect x="256" y="28" width="12" height="26" class="c"/>
+                <text x="274" y="45">RC</text>
+                <line x1="262" y1="54" x2="262" y2="76" class="w"/>
+                <circle cx="262" cy="64" r="2.6" class="d"/>
+                <line x1="262" y1="64" x2="298" y2="64" class="a"/>
+                <text x="307" y="68" text-anchor="middle" class="hl">Vo</text>
+                <!-- BJT symbol -->
+                <circle cx="252" cy="88" r="15" class="w"/>
+                <line x1="244" y1="77" x2="244" y2="99" class="w"/>
+                <line x1="244" y1="83" x2="262" y2="75" class="w"/>
+                <line x1="244" y1="93" x2="262" y2="101" class="w"/>
+                <polygon points="261,100 253,99 256,94.5" class="d"/>
+                <line x1="262" y1="101" x2="262" y2="104" class="w"/>
+                <rect x="256" y="104" width="12" height="26" class="c"/>
+                <text x="250" y="121" text-anchor="end">RE</text>
+                <line x1="262" y1="130" x2="262" y2="142" class="w"/>
+                <polyline points="262,102 292,102 292,116" class="w"/>
+                <line x1="285" y1="116" x2="299" y2="116" class="w"/>
+                <line x1="285" y1="122" x2="299" y2="122" class="w"/>
+                <line x1="292" y1="122" x2="292" y2="142" class="w"/>
+                <text x="303" y="123">CE</text>
+                <!-- Ground rail -->
+                <line x1="34" y1="142" x2="302" y2="142" class="w"/>
+                <line x1="158" y1="147" x2="178" y2="147" class="w"/>
+                <line x1="163" y1="151" x2="173" y2="151" class="w"/>
               </svg>
-              <div class="a4-fig-cap">Ghép RC 2 tầng (CS–CE)</div>
+              <div class="a4-fig-cap">🔍 Hình 1: KĐ 2 tầng ghép RC (JFET CS → BJT CE) — bấm để phóng to</div>
             </div>
-            <div class="a4-fig">
-              <svg viewBox="0 0 150 104" aria-label="Mạch Cascode CE-CB">
-                <text x="80" y="9" text-anchor="middle" class="hl">+VCC</text>
-                <line x1="48" y1="12" x2="106" y2="12" class="w"/>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 280 156" aria-label="Mạch Cascode CE-CB">
+                <text x="148" y="14" text-anchor="middle" class="hl">+VCC (18V)</text>
+                <line x1="98" y1="20" x2="206" y2="20" class="w"/>
                 <!-- RB1, RB2, RB3 -->
-                <line x1="48" y1="12" x2="48" y2="16" class="w"/>
-                <rect x="44" y="16" width="8" height="14" class="c"/>
-                <text x="41" y="26" text-anchor="end">RB1</text>
-                <line x1="48" y1="30" x2="48" y2="42" class="w"/>
-                <circle cx="48" cy="36" r="2" class="d"/>
-                <!-- C1 to GND at B2 -->
-                <line x1="14" y1="36" x2="93" y2="36" class="a"/>
-                <line x1="25" y1="31" x2="25" y2="41" class="w"/>
-                <line x1="21" y1="31" x2="21" y2="41" class="w"/>
-                <text x="13" y="29" text-anchor="middle" class="hl">C1</text>
-                <line x1="14" y1="36" x2="14" y2="46" class="w"/>
-                <line x1="8" y1="46" x2="20" y2="46" class="w"/>
-                <line x1="10.5" y1="48.5" x2="17.5" y2="48.5" class="w"/>
-                <rect x="44" y="42" width="8" height="14" class="c"/>
-                <text x="41" y="52" text-anchor="end">RB2</text>
-                <line x1="48" y1="56" x2="48" y2="70" class="w"/>
-                <circle cx="48" cy="63" r="2" class="d"/>
-                <line x1="22" y1="63" x2="93" y2="63" class="a"/>
-                <text x="13" y="66" text-anchor="middle" class="hl">Vi</text>
-                <rect x="44" y="70" width="8" height="14" class="c"/>
-                <text x="41" y="80" text-anchor="end">RB3</text>
-                <line x1="48" y1="84" x2="48" y2="95" class="w"/>
+                <line x1="98" y1="20" x2="98" y2="26" class="w"/>
+                <rect x="92" y="26" width="12" height="22" class="c"/>
+                <text x="86" y="41" text-anchor="end">RB1</text>
+                <line x1="98" y1="48" x2="98" y2="66" class="w"/>
+                <circle cx="98" cy="57" r="2.6" class="d"/>
+                <!-- C1 nối đất cực B2 -->
+                <line x1="34" y1="57" x2="188" y2="57" class="a"/>
+                <line x1="56" y1="49" x2="56" y2="65" class="w"/>
+                <line x1="50" y1="49" x2="50" y2="65" class="w"/>
+                <text x="53" y="44" text-anchor="middle" class="hl">C1</text>
+                <line x1="34" y1="57" x2="34" y2="71" class="w"/>
+                <line x1="25" y1="71" x2="43" y2="71" class="w"/>
+                <line x1="28.5" y1="75" x2="39.5" y2="75" class="w"/>
+                <!-- RB2 -->
+                <rect x="92" y="66" width="12" height="22" class="c"/>
+                <text x="86" y="81" text-anchor="end">RB2</text>
+                <line x1="98" y1="88" x2="98" y2="108" class="w"/>
+                <circle cx="98" cy="98" r="2.6" class="d"/>
+                <!-- Vi vào B1 -->
+                <text x="20" y="102" text-anchor="middle" class="hl">Vi</text>
+                <line x1="32" y1="98" x2="188" y2="98" class="a"/>
+                <!-- RB3 -->
+                <rect x="92" y="108" width="12" height="22" class="c"/>
+                <text x="86" y="123" text-anchor="end">RB3</text>
+                <line x1="98" y1="130" x2="98" y2="142" class="w"/>
                 <!-- RC, Q2, Q1, RE -->
-                <line x1="106" y1="12" x2="106" y2="15" class="w"/>
-                <rect x="102" y="15" width="8" height="12" class="c"/>
-                <text x="113" y="24">RC</text>
-                <line x1="106" y1="27" x2="106" y2="31" class="w"/>
-                <circle cx="106" cy="29" r="1.8" class="d"/>
-                <line x1="106" y1="29" x2="128" y2="29" class="a"/>
-                <text x="136" y="32" class="hl">Vo</text>
-                <!-- Q2 -->
-                <circle cx="99" cy="36" r="9" class="w"/>
-                <line x1="94" y1="31" x2="94" y2="41" class="w"/>
-                <line x1="94" y1="33" x2="106" y2="29" class="w"/>
-                <line x1="94" y1="39" x2="106" y2="44" class="w"/>
-                <text x="112" y="40">Q2</text>
-                <line x1="106" y1="44" x2="106" y2="55" class="w"/>
-                <!-- Q1 -->
-                <circle cx="99" cy="63" r="9" class="w"/>
-                <line x1="94" y1="58" x2="94" y2="68" class="w"/>
-                <line x1="94" y1="60" x2="106" y2="55" class="w"/>
-                <line x1="94" y1="66" x2="106" y2="71" class="w"/>
-                <polygon points="105,70 100.5,69.5 102,67" class="d"/>
-                <text x="112" y="66">Q1</text>
-                <line x1="106" y1="71" x2="106" y2="74" class="w"/>
-                <rect x="102" y="74" width="8" height="13" class="c"/>
-                <text x="113" y="83">RE</text>
-                <line x1="106" y1="87" x2="106" y2="95" class="w"/>
-                <line x1="40" y1="95" x2="114" y2="95" class="w"/>
-                <line x1="72" y1="98" x2="82" y2="98" class="w"/>
-                <line x1="75" y1="101" x2="79" y2="101" class="w"/>
+                <line x1="206" y1="20" x2="206" y2="24" class="w"/>
+                <rect x="200" y="24" width="12" height="19" class="c"/>
+                <text x="218" y="38">RC</text>
+                <line x1="206" y1="43" x2="206" y2="48" class="w"/>
+                <circle cx="206" cy="45" r="2.5" class="d"/>
+                <line x1="206" y1="45" x2="246" y2="45" class="a"/>
+                <text x="260" y="49" text-anchor="middle" class="hl">Vo</text>
+                <!-- Q2 (CB) -->
+                <circle cx="196" cy="57" r="13" class="w"/>
+                <line x1="189" y1="49" x2="189" y2="65" class="w"/>
+                <line x1="189" y1="53" x2="206" y2="47" class="w"/>
+                <line x1="189" y1="61" x2="206" y2="67" class="w"/>
+                <polygon points="205,66 198,65.5 201,61.5" class="d"/>
+                <text x="216" y="61" class="hl">Q2 (CB)</text>
+                <line x1="206" y1="67" x2="206" y2="88" class="w"/>
+                <!-- Q1 (CE) -->
+                <circle cx="196" cy="98" r="13" class="w"/>
+                <line x1="189" y1="90" x2="189" y2="106" class="w"/>
+                <line x1="189" y1="94" x2="206" y2="88" class="w"/>
+                <line x1="189" y1="102" x2="206" y2="108" class="w"/>
+                <polygon points="205,107 198,106.5 201,102.5" class="d"/>
+                <text x="216" y="102" class="hl">Q1 (CE)</text>
+                <!-- RE -->
+                <line x1="206" y1="108" x2="206" y2="112" class="w"/>
+                <rect x="200" y="112" width="12" height="20" class="c"/>
+                <text x="218" y="126">RE</text>
+                <line x1="206" y1="132" x2="206" y2="142" class="w"/>
+                <!-- Ground rail -->
+                <line x1="84" y1="142" x2="220" y2="142" class="w"/>
+                <line x1="142" y1="147" x2="162" y2="147" class="w"/>
+                <line x1="147" y1="151" x2="157" y2="151" class="w"/>
               </svg>
-              <div class="a4-fig-cap">Cascode (C1 nối đất B2)</div>
+              <div class="a4-fig-cap">🔍 Hình 2: Mạch Cascode (C1 nối đất B2 ⇒ Zin = RB2 ∥ RB3 ∥ βre)</div>
             </div>
           </div>
         `
@@ -164,53 +221,60 @@ const LKDT_CHEATSHEET_2 = {
           &nbsp;&nbsp;(4) <i>Toàn mạch:</i> $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; $\mathbf{V_o=A_v\cdot V_i}$; $\text{dB}=20\log|A_v|$.<br/>
           &nbsp;&nbsp;(5) <i>Riêng Cascode:</i> $A_{v1}=-1$, $A_{v2}=+\frac{R_C}{r_{e2}}\Rightarrow A_v=-\frac{R_C}{r_e}$; $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$; $Z_{\text{out}}=R_C$.
           <div class="a4-fig-row single">
-            <div class="a4-fig">
-              <svg viewBox="0 0 280 74" aria-label="Sơ đồ tương đương AC tín hiệu nhỏ 2 tầng">
-                <text x="12" y="21" text-anchor="middle" class="hl">Vi</text>
-                <line x1="20" y1="18" x2="46" y2="18" class="a"/>
-                <rect x="30" y="26" width="8" height="24" class="c"/>
-                <line x1="34" y1="18" x2="34" y2="26" class="w"/>
-                <line x1="34" y1="50" x2="34" y2="62" class="w"/>
-                <text x="27" y="42" text-anchor="end">RG</text>
-                <!-- gm vgs -->
-                <circle cx="72" cy="38" r="10" class="c"/>
-                <line x1="72" y1="31" x2="72" y2="45" class="w"/>
-                <polygon points="72,46 69,41 75,41" class="d"/>
-                <text x="72" y="13" text-anchor="middle" class="hl">gm·vgs</text>
-                <line x1="72" y1="18" x2="72" y2="28" class="w"/>
-                <line x1="72" y1="48" x2="72" y2="62" class="w"/>
-                <!-- RD1 || Zin2 -->
-                <line x1="72" y1="18" x2="170" y2="18" class="a"/>
-                <rect x="98" y="26" width="8" height="24" class="c"/>
-                <line x1="102" y1="18" x2="102" y2="26" class="w"/>
-                <line x1="102" y1="50" x2="102" y2="62" class="w"/>
-                <text x="109" y="42">RD</text>
-                <rect x="134" y="26" width="8" height="24" class="c"/>
-                <line x1="138" y1="18" x2="138" y2="26" class="w"/>
-                <line x1="138" y1="50" x2="138" y2="62" class="w"/>
-                <text x="145" y="42">Rth</text>
-                <rect x="166" y="26" width="8" height="24" class="c"/>
-                <line x1="170" y1="18" x2="170" y2="26" class="w"/>
-                <line x1="170" y1="50" x2="170" y2="62" class="w"/>
-                <text x="177" y="42">βre</text>
-                <!-- Stage 2 output -->
-                <circle cx="212" cy="38" r="10" class="c"/>
-                <line x1="212" y1="31" x2="212" y2="45" class="w"/>
-                <polygon points="212,46 209,41 215,41" class="d"/>
-                <text x="212" y="13" text-anchor="middle" class="hl">β·ib</text>
-                <line x1="212" y1="18" x2="212" y2="28" class="w"/>
-                <line x1="212" y1="48" x2="212" y2="62" class="w"/>
-                <line x1="212" y1="18" x2="262" y2="18" class="a"/>
-                <rect x="238" y="26" width="8" height="24" class="c"/>
-                <line x1="242" y1="18" x2="242" y2="26" class="w"/>
-                <line x1="242" y1="50" x2="242" y2="62" class="w"/>
-                <text x="249" y="42">RC</text>
-                <text x="270" y="21" text-anchor="middle" class="hl">Vo</text>
-                <line x1="24" y1="62" x2="256" y2="62" class="w"/>
-                <line x1="132" y1="66" x2="146" y2="66" class="w"/>
-                <line x1="136" y1="69" x2="142" y2="69" class="w"/>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 340 110" aria-label="Sơ đồ tương đương AC tín hiệu nhỏ 2 tầng">
+                <!-- Input Vi + RG -->
+                <text x="16" y="34" text-anchor="middle" class="hl">Vi</text>
+                <line x1="28" y1="30" x2="62" y2="30" class="a"/>
+                <circle cx="48" cy="30" r="2.5" class="d"/>
+                <line x1="48" y1="30" x2="48" y2="42" class="w"/>
+                <rect x="42" y="42" width="12" height="32" class="c"/>
+                <line x1="48" y1="74" x2="48" y2="90" class="w"/>
+                <text x="37" y="62" text-anchor="end">RG</text>
+                <!-- Stage 1 controlled current source gm*vgs -->
+                <circle cx="92" cy="58" r="14" class="c"/>
+                <line x1="92" y1="48" x2="92" y2="67" class="w"/>
+                <polygon points="92,69 88,62 96,62" class="d"/>
+                <text x="92" y="18" text-anchor="middle" class="hl">gm·vgs</text>
+                <line x1="92" y1="30" x2="92" y2="44" class="w"/>
+                <line x1="92" y1="72" x2="92" y2="90" class="w"/>
+                <!-- Coupling bus RD || Rth || r_pi -->
+                <line x1="92" y1="30" x2="216" y2="30" class="a"/>
+                <!-- RD -->
+                <line x1="132" y1="30" x2="132" y2="42" class="w"/>
+                <rect x="126" y="42" width="12" height="32" class="c"/>
+                <line x1="132" y1="74" x2="132" y2="90" class="w"/>
+                <text x="142" y="62">RD</text>
+                <!-- Rth -->
+                <line x1="174" y1="30" x2="174" y2="42" class="w"/>
+                <rect x="168" y="42" width="12" height="32" class="c"/>
+                <line x1="174" y1="74" x2="174" y2="90" class="w"/>
+                <text x="184" y="62">Rth</text>
+                <!-- r_pi -->
+                <line x1="216" y1="30" x2="216" y2="42" class="w"/>
+                <rect x="210" y="42" width="12" height="32" class="c"/>
+                <line x1="216" y1="74" x2="216" y2="90" class="w"/>
+                <text x="226" y="62" class="hl">rπ</text>
+                <!-- Stage 2 controlled current source beta*ib -->
+                <circle cx="264" cy="58" r="14" class="c"/>
+                <line x1="264" y1="48" x2="264" y2="67" class="w"/>
+                <polygon points="264,69 260,62 268,62" class="d"/>
+                <text x="264" y="18" text-anchor="middle" class="hl">β·ib</text>
+                <line x1="264" y1="30" x2="264" y2="44" class="w"/>
+                <line x1="264" y1="72" x2="264" y2="90" class="w"/>
+                <!-- Output RC + Vo -->
+                <line x1="264" y1="30" x2="322" y2="30" class="a"/>
+                <line x1="298" y1="30" x2="298" y2="42" class="w"/>
+                <rect x="292" y="42" width="12" height="32" class="c"/>
+                <line x1="298" y1="74" x2="298" y2="90" class="w"/>
+                <text x="308" y="62">RC</text>
+                <text x="330" y="34" text-anchor="middle" class="hl">Vo</text>
+                <!-- Ground rail -->
+                <line x1="36" y1="90" x2="314" y2="90" class="w"/>
+                <line x1="164" y1="96" x2="184" y2="96" class="w"/>
+                <line x1="169" y1="101" x2="179" y2="101" class="w"/>
               </svg>
-              <div class="a4-fig-cap">Mạch tương đương AC: RD song song Zin2 = Rth ∥ βre</div>
+              <div class="a4-fig-cap">🔍 Hình 3: Mạch tương đương AC tín hiệu nhỏ (RL1 = RD ∥ Rth ∥ rπ) — bấm để phóng to</div>
             </div>
           </div>
         `
@@ -223,38 +287,46 @@ const LKDT_CHEATSHEET_2 = {
           <b>B3 (Bẫy chia nhánh vào đất ảo):</b> Khi $R_3$ nối tiếp $R_4$ vào cửa $(-)$ đất ảo của $IC_2$ và rẽ vào $(+)$ của $IC_3$: $U_x=U_1\frac{R_4}{R_3+R_4}$; $U_{ra1}=-\frac{R_5}{R_3+R_4}U_1$; $U_{ra2}=(1+\frac{R_6}{R_7})U_x$.<br/>
           <b>B4 (Chuỗi 3 tầng):</b> $A_v=A_{v1}A_{v2}A_{v3} \Rightarrow V_o=A_v V_1$.
           <div class="a4-fig-row single">
-            <div class="a4-fig">
-              <svg viewBox="0 0 270 78" aria-label="Op-Amp chia nhánh cầu phân áp vào đất ảo">
-                <text x="14" y="34" text-anchor="middle" class="hl">U1</text>
-                <line x1="24" y1="31" x2="36" y2="31" class="w"/>
-                <rect x="36" y="27" width="22" height="8" class="c"/>
-                <text x="47" y="23" text-anchor="middle" class="hl">R3</text>
-                <line x1="58" y1="31" x2="78" y2="31" class="a"/>
-                <circle cx="72" cy="31" r="2.2" class="d"/>
-                <text x="72" y="22" text-anchor="middle" class="hl">Ux</text>
-                <!-- Upper branch to IC2 (-) -->
-                <polyline points="72,31 72,18 96,18" class="w"/>
-                <rect x="96" y="14" width="22" height="8" class="c"/>
-                <text x="107" y="11" text-anchor="middle" class="hl">R4</text>
-                <line x1="118" y1="18" x2="146" y2="18" class="w"/>
-                <polygon points="146,10 146,34 176,22" class="c"/>
-                <text x="150" y="20">−</text><text x="150" y="30">+</text>
-                <polyline points="134,18 134,5 186,5 186,22" class="a"/>
-                <rect x="152" y="2" width="18" height="6" class="c"/>
-                <text x="161" y="10" text-anchor="middle" style="font-size:7.5px">R5</text>
-                <line x1="176" y1="22" x2="206" y2="22" class="w"/>
-                <text x="220" y="25" text-anchor="middle" class="hl">Ura1</text>
-                <polyline points="146,28 136,28 136,36" class="w"/>
-                <line x1="131" y1="36" x2="141" y2="36" class="w"/>
-                <!-- Lower branch to IC3 (+) -->
-                <polyline points="72,31 72,56 146,56" class="a"/>
-                <polygon points="146,44 146,68 176,56" class="c"/>
-                <text x="150" y="54">+</text><text x="150" y="65">−</text>
-                <line x1="176" y1="56" x2="206" y2="56" class="w"/>
-                <text x="220" y="59" text-anchor="middle" class="hl">Ura2</text>
-                <text x="112" y="72" text-anchor="middle">Ux = U1·R4/(R3+R4)</text>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 330 124" aria-label="Op-Amp chia nhánh cầu phân áp vào đất ảo">
+                <!-- Input U1 + R3 -->
+                <text x="16" y="56" text-anchor="middle" class="hl">U1</text>
+                <line x1="28" y1="52" x2="44" y2="52" class="w"/>
+                <rect x="44" y="46" width="30" height="12" class="c"/>
+                <text x="59" y="41" text-anchor="middle" class="hl">R3</text>
+                <line x1="74" y1="52" x2="104" y2="52" class="a"/>
+                <circle cx="96" cy="52" r="3" class="d"/>
+                <text x="96" y="42" text-anchor="middle" class="hl">Ux</text>
+                <!-- Upper branch -> R4 -> IC2 (-) -->
+                <polyline points="96,52 96,32 122,32" class="w"/>
+                <rect x="122" y="26" width="30" height="12" class="c"/>
+                <text x="137" y="21" text-anchor="middle" class="hl">R4</text>
+                <line x1="152" y1="32" x2="188" y2="32" class="w"/>
+                <!-- IC2 -->
+                <polygon points="188,20 188,58 228,39" class="c"/>
+                <text x="193" y="35">−</text><text x="193" y="51">+</text>
+                <!-- R5 feedback -->
+                <circle cx="174" cy="32" r="2.5" class="d"/>
+                <polyline points="174,32 174,10 242,10 242,39" class="a"/>
+                <rect x="196" y="5" width="26" height="10" class="c"/>
+                <text x="209" y="13" text-anchor="middle" style="font-size:9px">R5</text>
+                <line x1="228" y1="39" x2="274" y2="39" class="w"/>
+                <circle cx="242" cy="39" r="2.5" class="d"/>
+                <text x="294" y="43" text-anchor="middle" class="hl">Ura1</text>
+                <!-- IC2 (+) to GND -->
+                <polyline points="188,48 174,48 174,59" class="w"/>
+                <line x1="166" y1="59" x2="182" y2="59" class="w"/>
+                <line x1="169" y1="63" x2="179" y2="63" class="w"/>
+                <!-- Lower branch -> IC3 (+) -->
+                <polyline points="96,52 96,86 188,86" class="a"/>
+                <polygon points="188,72 188,110 228,91" class="c"/>
+                <text x="193" y="88">+</text><text x="193" y="104">−</text>
+                <line x1="228" y1="91" x2="274" y2="91" class="w"/>
+                <text x="294" y="95" text-anchor="middle" class="hl">Ura2</text>
+                <!-- Note -->
+                <text x="108" y="114" text-anchor="middle" class="hl">Ux = U1 · R4 / (R3 + R4)</text>
               </svg>
-              <div class="a4-fig-cap">Mạch chia nhánh (Mạch 2.3): R3–R4 phân áp vào đất ảo IC2</div>
+              <div class="a4-fig-cap">🔍 Hình 4: Mạch chia nhánh Op-Amp (Mạch 2.3) — R3, R4 tạo cầu phân áp vào đất ảo IC2</div>
             </div>
           </div>
         `
@@ -278,73 +350,102 @@ const LKDT_CHEATSHEET_2 = {
           • <i>Diode $D_1,D_2$ song song ngược $R_N$:</i> Biên độ lớn $\to$ diode dẫn $\to$ giảm $R_{N\text{td}} \to$ kéo $K_u \to 3$ $\Rightarrow$ <b>ổn định biên độ &amp; giảm méo sin</b>.<br/>
           • <i>Di pha 3 khâu FET:</i> $g_m(R_D\parallel r_{ds})\ge 29 \Rightarrow R_D\parallel r_{ds}\ge\frac{29}{g_m} \Rightarrow \mathbf{R_D \ge \left(\frac{g_m}{29}-\frac{1}{r_{ds}}\right)^{-1}}$.
           <div class="a4-fig-row">
-            <div class="a4-fig">
-              <svg viewBox="0 0 165 92" aria-label="Cầu Wien có Diode D1 D2">
-                <polygon points="62,32 62,64 94,48" class="c"/>
-                <text x="66" y="44">−</text><text x="66" y="59">+</text>
-                <!-- RN + D1, D2 -->
-                <polyline points="62,40 46,40 46,16 112,16 112,48" class="w"/>
-                <rect x="68" y="12" width="22" height="8" class="c"/>
-                <text x="79" y="10" text-anchor="middle">RN</text>
-                <polyline points="62,16 62,25 96,25 96,16" class="a"/>
-                <text x="79" y="32" text-anchor="middle" class="hl">D1 ⇄ D2</text>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 148" aria-label="Cầu Wien có Diode D1 D2">
+                <!-- Op-Amp -->
+                <polygon points="116,52 116,100 166,76" class="c"/>
+                <text x="122" y="70">−</text><text x="122" y="92">+</text>
+                <!-- Negative feedback RN + D1, D2 -->
+                <polyline points="116,64 88,64 88,22 194,22 194,76" class="w"/>
+                <rect x="124" y="16" width="36" height="12" class="c"/>
+                <text x="142" y="12" text-anchor="middle">RN</text>
+                <!-- D1, D2 parallel anti-parallel -->
+                <polyline points="112,22 112,38 172,38 172,22" class="a"/>
+                <text x="142" y="48" text-anchor="middle" class="hl">D1 ⇄ D2</text>
                 <!-- R1 to GND -->
-                <polyline points="46,40 24,40 24,48" class="w"/>
-                <rect x="20" y="48" width="8" height="18" class="c"/>
-                <text x="17" y="60" text-anchor="end">R1</text>
-                <line x1="24" y1="66" x2="24" y2="82" class="w"/>
-                <!-- Output & positive RC -->
-                <line x1="94" y1="48" x2="148" y2="48" class="w"/>
-                <text x="155" y="51" text-anchor="middle" class="hl">Ura</text>
-                <polyline points="136,48 136,72 114,72" class="a"/>
-                <rect x="96" y="68" width="18" height="8" class="c"/>
-                <text x="105" y="66" text-anchor="middle" class="hl">R</text>
-                <line x1="96" y1="72" x2="86" y2="72" class="a"/>
-                <line x1="86" y1="67" x2="86" y2="77" class="w"/>
-                <line x1="82" y1="67" x2="82" y2="77" class="w"/>
-                <text x="84" y="65" text-anchor="middle" class="hl">C</text>
-                <polyline points="82,72 52,72 52,56 62,56" class="a"/>
-                <line x1="52" y1="72" x2="52" y2="82" class="w"/>
-                <text x="48" y="80" text-anchor="end">R∥C</text>
-                <line x1="18" y1="82" x2="62" y2="82" class="w"/>
-                <line x1="35" y1="85" x2="45" y2="85" class="w"/>
+                <circle cx="88" cy="64" r="2.6" class="d"/>
+                <polyline points="88,64 48,64 48,78" class="w"/>
+                <rect x="42" y="78" width="12" height="28" class="c"/>
+                <text x="36" y="96" text-anchor="end">R1</text>
+                <line x1="48" y1="106" x2="48" y2="132" class="w"/>
+                <!-- Output -->
+                <line x1="166" y1="76" x2="262" y2="76" class="w"/>
+                <circle cx="194" cy="76" r="2.6" class="d"/>
+                <circle cx="242" cy="76" r="2.6" class="d"/>
+                <text x="278" y="80" text-anchor="middle" class="hl">Ura</text>
+                <!-- Positive feedback: series R-C -->
+                <polyline points="242,76 242,114 210,114" class="a"/>
+                <rect x="176" y="108" width="34" height="12" class="c"/>
+                <text x="193" y="104" text-anchor="middle" class="hl">R</text>
+                <line x1="176" y1="114" x2="156" y2="114" class="a"/>
+                <line x1="156" y1="106" x2="156" y2="122" class="w"/>
+                <line x1="149" y1="106" x2="149" y2="122" class="w"/>
+                <text x="152" y="102" text-anchor="middle" class="hl">C</text>
+                <polyline points="149,114 96,114 96,88 116,88" class="a"/>
+                <circle cx="96" cy="114" r="2.6" class="d"/>
+                <!-- Shunt R || C -->
+                <line x1="96" y1="114" x2="96" y2="132" class="w"/>
+                <text x="88" y="128" text-anchor="end" class="hl">R ∥ C</text>
+                <!-- GND rail -->
+                <line x1="36" y1="132" x2="112" y2="132" class="w"/>
+                <line x1="66" y1="137" x2="84" y2="137" class="w"/>
+                <line x1="71" y1="141" x2="79" y2="141" class="w"/>
               </svg>
-              <div class="a4-fig-cap">Cầu Wien + D1, D2 (ổn định biên độ)</div>
+              <div class="a4-fig-cap">🔍 Hình 5: Cầu Wien có Diode D1, D2 song song ngược RN (ổn định biên độ)</div>
             </div>
-            <div class="a4-fig">
-              <svg viewBox="0 0 165 92" aria-label="Di pha RC 3 khâu dùng FET">
-                <text x="134" y="10" text-anchor="middle" class="hl">+E</text>
-                <line x1="134" y1="12" x2="134" y2="17" class="w"/>
-                <rect x="130" y="17" width="8" height="16" class="c"/>
-                <text x="142" y="28">RD</text>
-                <line x1="134" y1="33" x2="134" y2="48" class="w"/>
-                <circle cx="134" cy="39" r="2" class="d"/>
-                <!-- 3 RC stages -->
-                <polyline points="134,39 102,39" class="a"/>
-                <line x1="102" y1="34" x2="102" y2="44" class="w"/><line x1="98" y1="34" x2="98" y2="44" class="w"/>
-                <line x1="98" y1="39" x2="72" y2="39" class="a"/>
-                <line x1="72" y1="34" x2="72" y2="44" class="w"/><line x1="68" y1="34" x2="68" y2="44" class="w"/>
-                <line x1="68" y1="39" x2="42" y2="39" class="a"/>
-                <line x1="42" y1="34" x2="42" y2="44" class="w"/><line x1="38" y1="34" x2="38" y2="44" class="w"/>
-                <text x="70" y="31" text-anchor="middle" class="hl">C – C – C</text>
-                <polyline points="38,39 20,39 20,56 121,56" class="a"/>
-                <!-- 3 shunt R -->
-                <rect x="82" y="47" width="6" height="14" class="c"/><line x1="85" y1="39" x2="85" y2="47" class="w"/><line x1="85" y1="61" x2="85" y2="82" class="w"/>
-                <rect x="52" y="47" width="6" height="14" class="c"/><line x1="55" y1="39" x2="55" y2="47" class="w"/><line x1="55" y1="61" x2="55" y2="82" class="w"/>
-                <text x="68" y="75" text-anchor="middle">R · R · R</text>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 144" aria-label="Di pha RC 3 khâu dùng FET">
+                <text x="242" y="14" text-anchor="middle" class="hl">+E</text>
+                <line x1="242" y1="18" x2="242" y2="24" class="w"/>
+                <rect x="236" y="24" width="12" height="24" class="c"/>
+                <text x="254" y="40">RD</text>
+                <line x1="242" y1="48" x2="242" y2="76" class="w"/>
+                <circle cx="242" cy="58" r="2.6" class="d"/>
+                <!-- 3 RC stages: C-C-C series -->
+                <line x1="242" y1="58" x2="188" y2="58" class="a"/>
+                <line x1="188" y1="50" x2="188" y2="66" class="w"/><line x1="182" y1="50" x2="182" y2="66" class="w"/>
+                <text x="185" y="45" text-anchor="middle" class="hl">C</text>
+                <line x1="182" y1="58" x2="136" y2="58" class="a"/>
+                <line x1="136" y1="50" x2="136" y2="66" class="w"/><line x1="130" y1="50" x2="130" y2="66" class="w"/>
+                <text x="133" y="45" text-anchor="middle" class="hl">C</text>
+                <line x1="130" y1="58" x2="84" y2="58" class="a"/>
+                <line x1="84" y1="50" x2="84" y2="66" class="w"/><line x1="78" y1="50" x2="78" y2="66" class="w"/>
+                <text x="81" y="45" text-anchor="middle" class="hl">C</text>
+                <!-- Feedback to Gate -->
+                <polyline points="78,58 34,58 34,88 220,88" class="a"/>
+                <polygon points="220,88 212,84.5 212,91.5" class="d"/>
+                <!-- 3 shunt R to GND -->
+                <circle cx="158" cy="58" r="2.4" class="d"/>
+                <line x1="158" y1="58" x2="158" y2="96" class="w"/>
+                <rect x="153" y="96" width="10" height="24" class="c"/>
+                <line x1="158" y1="120" x2="158" y2="130" class="w"/>
+                <text x="167" y="112">R</text>
+                <circle cx="106" cy="58" r="2.4" class="d"/>
+                <line x1="106" y1="58" x2="106" y2="96" class="w"/>
+                <rect x="101" y="96" width="10" height="24" class="c"/>
+                <line x1="106" y1="120" x2="106" y2="130" class="w"/>
+                <text x="115" y="112">R</text>
+                <circle cx="56" cy="58" r="2.4" class="d"/>
+                <line x1="56" y1="58" x2="56" y2="96" class="w"/>
+                <rect x="51" y="96" width="10" height="24" class="c"/>
+                <line x1="56" y1="120" x2="56" y2="130" class="w"/>
+                <text x="65" y="112">R</text>
                 <!-- FET -->
-                <circle cx="128" cy="56" r="10" class="w"/>
-                <line x1="123" y1="49" x2="123" y2="63" class="w"/>
-                <line x1="123" y1="50" x2="134" y2="50" class="w"/>
-                <line x1="123" y1="62" x2="134" y2="62" class="w"/>
-                <line x1="134" y1="62" x2="134" y2="66" class="w"/>
-                <rect x="130" y="66" width="8" height="12" class="c"/>
-                <text x="142" y="75">RS</text>
-                <line x1="134" y1="78" x2="134" y2="82" class="w"/>
-                <line x1="46" y1="82" x2="144" y2="82" class="w"/>
-                <line x1="90" y1="85" x2="100" y2="85" class="w"/>
+                <circle cx="232" cy="88" r="14" class="w"/>
+                <line x1="225" y1="77" x2="225" y2="99" class="w"/>
+                <line x1="225" y1="78" x2="242" y2="78" class="w"/>
+                <line x1="225" y1="98" x2="242" y2="98" class="w"/>
+                <!-- RS -->
+                <line x1="242" y1="98" x2="242" y2="104" class="w"/>
+                <rect x="236" y="104" width="12" height="20" class="c"/>
+                <text x="254" y="118">RS</text>
+                <line x1="242" y1="124" x2="242" y2="130" class="w"/>
+                <!-- GND rail -->
+                <line x1="46" y1="130" x2="256" y2="130" class="w"/>
+                <line x1="142" y1="135" x2="162" y2="135" class="w"/>
+                <line x1="147" y1="139" x2="157" y2="139" class="w"/>
               </svg>
-              <div class="a4-fig-cap">Di pha RC 3 khâu FET (gm·RD∥rds ≥ 29)</div>
+              <div class="a4-fig-cap">🔍 Hình 6: Di pha RC 3 khâu dùng FET (f0 = 1/2πRC√6, gm·RD∥rds ≥ 29)</div>
             </div>
           </div>
         `
@@ -365,59 +466,74 @@ const LKDT_CHEATSHEET_2 = {
           • <b>4.4 Lấy mẫu &amp; độ rộng bit:</b><br/>
           &nbsp;&nbsp;B1: $f_{s\min}=2f_{\max}$ $\to$ B2: Lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$ $\to$ B3: $T_b=\frac{T_s}{N}$.
           <div class="a4-fig-row">
-            <div class="a4-fig">
-              <svg viewBox="0 0 165 76" aria-label="DAC trọng số 4 bit">
-                <text x="14" y="17" text-anchor="middle" class="hl">b1</text>
-                <text x="14" y="33" text-anchor="middle" class="hl">b2</text>
-                <text x="14" y="49" text-anchor="middle" class="hl">b3</text>
-                <text x="14" y="65" text-anchor="middle" class="hl">b4</text>
-                <rect x="26" y="11" width="24" height="6" class="c"/><text x="38" y="9" text-anchor="middle" style="font-size:7.5px">R</text>
-                <rect x="26" y="27" width="24" height="6" class="c"/><text x="38" y="25" text-anchor="middle" style="font-size:7.5px">2R</text>
-                <rect x="26" y="43" width="24" height="6" class="c"/><text x="38" y="41" text-anchor="middle" style="font-size:7.5px">4R</text>
-                <rect x="26" y="59" width="24" height="6" class="c"/><text x="38" y="57" text-anchor="middle" style="font-size:7.5px">8R</text>
-                <line x1="22" y1="14" x2="26" y2="14" class="w"/><line x1="50" y1="14" x2="72" y2="14" class="w"/>
-                <line x1="22" y1="30" x2="26" y2="30" class="w"/><line x1="50" y1="30" x2="72" y2="30" class="w"/>
-                <line x1="22" y1="46" x2="26" y2="46" class="w"/><line x1="50" y1="46" x2="72" y2="46" class="w"/>
-                <line x1="22" y1="62" x2="26" y2="62" class="w"/><line x1="50" y1="62" x2="72" y2="62" class="w"/>
-                <line x1="72" y1="14" x2="72" y2="62" class="a"/>
-                <line x1="72" y1="38" x2="94" y2="38" class="a"/>
-                <polygon points="94,28 94,60 124,44" class="c"/>
-                <text x="98" y="41">−</text><text x="98" y="55">+</text>
-                <polyline points="84,38 84,12 136,12 136,44" class="a"/>
-                <rect x="102" y="8" width="20" height="8" class="c"/>
-                <text x="112" y="7" text-anchor="middle" class="hl">RN</text>
-                <polyline points="94,52 84,52 84,66" class="w"/>
-                <line x1="78" y1="66" x2="90" y2="66" class="w"/>
-                <line x1="124" y1="44" x2="146" y2="44" class="w"/>
-                <text x="155" y="47" text-anchor="middle" class="hl">UA</text>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 132" aria-label="DAC trọng số 4 bit">
+                <!-- 4 bit inputs -->
+                <text x="2" y="28" text-anchor="start" class="hl">b1 (MSB)</text>
+                <text x="16" y="56" text-anchor="start" class="hl">b2</text>
+                <text x="16" y="84" text-anchor="start" class="hl">b3</text>
+                <text x="2" y="112" text-anchor="start" class="hl">b4 (LSB)</text>
+                <!-- 4 weighted resistors -->
+                <line x1="48" y1="24" x2="62" y2="24" class="w"/><rect x="62" y="18" width="42" height="12" class="c"/><text x="83" y="14" text-anchor="middle">R (20k)</text><line x1="104" y1="24" x2="136" y2="24" class="w"/>
+                <line x1="48" y1="52" x2="62" y2="52" class="w"/><rect x="62" y="46" width="42" height="12" class="c"/><text x="83" y="42" text-anchor="middle">2R (40k)</text><line x1="104" y1="52" x2="136" y2="52" class="w"/>
+                <line x1="48" y1="80" x2="62" y2="80" class="w"/><rect x="62" y="74" width="42" height="12" class="c"/><text x="83" y="70" text-anchor="middle">4R (80k)</text><line x1="104" y1="80" x2="136" y2="80" class="w"/>
+                <line x1="48" y1="108" x2="62" y2="108" class="w"/><rect x="62" y="102" width="42" height="12" class="c"/><text x="83" y="98" text-anchor="middle">8R (160k)</text><line x1="104" y1="108" x2="136" y2="108" class="w"/>
+                <!-- Summing bus -->
+                <line x1="136" y1="24" x2="136" y2="108" class="a"/>
+                <circle cx="136" cy="66" r="2.8" class="d"/>
+                <line x1="136" y1="66" x2="178" y2="66" class="a"/>
+                <!-- Op-Amp -->
+                <polygon points="178,48 178,104 232,76" class="c"/>
+                <text x="184" y="69">−</text><text x="184" y="93">+</text>
+                <!-- Feedback RN -->
+                <circle cx="160" cy="66" r="2.6" class="d"/>
+                <polyline points="160,66 160,22 252,22 252,76" class="a"/>
+                <rect x="190" y="16" width="36" height="12" class="c"/>
+                <text x="208" y="12" text-anchor="middle" class="hl">RN</text>
+                <!-- (+) to GND -->
+                <polyline points="178,90 160,90 160,114" class="w"/>
+                <line x1="150" y1="114" x2="170" y2="114" class="w"/>
+                <line x1="154" y1="118" x2="166" y2="118" class="w"/>
+                <!-- Output UA -->
+                <line x1="232" y1="76" x2="270" y2="76" class="w"/>
+                <circle cx="252" cy="76" r="2.6" class="d"/>
+                <text x="284" y="80" text-anchor="middle" class="hl">UA</text>
               </svg>
-              <div class="a4-fig-cap">DAC trọng số (R, 2R, 4R, 8R)</div>
+              <div class="a4-fig-cap">🔍 Hình 7: DAC trọng số 4-bit (R, 2R, 4R, 8R + Op-Amp đảo RN)</div>
             </div>
-            <div class="a4-fig">
-              <svg viewBox="0 0 165 76" aria-label="Sơ đồ khối ADC đếm xung tiệm cận">
-                <text x="10" y="19" text-anchor="middle" class="hl">UA</text>
-                <line x1="18" y1="16" x2="30" y2="16" class="w"/>
-                <rect x="30" y="10" width="26" height="22" rx="3" class="c"/>
-                <text x="43" y="24" text-anchor="middle">So</text>
-                <line x1="56" y1="21" x2="70" y2="21" class="a"/>
-                <rect x="70" y="12" width="28" height="22" rx="3" class="c"/>
-                <text x="84" y="26" text-anchor="middle">AND</text>
-                <line x1="84" y1="34" x2="84" y2="44" class="w"/>
-                <text x="84" y="52" text-anchor="middle" style="font-size:8px">CLK</text>
-                <line x1="98" y1="23" x2="112" y2="23" class="a"/>
-                <rect x="112" y="10" width="34" height="26" rx="3" class="c"/>
-                <text x="129" y="22" text-anchor="middle" style="font-size:8px">Bộ</text>
-                <text x="129" y="31" text-anchor="middle" style="font-size:8px">đếm</text>
-                <line x1="146" y1="23" x2="156" y2="23" class="w"/>
-                <text x="159" y="26" text-anchor="middle" class="hl">UD</text>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 124" aria-label="Sơ đồ khối ADC đếm xung tiệm cận">
+                <!-- UA input -->
+                <text x="16" y="34" text-anchor="middle" class="hl">UA</text>
+                <line x1="28" y1="30" x2="54" y2="30" class="w"/>
+                <polygon points="54,30 47,26.5 47,33.5" class="d"/>
+                <!-- Comparator So -->
+                <rect x="54" y="18" width="46" height="36" rx="5" class="c"/>
+                <text x="77" y="40" text-anchor="middle">So</text>
+                <line x1="100" y1="36" x2="128" y2="36" class="a"/>
+                <polygon points="128,36 121,32.5 121,39.5" class="d"/>
+                <!-- AND gate -->
+                <rect x="128" y="20" width="48" height="36" rx="5" class="c"/>
+                <text x="152" y="42" text-anchor="middle">AND</text>
+                <line x1="152" y1="56" x2="152" y2="74" class="w"/>
+                <text x="152" y="85" text-anchor="middle">Xung nhịp</text>
+                <line x1="176" y1="38" x2="202" y2="38" class="a"/>
+                <polygon points="202,38 195,34.5 195,41.5" class="d"/>
+                <!-- Counter -->
+                <rect x="202" y="16" width="64" height="44" rx="5" class="c"/>
+                <text x="234" y="35" text-anchor="middle">Bộ đếm</text>
+                <text x="234" y="50" text-anchor="middle">xung</text>
+                <line x1="266" y1="38" x2="282" y2="38" class="w"/>
+                <text x="291" y="42" text-anchor="middle" class="hl">UD</text>
                 <!-- Feedback DAC -->
-                <polyline points="129,36 129,60 116,60" class="a"/>
-                <rect x="82" y="51" width="34" height="18" rx="3" class="c"/>
-                <text x="99" y="63" text-anchor="middle" class="hl">DAC</text>
-                <polyline points="82,60 22,60 22,26 30,26" class="a"/>
-                <text x="48" y="57" text-anchor="middle" class="hl">UM</text>
+                <polyline points="234,60 234,104 204,104" class="a"/>
+                <rect x="144" y="90" width="60" height="28" rx="5" class="c"/>
+                <text x="174" y="108" text-anchor="middle" class="hl">DAC</text>
+                <polyline points="144,104 38,104 38,44 54,44" class="a"/>
+                <polygon points="54,44 47,40.5 47,47.5" class="d"/>
+                <text x="86" y="98" text-anchor="middle" class="hl">UM</text>
               </svg>
-              <div class="a4-fig-cap">AD tiệm cận / đếm xung (dừng khi UM ≥ UA)</div>
+              <div class="a4-fig-cap">🔍 Hình 8: Sơ đồ khối AD tiệm cận / đếm xung (dừng đếm khi UM ≥ UA)</div>
             </div>
           </div>
         `
@@ -427,7 +543,7 @@ const LKDT_CHEATSHEET_2 = {
         html: R`
           • <b>Casio bấm nhanh:</b> (1) JFET bậc 2: nhập <code>X=IDSS(1-(VG-X·RS)/VP)²</code> $\to$ <code>SHIFT+CALC</code>, đoán <code>X=2</code>; (2) Song song: <code>(A⁻¹+B⁻¹)⁻¹</code>; (3) Lưu biến: <code>STO A,B,C</code>; (4) Đổi BIN$\leftrightarrow$DEC: <code>MENU 3 (Base-N)</code>; (5) Đổi tiền tố <code>k,m,µ,n</code>: phím <code>ENG</code>.<br/>
           • <b>Đơn vị vàng:</b> $\text{mA}\cdot\text{k}\Omega=\text{V}$; &nbsp; $\text{mS}\cdot\text{k}\Omega=$ số thuần.<br/>
-          • <b>5 bẫy cấm sai:</b> (1) Quên lấy $Z_{\text{in,sau}}$ làm tải tầng trước; (2) Chọn nghiệm JFET có $|V_{GS}|>|V_P|$; (3) Quên dấu trừ ở CE/CS/Op-Amp đảo/DAC đảo; (4) Viết KCL ở ngõ ra Op-Amp thay vì nút $(-)$; (5) Quên ghi đơn vị &amp; đối chiếu $V_i$ trong đề chữ với hình vẽ.
+          • <b>5 bẫy cấm sai:</b> (1) Quên lấy $Z_{\text{in,sau}}$ làm tải tầng trước; (2) Chọn nghiệm JFET có $|V_{GS}| \gt |V_P|$; (3) Quên dấu trừ ở CE/CS/Op-Amp đảo/DAC đảo; (4) Viết KCL ở ngõ ra Op-Amp thay vì nút $(-)$; (5) Quên ghi đơn vị &amp; đối chiếu $V_i$ trong đề chữ với hình vẽ.
         `
       }
     ]
