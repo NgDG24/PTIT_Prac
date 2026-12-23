@@ -128,13 +128,20 @@ const GV_PROBLEMS = [
       • Tầng 3 (KĐ đảo): $R_3 = 33\\text{ k}\\Omega$, $R_{f3} = 750\\text{ k}\\Omega$.
     `,
     solutionHtml: `
-      <p>Do tổng trở ra mỗi Op-Amp lý tưởng bằng $0$, ta tính hệ số khuếch đại từng tầng độc lập rồi nhân lại:</p>
+      <p><strong>Trình bày tự luận chuẩn:</strong> Giả thiết cả 3 KĐTT đều lý tưởng và có hồi tiếp âm nên dòng vào bằng không ($I_+ = I_- = 0$) và $U_+ = U_-$. Gọi điện áp ngõ ra các tầng lần lượt là $V_{o1}, V_{o2}, V_o$:</p>
       <ul style="margin:4px 0 0 18px">
-        <li>$A_{v1} = 1 + \\dfrac{510}{18} = 1 + 28{,}333 = \\mathbf{29{,}333}$ (KĐ không đảo).</li>
-        <li>$A_{v2} = -\\dfrac{680}{22} \\approx \\mathbf{-30{,}909}$ (KĐ đảo).</li>
-        <li>$A_{v3} = -\\dfrac{750}{33} \\approx \\mathbf{-22{,}727}$ (KĐ đảo).</li>
-        <li><strong>Tổng độ lợi:</strong> $A_v = A_{v1} A_{v2} A_{v3} \\approx \\mathbf{+20\\,606{,}1}$ (hai dấu trừ triệt tiêu thành dương).</li>
-        <li><strong>Điện áp ra:</strong> $V_o = 20\\,606{,}1 \\times 20\\,\\mu\\text{V} \\approx \\mathbf{0{,}412\\text{ V}}$ ($412{,}1\\text{ mV}$).</li>
+        <li><strong>Bước 1 — Xét tầng 1 (KĐ không đảo):</strong><br/>
+        Có $U_{+1} = V_1 \\Rightarrow U_{-1} = V_1$. Viết KCL tại nút $(-)$ tầng 1:<br/>
+        $\\dfrac{0 - V_1}{18\\text{k}} + \\dfrac{V_{o1} - V_1}{510\\text{k}} = 0 \\Rightarrow V_{o1} = \\left(1 + \\dfrac{510}{18}\\right)V_1 \\Rightarrow A_{v1} = \\dfrac{V_{o1}}{V_1} = 1 + \\dfrac{510}{18} \\approx \\mathbf{29{,}333}$.</li>
+        <li><strong>Bước 2 — Xét tầng 2 (KĐ đảo):</strong><br/>
+        Cửa $(+)$ nối đất nên $U_{-2} = U_{+2} = 0$. Viết KCL tại nút $(-)$ tầng 2:<br/>
+        $\\dfrac{V_{o1} - 0}{22\\text{k}} + \\dfrac{V_{o2} - 0}{680\\text{k}} = 0 \\Rightarrow V_{o2} = -\\dfrac{680}{22}V_{o1} \\Rightarrow A_{v2} = \\dfrac{V_{o2}}{V_{o1}} = -\\dfrac{680}{22} \\approx \\mathbf{-30{,}909}$.</li>
+        <li><strong>Bước 3 — Xét tầng 3 (KĐ đảo):</strong><br/>
+        Tương tự, $U_{-3} = U_{+3} = 0$. KCL tại nút $(-)$ tầng 3:<br/>
+        $\\dfrac{V_{o2}}{33\\text{k}} + \\dfrac{V_o}{750\\text{k}} = 0 \\Rightarrow V_o = -\\dfrac{750}{33}V_{o2} \\Rightarrow A_{v3} = -\\dfrac{750}{33} \\approx \\mathbf{-22{,}727}$.</li>
+        <li><strong>Bước 4 — Hệ số khuếch đại toàn mạch &amp; $V_o$:</strong><br/>
+        $A_v = A_{v1}\\cdot A_{v2}\\cdot A_{v3} = 29{,}333\\times(-30{,}909)\\times(-22{,}727) \\approx \\mathbf{+20\\,606{,}1}$.<br/>
+        $V_o = A_v\\cdot V_1 = 20\\,606{,}1\\times 20\\times 10^{-6} \\approx \\mathbf{0{,}412\\text{ V}}$ ($412{,}1\\text{ mV}$).</li>
       </ul>
     `
   },
@@ -145,12 +152,19 @@ const GV_PROBLEMS = [
       <strong>Cấu trúc (Trang 3, hình 2):</strong> $U_1, U_2$ vào tầng cộng đảo $IC_2$ qua $R_1, R_2$ (hồi tiếp $R_3$) tạo $U_{ra2}$; đồng thời $U_2$ vào cửa $(+)$ của $IC_1$ (mắc lặp điện áp) tạo $U_{ra1}$. Sau đó $U_{ra2}$ (qua $R_4$) và $U_{ra1}$ (qua $R_5$) cùng đưa vào cửa $(-)$ của $IC_3$ (hồi tiếp $R_6$) tạo $U_{ra}$.
     `,
     solutionHtml: `
+      <p><strong>Trình bày tự luận chuẩn:</strong> Giả thiết $IC_1, IC_2, IC_3$ là KĐTT lý tưởng có hồi tiếp âm nên $I_+ = I_- = 0$ và $U_+ = U_-$.</p>
       <ul style="margin:4px 0 0 18px">
-        <li><strong>Tại $IC_1$ (mạch lặp điện áp / Buffer):</strong> Ngõ ra nối trực tiếp về cửa $(-)$ nên $U_- = U_+ = U_2 \\Rightarrow \\mathbf{U_{ra1} = U_2}$.</li>
-        <li><strong>Tại $IC_2$ (mạch cộng đảo):</strong> $U_+ = 0 \\Rightarrow U_- = 0$. KCL tại nút $(-)$:<br/>
-        $\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2} + \\dfrac{U_{ra2}}{R_3} = 0 \\Rightarrow \\mathbf{U_{ra2} = -R_3\\left(\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2}\\right)}$.</li>
-        <li><strong>Tại $IC_3$ (mạch cộng đảo):</strong> $U_+ = 0 \\Rightarrow U_- = 0$. KCL tại nút $(-)$:<br/>
-        $\\mathbf{U_{ra} = -R_6\\left(\\dfrac{U_{ra2}}{R_4} + \\dfrac{U_{ra1}}{R_5}\\right)} = \\dfrac{R_6 R_3}{R_4}\\left(\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2}\\right) - \\dfrac{R_6}{R_5}U_2$.</li>
+        <li><strong>Bước 1 — Tìm $U_{ra1}$ (tại $IC_1$ — mạch lặp điện áp):</strong><br/>
+        Cửa $(+)$ nối với $U_2$ nên $U_{+1} = U_2$. Ngõ ra $U_{ra1}$ nối trực tiếp về cửa $(-)$ nên $U_{-1} = U_{ra1}$.<br/>
+        Vì $U_{-1} = U_{+1} \\Rightarrow \\mathbf{U_{ra1} = U_2}$.</li>
+        <li><strong>Bước 2 — Tìm $U_{ra2}$ (tại $IC_2$ — mạch cộng đảo):</strong><br/>
+        Cửa $(+)$ nối đất $\\Rightarrow U_{-2} = U_{+2} = 0$ (đất ảo). Viết KCL tại nút $(-)$ của $IC_2$:<br/>
+        $\\dfrac{U_1 - 0}{R_1} + \\dfrac{U_2 - 0}{R_2} + \\dfrac{U_{ra2} - 0}{R_3} = 0 \\Rightarrow \\dfrac{U_{ra2}}{R_3} = -\\left(\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2}\\right) \\Rightarrow \\mathbf{U_{ra2} = -R_3\\left(\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2}\\right)}$.</li>
+        <li><strong>Bước 3 — Tìm $U_{ra}$ (tại $IC_3$ — mạch cộng đảo):</strong><br/>
+        Cửa $(+)$ nối đất $\\Rightarrow U_{-3} = U_{+3} = 0$. Viết KCL tại nút $(-)$ của $IC_3$:<br/>
+        $\\dfrac{U_{ra2} - 0}{R_4} + \\dfrac{U_{ra1} - 0}{R_5} + \\dfrac{U_{ra} - 0}{R_6} = 0 \\Rightarrow \\mathbf{U_{ra} = -R_6\\left(\\dfrac{U_{ra2}}{R_4} + \\dfrac{U_{ra1}}{R_5}\\right)}$.</li>
+        <li><strong>Bước 4 — Thế $U_{ra1}, U_{ra2}$ vào $U_{ra}$:</strong><br/>
+        $U_{ra} = -R_6\\left[-\\dfrac{R_3}{R_4}\\left(\\dfrac{U_1}{R_1} + \\dfrac{U_2}{R_2}\\right) + \\dfrac{U_2}{R_5}\\right] = \\mathbf{\\dfrac{R_3 R_6}{R_1 R_4}U_1 + \\left(\\dfrac{R_3 R_6}{R_2 R_4} - \\dfrac{R_6}{R_5}\\right)U_2}$.</li>
       </ul>
     `
   },
@@ -161,33 +175,47 @@ const GV_PROBLEMS = [
       <strong>Cấu trúc (Trang 3, hình 3):</strong> $U_v$ qua $R_1$ vào cửa $(-)$ của $IC_1$ (hồi tiếp $R_2$). Ngõ ra $IC_1$ đi qua $R_3$ rồi chia làm 2 nhánh: nhánh trên qua $R_4$ vào cửa $(-)$ của $IC_2$ (hồi tiếp $R_5$) cho $U_{ra1}$; nhánh dưới vào thẳng cửa $(+)$ của $IC_3$ (KĐ không đảo với $R_6, R_7$) cho $U_{ra2}$.
     `,
     solutionHtml: `
+      <p><strong>Trình bày tự luận chuẩn:</strong> Giả thiết $IC_1, IC_2, IC_3$ là KĐTT lý tưởng có hồi tiếp âm nên $I_+ = I_- = 0$ và $U_+ = U_-$. Gọi điện áp ngõ ra của $IC_1$ là $U_{1o}$, điện áp tại nút chia nhánh sau $R_3$ là $V_x$:</p>
       <ul style="margin:4px 0 0 18px">
-        <li><strong>Bước 1 (Tầng $IC_1$ — KĐ đảo):</strong> $U_{1} = -\\dfrac{R_2}{R_1} U_v$.</li>
-        <li><strong>Bước 2 (Chú ý $R_3$ mắc nối tiếp với nhánh trên!):</strong> Vì cửa $(+)$ của $IC_3$ có $I_+ = 0$, nên toàn bộ dòng qua $R_3$ chảy thẳng vào $R_4$ rồi tới nút $(-)$ của $IC_2$ (có $U_- = 0$). Do đó $R_3$ và $R_4$ <strong>mắc nối tiếp</strong> giữa $U_1$ và đất ảo ($0\\text{ V}$)!<br/>
-        – Dòng nhánh trên: $I = \\dfrac{U_1}{R_3 + R_4} \\Rightarrow \\mathbf{U_{ra1} = -I R_5 = -\\dfrac{R_5}{R_3 + R_4}U_1 = +\\dfrac{R_2 R_5}{R_1(R_3 + R_4)}U_v}$.</li>
-        <li><strong>Bước 3 (Điện áp tại cửa $(+)$ của $IC_3$ — cầu phân áp $R_3, R_4$):</strong><br/>
-        $U_{+3} = U_1 \\cdot \\dfrac{R_4}{R_3 + R_4}$ (vì đầu phải $R_4$ đang ở đất ảo $0\\text{ V}$ của $IC_2$!).<br/>
-        – $IC_3$ là tầng KĐ không đảo: $\\mathbf{U_{ra2} = \\left(1 + \\dfrac{R_6}{R_7}\\right)U_{+3} = -\\dfrac{R_2}{R_1}\\cdot\\dfrac{R_4}{R_3 + R_4}\\left(1 + \\dfrac{R_6}{R_7}\\right)U_v}$.</li>
+        <li><strong>Bước 1 — Xét $IC_1$ (KĐ đảo):</strong><br/>
+        Cửa $(+)$ nối đất $\\Rightarrow U_{-1} = U_{+1} = 0$. Viết KCL tại nút $(-)$ của $IC_1$:<br/>
+        $\\dfrac{U_v - 0}{R_1} + \\dfrac{U_{1o} - 0}{R_2} = 0 \\Rightarrow U_{1o} = -\\dfrac{R_2}{R_1}U_v$.</li>
+        <li><strong>Bước 2 — Tìm điện áp nút chia nhánh $V_x$:</strong><br/>
+        Tại $IC_2$, cửa $(+)$ nối đất $\\Rightarrow U_{-2} = U_{+2} = 0$ (đất ảo). Tại $IC_3$, dòng vào cửa $(+)$ bằng $0$ ($I_{+3} = 0$).<br/>
+        Viết KCL tại nút $V_x$: $\\dfrac{V_x - U_{1o}}{R_3} + \\dfrac{V_x - 0}{R_4} + 0 = 0 \\Rightarrow V_x\\left(\\dfrac{1}{R_3} + \\dfrac{1}{R_4}\\right) = \\dfrac{U_{1o}}{R_3}$<br/>
+        $\\Rightarrow V_x = U_{1o}\\cdot\\dfrac{R_4}{R_3 + R_4} = -\\dfrac{R_2 R_4}{R_1(R_3 + R_4)}U_v$.</li>
+        <li><strong>Bước 3 — Tìm $U_{ra1}$ (tại $IC_2$ — KĐ đảo):</strong><br/>
+        Viết KCL tại nút $(-)$ của $IC_2$ ($U_{-2} = 0$):<br/>
+        $\\dfrac{V_x - 0}{R_4} + \\dfrac{U_{ra1} - 0}{R_5} = 0 \\Rightarrow U_{ra1} = -\\dfrac{R_5}{R_4}V_x = \\mathbf{+\\dfrac{R_2 R_5}{R_1(R_3 + R_4)}U_v}$.</li>
+        <li><strong>Bước 4 — Tìm $U_{ra2}$ (tại $IC_3$ — KĐ không đảo):</strong><br/>
+        Có $U_{+3} = V_x \\Rightarrow U_{-3} = V_x$. Viết KCL tại nút $(-)$ của $IC_3$:<br/>
+        $\\dfrac{0 - V_x}{R_7} + \\dfrac{U_{ra2} - V_x}{R_6} = 0 \\Rightarrow U_{ra2} = \\left(1 + \\dfrac{R_6}{R_7}\\right)V_x = \\mathbf{-\\left(1 + \\dfrac{R_6}{R_7}\\right)\\dfrac{R_2 R_4}{R_1(R_3 + R_4)}U_v}$.</li>
       </ul>
-      <p style="margin:6px 0 0;color:var(--accent)"><strong>⚠️ Bẫy cực hay nhầm:</strong> Rất nhiều bạn tưởng $R_3$ không có sụt áp, nhưng vì $R_4$ kéo dòng xuống đất ảo của $IC_2$ nên $R_3$ <em>có dòng chảy qua</em> và tạo thành cầu phân áp $R_3, R_4$!</p>
+      <p style="margin:6px 0 0;color:var(--accent)"><strong>⚠️ Bẫy cực hay nhầm:</strong> Không được bỏ qua $R_3$ vì $R_4$ kéo dòng về đất ảo $0\\text{ V}$ của $IC_2$, tạo thành cầu phân áp $R_3, R_4$ cho nút $V_x$!</p>
     `
   },
   {
-    id: "gv_2_4", group: "c2", badge: "Câu 2 · Mạch 2.4", tag: "Lặp áp + Cầu phân áp + Cộng đảo",
-    title: "Mạch 2 IC (IC₁ lặp áp + cầu phân áp R₂, R₃ → IC₂ cộng đảo) — Tìm Ura1, Ura",
+    id: "gv_2_4", group: "c2", badge: "Câu 2 · Mạch 2.4", tag: "KĐ không đảo (IC₁) + Cộng đảo (IC₂)",
+    title: "Mạch 2 IC (IC₁ KĐ không đảo qua R₂, R₃ → IC₂ cộng đảo với U₂) — Tìm Ura1, Ura",
     promptHtml: `
-      <strong>Cấu trúc (Trang 3, hình 4):</strong> $U_1$ qua $R_1$ vào cửa $(+)$ của $IC_1$ (mắc lặp điện áp) tạo $U_{ra1}$. Tại $U_{ra1}$ nối cầu phân áp $R_2, R_3$ xuống đất lấy điểm giữa là $U_2$. Sau đó $U_{ra1}$ qua $R_4$ và $U_2$ qua $R_5$ cùng đưa vào cửa $(-)$ của $IC_2$ (hồi tiếp $R_6$) tạo $U_{ra}$.
+      <strong>Cấu trúc (Trang 3, hình 4):</strong> $U_1$ qua $R_1$ vào cửa $(+)$ của $IC_1$. Ngõ ra $U_{ra1}$ của $IC_1$ hồi tiếp về cửa $(-)$ qua cầu phân áp $R_2$ (nối từ $U_{ra1}$) và $R_3$ (xuống đất). Sau đó $U_{ra1}$ (qua $R_4$) và nguồn độc lập $U_2$ (qua $R_5$) cùng đưa vào cửa $(-)$ của $IC_2$ (hồi tiếp $R_6$) tạo $U_{ra}$.
     `,
     solutionHtml: `
+      <p><strong>Trình bày tự luận chuẩn:</strong> Giả thiết $IC_1, IC_2$ là KĐTT lý tưởng có hồi tiếp âm nên $I_+ = I_- = 0$ và $U_+ = U_-$.</p>
       <ul style="margin:4px 0 0 18px">
-        <li><strong>Tại $IC_1$ (lặp áp):</strong> Vì $I_+ = 0$ nên không có sụt áp trên $R_1 \\Rightarrow \\mathbf{U_{ra1} = U_1}$.</li>
-        <li><strong>Tại nút $U_2$ (chú ý nhánh $R_5$ kéo về đất ảo $0\\text{ V}$ của $IC_2$!):</strong><br/>
-        Vì cửa $(-)$ của $IC_2$ ở mức $0\\text{ V}$, nên $R_5$ mắc song song với $R_3$ xuống đất ảo!<br/>
-        KCL tại nút $U_2$: $\\dfrac{U_2 - U_{ra1}}{R_2} + \\dfrac{U_2}{R_3} + \\dfrac{U_2}{R_5} = 0 \\Rightarrow U_2 = U_{ra1}\\dfrac{R_3 \\parallel R_5}{R_2 + (R_3 \\parallel R_5)}$.</li>
-        <li><strong>Tại $IC_2$ (cộng đảo):</strong><br/>
-        $\\mathbf{U_{ra} = -R_6\\left(\\dfrac{U_{ra1}}{R_4} + \\dfrac{U_2}{R_5}\\right)} = -R_6 U_1\\left(\\dfrac{1}{R_4} + \\dfrac{R_3 \\parallel R_5}{R_5[R_2 + (R_3 \\parallel R_5)]}\\right)$.</li>
+        <li><strong>Bước 1 — Tìm $U_{ra1}$ (tại $IC_1$ — mạch KĐ không đảo):</strong><br/>
+        – Do $I_{+1} = 0$ nên không có dòng qua $R_1 \\Rightarrow$ không có sụt áp trên $R_1 \\Rightarrow U_{+1} = U_1$.<br/>
+        – Vì $IC_1$ có hồi tiếp âm qua $R_2, R_3$ nên $U_{-1} = U_{+1} = U_1$.<br/>
+        – Viết KCL tại nút $(-)$ của $IC_1$ (điểm giữa $R_2$ và $R_3$):<br/>
+        $\\dfrac{0 - U_1}{R_3} + \\dfrac{U_{ra1} - U_1}{R_2} = 0 \\Rightarrow \\dfrac{U_{ra1}}{R_2} = U_1\\left(\\dfrac{1}{R_2} + \\dfrac{1}{R_3}\\right) \\Rightarrow \\mathbf{U_{ra1} = \\left(1 + \\dfrac{R_2}{R_3}\\right)U_1}$.</li>
+        <li><strong>Bước 2 — Tìm $U_{ra}$ (tại $IC_2$ — mạch cộng đảo):</strong><br/>
+        – Cửa $(+)$ của $IC_2$ nối đất $\\Rightarrow U_{-2} = U_{+2} = 0$ (đất ảo).<br/>
+        – Viết KCL tại nút $(-)$ của $IC_2$:<br/>
+        $\\dfrac{U_{ra1} - 0}{R_4} + \\dfrac{U_2 - 0}{R_5} + \\dfrac{U_{ra} - 0}{R_6} = 0 \\Rightarrow \\mathbf{U_{ra} = -R_6\\left(\\dfrac{U_{ra1}}{R_4} + \\dfrac{U_2}{R_5}\\right)}$.</li>
+        <li><strong>Bước 3 — Thế $U_{ra1}$ vào $U_{ra}$:</strong><br/>
+        $\\mathbf{U_{ra} = -\\dfrac{R_6}{R_4}\\left(1 + \\dfrac{R_2}{R_3}\\right)U_1 - \\dfrac{R_6}{R_5}U_2}$.</li>
       </ul>
-      <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted)"><em>Ghi chú:</em> Nếu đề ghi sẵn $U_2$ là một nguồn độc lập (không lấy từ cầu phân áp), chỉ cần giữ nguyên $U_{ra} = -R_6(U_1/R_4 + U_2/R_5)$.</p>
+      <p style="margin:6px 0 0;color:var(--primary)"><strong>💡 Lưu ý nhìn kỹ hình gốc:</strong> Dây hồi tiếp từ cửa $(-)$ của $IC_1$ nối xuống điểm giữa $R_2$ và $R_3$ nên $IC_1$ là <strong>KĐ không đảo</strong> ($1 + R_2/R_3$), không phải mạch lặp áp!</p>
     `
   },
 

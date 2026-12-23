@@ -325,13 +325,13 @@ const LKDT_CHEATSHEET_2 = {
         `
       },
       {
-        id: "cs2_3", title: "CÂU 2 · OP-AMP (Tính từ tầng đầu sang tầng cuối)",
+        id: "cs2_3", title: "CÂU 2 · OP-AMP (Trình bày tự luận bằng KCL tại nút −)",
         html: R`
-          <b>Quy trình chung:</b> $I_+=I_-=0$; có hồi tiếp âm $\Rightarrow U_-=U_+$; viết KCL tại nút $(-)$, <b>không viết tại ngõ ra</b>.<br/>
-          • <b>Mạch 1 (Chuỗi 3 tầng):</b> $A_{v1}=1+\frac{R_{f1}}{R_1}$; $A_{v2}=-\frac{R_{f2}}{R_2}$; $A_{v3}=-\frac{R_{f3}}{R_3} \Rightarrow A=A_{v1}A_{v2}A_{v3}$, $V_o=A\cdot V_1$.<br/>
-          • <b>Mạch 2 (IC1 lặp, IC2 &amp; IC3 cộng đảo):</b> $U_{ra1}=U_2$; $U_{ra2}=-R_3\left(\frac{U_1}{R_1}+\frac{U_2}{R_2}\right)$; $U_{ra}=-R_6\left(\frac{U_{ra2}}{R_4}+\frac{U_{ra1}}{R_5}\right)$.<br/>
-          • <b>Mạch 3 (Chia nhánh đất ảo):</b> $U_{1o}=-\frac{R_2}{R_1}U_v$; $V_x=U_{1o}\frac{R_4}{R_3+R_4}$; $U_{ra1}=-\frac{R_5}{R_4}V_x$; $U_{ra2}=\left(1+\frac{R_6}{R_7}\right)V_x$.<br/>
-          • <b>Mạch 4 (IC1 lặp, $R_2$–$R_3$ phân áp, IC2 cộng đảo):</b> $U_{ra1}=U_1$; $V_x=\frac{R_3}{R_2+R_3}U_1$; $U_{ra}=-R_6\left(\frac{V_x}{R_4}+\frac{U_2}{R_5}\right)$.
+          <b>Mở bài chuẩn:</b> KĐTT lý tưởng có hồi tiếp âm $\Rightarrow I_+=I_-=0$ và $U_-=U_+$. Viết KCL tại nút $(-)$, <b>không viết tại ngõ ra</b>.<br/>
+          • <b>Mạch 1 (3 tầng):</b> KCL tầng 1: $\frac{-V_1}{R_1}+\frac{V_{o1}-V_1}{R_{f1}}=0 \Rightarrow A_{v1}=1+\frac{R_{f1}}{R_1}$; tầng 2, 3 (đảo): $A_{v2}=-\frac{R_{f2}}{R_2}$, $A_{v3}=-\frac{R_{f3}}{R_3} \Rightarrow V_o=A_{v1}A_{v2}A_{v3}V_1$.<br/>
+          • <b>Mạch 2 (IC1 lặp, IC2 &amp; IC3 cộng đảo):</b> $U_{ra1}=U_2$; KCL IC2: $\frac{U_1}{R_1}+\frac{U_2}{R_2}+\frac{U_{ra2}}{R_3}=0 \Rightarrow U_{ra2}=-R_3(\frac{U_1}{R_1}+\frac{U_2}{R_2})$; KCL IC3: $U_{ra}=-R_6(\frac{U_{ra2}}{R_4}+\frac{U_{ra1}}{R_5})$.<br/>
+          • <b>Mạch 3 (Chia nhánh đất ảo):</b> $U_{1o}=-\frac{R_2}{R_1}U_v$; KCL nút $V_x$: $\frac{V_x-U_{1o}}{R_3}+\frac{V_x}{R_4}=0 \Rightarrow V_x=U_{1o}\frac{R_4}{R_3+R_4}$; $U_{ra1}=-\frac{R_5}{R_4}V_x$; $U_{ra2}=(1+\frac{R_6}{R_7})V_x$.<br/>
+          • <b>Mạch 4 (IC1 không đảo qua $R_2,R_3$ → IC2 cộng đảo):</b> $I_{+1}=0 \Rightarrow U_{-1}=U_1$; KCL nút $(-)$ IC1: $\frac{-U_1}{R_3}+\frac{U_{ra1}-U_1}{R_2}=0 \Rightarrow U_{ra1}=(1+\frac{R_2}{R_3})U_1$; KCL IC2: $U_{ra}=-R_6(\frac{U_{ra1}}{R_4}+\frac{U_2}{R_5})$.
           <div class="a4-fig-row single">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 330 124" aria-label="Op-Amp chia nhánh cầu phân áp vào đất ảo">
