@@ -38,22 +38,18 @@ function openCs2Zoom(figEl) {
 
 const LKDT_CHEATSHEET_2 = {
   side1: {
-    title: "CHEATSHEET 2 (MẶT 1/2) — Thứ tự giải Câu 1 (KĐ Đa tầng) & Câu 2 (Op-Amp)",
+    title: "CHEATSHEET 2 (MẶT 1/2) — Quy ước SI & Thứ tự giải Câu 1 (KĐ Đa tầng), Câu 2 (Op-Amp)",
     col1: [
       {
-        id: "cs2_1", title: "CÂU 1 · B1→B3: Mã màu, Tên mạch, DC & Hệ số S",
+        id: "cs2_1", title: "0. Quy ước SI & CÂU 1 · (a)→(c): Mã màu, Tên mạch, DC & S",
         html: R`
-          <b>B1 (Ý a — 4 vạch màu):</b> Đen(0) Nâu(1,$\pm 1\%$) Đỏ(2,$\pm 2\%$) Cam(3) Vàng(4) Lục(5) Lam(6) Tím(7) Xám(8) Trắng(9). V1–V2: 2 số; V3: $\times 10^n$ (Kim $\times 0{,}1$, Bạc $\times 0{,}01$); V4: Kim $\pm 5\%$, Bạc $\pm 10\%$.<br/>
-          <b>B2 (Ý b — Tên mạch):</b> Có tụ nối giữa 2 tầng $\Rightarrow$ <b>KĐ 2 tầng ghép RC</b> (CS–CE / CS–CS / CE–CE). $Q_1$ dưới nối tiếp $Q_2$ trên có $C_1$ nối đất $B_2 \Rightarrow$ <b>Cascode (CE–CB)</b>.<br/>
-          <b>B3 (Ý c — Giải DC từng tầng riêng, mọi tụ HỞ MẠCH):</b><br/>
-          • <i>JFET tự phân cực ($V_G=0$):</i><br/>
-          &nbsp;&nbsp;(1) $V_{GS}=-I_D R_S$ $\to$ (2) Thế vào $I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$ (Casio <code>SOLVE</code>, đoán <code>X=2</code>)<br/>
-          &nbsp;&nbsp;(3) Chọn $0 \lt I_{DQ} \lt I_{DSS}$ ($V_P \lt V_{GSQ} \le 0$) $\to$ (4) $V_{DSQ}=V_{DD}-I_{DQ}(R_D+R_S)$ ($V_{DSQ} \gt V_{GSQ}-V_P$).<br/>
-          • <i>BJT phân áp 4R:</i><br/>
-          &nbsp;&nbsp;(1) $V_{th}=V_{CC}\frac{R_2}{R_1+R_2}$; $R_{th}=\frac{R_1 R_2}{R_1+R_2}$ $\to$ (2) $I_B=\frac{V_{th}-0{,}7}{R_{th}+(\beta+1)R_E}$<br/>
-          &nbsp;&nbsp;(3) $I_C=\beta I_B$; $I_E=(\beta+1)I_B$ $\to$ (4) $V_{CE}=V_{CC}-I_C R_C-I_E R_E$ ($V_{CE} \gt 0{,}2\text{V}$)<br/>
-          &nbsp;&nbsp;(5) <b>Hệ số ổn định nhiệt:</b> $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.<br/>
-          • <i>Cascode (3 trở $R_{B1},R_{B2},R_{B3}$, tổng $R_\Sigma$):</i> $V_{B1}\approx V_{CC}\frac{R_{B3}}{R_\Sigma}$; $V_{B2}\approx V_{CC}\frac{R_{B2}+R_{B3}}{R_\Sigma}$; $I_{E1}=\frac{V_{B1}-0{,}7}{R_E}\approx I_{C1}\approx I_{C2}$; $V_{C1}=V_{B2}-0{,}7$; $V_{CE1}=V_{C1}-V_{E1}$; $V_{CE2}=(V_{CC}-I_{C2}R_C)-V_{C1}$.
+          <b>0. Quy ước SI:</b> Làm toàn bộ bằng <b>SI (A, Ω, V, S)</b>, cuối bài đổi sang mA, kΩ, mS. Giả thiết $V_{BE}=0{,}7\text{V}$ (Si), $V_T=0{,}026\text{V}$, $I_G=0$. DC trước (tụ hở) $\to$ AC sau (tụ thành dây, nguồn DC nối đất, tụ bypass bỏ $R$ song song).<br/>
+          <b>(a) Mã màu 4 vạch:</b> Viết $R=ab\times 10^n$. Đen(0) Nâu(1,$\pm 1\%$) Đỏ(2,$\pm 2\%$) Cam(3) Vàng(4) Lục(5) Lam(6) Tím(7) Xám(8) Trắng(9); Kim ($\times 0{,}1,\pm 5\%$), Bạc ($\times 0{,}01,\pm 10\%$).<br/>
+          <b>(b) Tên mạch:</b> KĐ đa tầng <b>ghép RC (ghép tụ)</b> (CS–CE / CS–CS / CE–CE) hoặc <b>Cascode</b> ($Q_2$ CB chồng lên $Q_1$ CE).<br/>
+          <b>(c) Phân tích DC (tính riêng từng tầng):</b><br/>
+          • <i>JFET tự phân cực:</i> (1) $I_G=0 \Rightarrow V_G=0, V_{GS}=-I_D R_S$ $\to$ (2) Thế vào Shockley $I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$ $\to$ (3) Giải bậc 2 (Casio <code>SOLVE</code> theo SI, đoán <code>X=0.003</code>), <b>loại nghiệm $\gt I_{DSS}$</b> $\to$ (4) Tính $V_{GS}$, $V_{DS}=V_{DD}-I_D(R_D+R_S)$ $\to$ (5) Kiểm tra $V_{DS}\gt 0$ và $V_P \lt V_{GS} \le 0$.<br/>
+          • <i>BJT phân áp:</i> (1) $V_{TH}=V_{CC}\frac{R_2}{R_1+R_2}$; $R_{TH}=R_1\parallel R_2$ $\to$ (2) $I_B=\frac{V_{TH}-V_{BE}}{R_{TH}+(\beta+1)R_E}$ $\to$ (3) $I_C=\beta I_B$; $I_E=(\beta+1)I_B$ $\to$ (4) $V_{CE}=V_{CC}-I_C R_C-I_E R_E$ ($\gt 0{,}2\text{V}$) $\to$ (5) <b>Ổn định nhiệt:</b> $S=\dfrac{(1+\beta)(1+R_{TH}/R_E)}{1+\beta+R_{TH}/R_E}$.<br/>
+          • <i>Cascode:</i> Bỏ qua $I_B$, $R_\Sigma=R_{B1}+R_{B2}+R_{B3} \Rightarrow V_{B1}=V_{CC}\frac{R_{B3}}{R_\Sigma}$, $V_{B2}=V_{CC}\frac{R_{B2}+R_{B3}}{R_\Sigma}$; $V_{E1}=V_{B1}-0{,}7$; $I_E=\frac{V_{E1}}{R_E}\approx I_C$; $V_{C2}=V_{CC}-I_C R_C$; $V_{E2}=V_{C1}=V_{B2}-0{,}7 \Rightarrow V_{CE1}, V_{CE2}$.
           <div class="a4-fig-row">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 320 156" aria-label="KĐ 2 tầng ghép RC JFET + BJT">
@@ -208,18 +204,16 @@ const LKDT_CHEATSHEET_2 = {
     ],
     col2: [
       {
-        id: "cs2_2", title: "CÂU 1 · B4→B5: Vẽ AC & Tính Av, Vo, Zin, Zout",
+        id: "cs2_2", title: "CÂU 1 · (d)→(e): Vẽ AC & Tính Av, Vo, Zin, Zout (SI)",
         html: R`
-          <b>B4 (Ý d — Mạch tương đương AC):</b> Tụ nối tầng &amp; tụ rẽ mạch ($C_S, C_E, C_1$) $\to$ <b>dây dẫn</b>; nguồn DC $\to$ <b>nối đất</b>.<br/>
-          <b>B5 (Ý e — Tính TỪ PHẢI SANG TRÁI để lấy $Z_{\text{in2}}$ làm tải tầng 1!):</b><br/>
-          &nbsp;&nbsp;(1) <i>Tham số nội:</i> JFET: $g_{m0}=\frac{2I_{DSS}}{|V_P|}$, $g_m=g_{m0}\left(1-\frac{V_{GSQ}}{V_P}\right)$; BJT: $r_e=\frac{26\text{mV}}{I_E}$, $r_\pi=\beta r_e$.<br/>
-          &nbsp;&nbsp;(2) <i>Tầng 2 ($Z_{\text{in2}}, A_{v2}, Z_{\text{out}}$):</i><br/>
-          &nbsp;&nbsp;&nbsp;– BJT (CE có $C_E$): $Z_{\text{in2}}=R_{th2}\parallel r_\pi=\dfrac{R_{th2}\cdot r_\pi}{R_{th2}+r_\pi}$ ($r_\pi=\beta r_{e2}$); $A_{v2}=-\frac{R_{C2}}{r_{e2}}$; $Z_{\text{out}}=R_{C2}$.<br/>
-          &nbsp;&nbsp;&nbsp;– JFET (CS có $C_S$): $Z_{\text{in2}}=R_{G2}$; $A_{v2}=-g_{m2}R_{D2}$; $Z_{\text{out}}=R_{D2}$.<br/>
-          &nbsp;&nbsp;(3) <i>Tầng 1 (tải $R_{L1}=R_{D1\text{ (hoặc }C1)}\parallel Z_{\text{in2}}=\dfrac{R\cdot Z_{\text{in2}}}{R+Z_{\text{in2}}}$):</i><br/>
-          &nbsp;&nbsp;&nbsp;– Tầng 1 JFET: $A_{v1}=-g_{m1}R_{L1}$; $Z_{\text{in}}=R_{G1}$. (BJT: $A_{v1}=-\frac{R_{L1}}{r_{e1}}$; $Z_{\text{in}}=R_{th1}\parallel r_{\pi 1}$).<br/>
-          &nbsp;&nbsp;(4) <i>Toàn mạch:</i> $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; $\mathbf{V_o=A_v\cdot V_i}$; $\text{dB}=20\log|A_v|$.<br/>
-          &nbsp;&nbsp;(5) <i>Riêng Cascode:</i> $A_{v1}=-1$, $A_{v2}=+\frac{R_C}{r_{e2}}\Rightarrow A_v=-\frac{R_C}{r_e}$; $Z_{\text{in}}=R_{B2}\parallel R_{B3}\parallel\beta r_e$; $Z_{\text{out}}=R_C$.
+          <b>(d) Vẽ mạch AC tương đương:</b> (1) Tụ ghép, $C_S, C_E$ thành dây dẫn; $+V_{CC}/+V_{DD}$ nối đất $\to$ (2) $R_S, R_E$ bị bypass nên loại $\to$ (3) JFET: $R_G$ xuống đất, $g_m v_{gs}\parallel R_D$ $\to$ (4) Nối tầng: $R_D\parallel R_1\parallel R_2\parallel r_\pi$ $\to$ (5) BJT: $r_\pi$ (B–E), $\beta i_b\parallel R_C$, lấy $V_o$ trên $R_C$.<br/>
+          <b>(e) Tính AC (8 bước theo SI: $A, \Omega, V, S$):</b><br/>
+          &nbsp;&nbsp;(1) $g_m=\dfrac{2I_{DSS}}{|V_P|}\left(1-\dfrac{V_{GS}}{V_P}\right)$; &nbsp; (2) $r_e=\dfrac{0{,}026}{I_E}$; $r_\pi=\beta r_e$.<br/>
+          &nbsp;&nbsp;(3) $Z_{in2}=R_{TH}\parallel r_\pi=\dfrac{R_{TH}\cdot r_\pi}{R_{TH}+r_\pi}$ (nếu tầng 2 là JFET: $Z_{in2}=R_G$).<br/>
+          &nbsp;&nbsp;(4) $A_{v1}=-g_m(R_D\parallel Z_{in2})$ (nếu tầng 1 là BJT: $A_{v1}=-\dfrac{R_C\parallel Z_{in2}}{r_e}$).<br/>
+          &nbsp;&nbsp;(5) $A_{v2}=-\dfrac{R_C}{r_e}$ (nếu tầng 2 là JFET: $A_{v2}=-g_m R_D$).<br/>
+          &nbsp;&nbsp;(6) $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; &nbsp; (7) $\mathbf{V_o=A_v\cdot V_i}$; &nbsp; (8) $Z_{in}=$ tầng đầu, $Z_{out}=$ tầng cuối.<br/>
+          • <i>Riêng Cascode:</i> $C_1$ nối đất $B_2 \Rightarrow R_{B1}$ không vào $Z_{in}$. $r_e=\frac{0{,}026}{I_E}$; $A_{v1}\approx -1$, $A_{v2}\approx\frac{R_C}{r_e} \Rightarrow A_v\approx -\frac{R_C}{r_e}$; $Z_{in}=R_{B2}\parallel R_{B3}\parallel\beta r_e$; $Z_{out}=R_C$.
           <div class="a4-fig-row single">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 340 110" aria-label="Sơ đồ tương đương AC tín hiệu nhỏ 2 tầng">
@@ -280,12 +274,13 @@ const LKDT_CHEATSHEET_2 = {
         `
       },
       {
-        id: "cs2_3", title: "CÂU 2 · B1→B4: Giải Op-Amp nhiều tầng",
+        id: "cs2_3", title: "CÂU 2 · OP-AMP (Tính từ tầng đầu sang tầng cuối)",
         html: R`
-          <b>B1:</b> Ghi $I_+=I_-=0$ và hồi tiếp âm $\Rightarrow U_+=U_-$ (nếu $(+)$ nối đất $\Rightarrow U_-=0$).<br/>
-          <b>B2:</b> Tính từng IC từ trái sang phải: <i>Lặp áp</i> $U_{ra}=U_v$; <i>Đảo</i> $-\frac{R_f}{R_1}U_v$; <i>Không đảo</i> $(1+\frac{R_f}{R_1})U_v$; <i>Cộng đảo</i> $-R_f\sum\frac{U_k}{R_k}$.<br/>
-          <b>B3 (Bẫy chia nhánh vào đất ảo):</b> Khi $R_3$ nối tiếp $R_4$ vào cửa $(-)$ đất ảo của $IC_2$ và rẽ vào $(+)$ của $IC_3$: $U_x=U_1\frac{R_4}{R_3+R_4}$; $U_{ra1}=-\frac{R_5}{R_3+R_4}U_1$; $U_{ra2}=(1+\frac{R_6}{R_7})U_x$.<br/>
-          <b>B4 (Chuỗi 3 tầng):</b> $A_v=A_{v1}A_{v2}A_{v3} \Rightarrow V_o=A_v V_1$.
+          <b>Quy trình chung:</b> $I_+=I_-=0$; có hồi tiếp âm $\Rightarrow U_-=U_+$; viết KCL tại nút $(-)$, <b>không viết tại ngõ ra</b>.<br/>
+          • <b>Mạch 1 (Chuỗi 3 tầng):</b> $A_{v1}=1+\frac{R_{f1}}{R_1}$; $A_{v2}=-\frac{R_{f2}}{R_2}$; $A_{v3}=-\frac{R_{f3}}{R_3} \Rightarrow A=A_{v1}A_{v2}A_{v3}$, $V_o=A\cdot V_1$.<br/>
+          • <b>Mạch 2 (IC1 lặp, IC2 &amp; IC3 cộng đảo):</b> $U_{ra1}=U_2$; $U_{ra2}=-R_3\left(\frac{U_1}{R_1}+\frac{U_2}{R_2}\right)$; $U_{ra}=-R_6\left(\frac{U_{ra2}}{R_4}+\frac{U_{ra1}}{R_5}\right)$.<br/>
+          • <b>Mạch 3 (Chia nhánh đất ảo):</b> $U_{1o}=-\frac{R_2}{R_1}U_v$; $V_x=U_{1o}\frac{R_4}{R_3+R_4}$; $U_{ra1}=-\frac{R_5}{R_4}V_x$; $U_{ra2}=\left(1+\frac{R_6}{R_7}\right)V_x$.<br/>
+          • <b>Mạch 4 (IC1 lặp, $R_2$–$R_3$ phân áp, IC2 cộng đảo):</b> $U_{ra1}=U_1$; $V_x=\frac{R_3}{R_2+R_3}U_1$; $U_{ra}=-R_6\left(\frac{V_x}{R_4}+\frac{U_2}{R_5}\right)$.
           <div class="a4-fig-row single">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 330 124" aria-label="Op-Amp chia nhánh cầu phân áp vào đất ảo">
@@ -453,18 +448,12 @@ const LKDT_CHEATSHEET_2 = {
     ],
     col2: [
       {
-        id: "cs2_5", title: "CÂU 4 · B1→B3: Giải 4 dạng DAC & ADC",
+        id: "cs2_5", title: "CÂU 4 · DAC, ADC & LẤY MẪU (Theo đúng thứ tự bước)",
         html: R`
-          • <b>4.1 DAC trọng số ($R,2R,4R,8R$):</b><br/>
-          &nbsp;&nbsp;B1: $|1\,U_{\text{LSB}}|=U_{ch}\frac{R_N}{2^{N-1}R}$ (mạch đảo có dấu $-$).<br/>
-          &nbsp;&nbsp;B2: Đổi $U_D$ sang thập phân $D \Rightarrow U_A=-D\cdot |1\,U_{\text{LSB}}|$.<br/>
-          &nbsp;&nbsp;B3: Toàn thang: $U_{FS}=-(2^N-1)|1\,U_{\text{LSB}}|$. (Thang $R\text{–}2R$: $U_A=-U_{ch}\frac{R_N}{R}\frac{D}{2^N}$).<br/>
-          • <b>4.2 DAC 8-bit IC DA806:</b><br/>
-          &nbsp;&nbsp;B1: $I_{\text{ref}}=\frac{U_{\text{REF}}}{R_{14}}$; $1\,U_{\text{LSB}}=\frac{I_{\text{ref}}R_N}{256}$ ($R_N=R_{14}\Rightarrow\frac{U_{\text{REF}}}{256}$). B2: $U_{FS}=255\,U_{\text{LSB}}$.<br/>
-          • <b>4.3 AD tiệm cận / đếm xung ($N$ bit):</b><br/>
-          &nbsp;&nbsp;B1: $\Delta U=\frac{U_{A\max}}{2^N-1}$. B2: Tính $k=U_A/\Delta U$; lập bảng $U_M=k\Delta U$ (đếm dừng khi $U_M\ge U_A$, hoặc thử từ MSB giữ bit nếu $\le U_A$) $\Rightarrow$ đổi $k$ sang nhị phân $N$-bit.<br/>
-          • <b>4.4 Lấy mẫu &amp; độ rộng bit:</b><br/>
-          &nbsp;&nbsp;B1: $f_{s\min}=2f_{\max}$ $\to$ B2: Lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$ $\to$ B3: $T_b=\frac{T_s}{N}$.
+          • <b>4.1 DAC trọng số ($R,2R,4R,8R$):</b> (1) $1U_{\text{LSB}}=\frac{R_N}{R}\cdot\frac{U_{ch}}{2^{N-1}}$ $\to$ (2) $U_A=-D_{(10)}\cdot U_{\text{LSB}}$ (dấu âm do mạch đảo) $\to$ (3) Toàn thang: $U_{FS}=(2^N-1)U_{\text{LSB}}$.<br/>
+          • <b>4.2 DAC 8-bit DA806:</b> (1) $I_{\text{ref}}=\frac{U_{\text{REF}}}{R_{14}}$ $\to$ (2) $1U_{\text{LSB}}=\frac{I_{\text{ref}}R_N}{256}$ ($R_N=R_{14}\Rightarrow\frac{U_{\text{REF}}}{256}$) $\to$ (3) $U_{FS}=255\,U_{\text{LSB}}$.<br/>
+          • <b>4.3 ADC tiệm cận ($N$ bit):</b> (1) $\Delta U=\frac{U_{A\max}}{2^N-1}$ $\to$ (2) Thử từng bit từ <b>MSB → LSB</b> (trọng số $8\Delta U, 4\Delta U, 2\Delta U, \Delta U$), <b>giữ bit nếu tổng chưa vượt $U_A$</b>, vượt thì bỏ ($0$).<br/>
+          • <b>4.4 Lấy mẫu:</b> (1) $f_{s\min}=2f_{\max}$ $\to$ (2) Lớn hơn $p\% \Rightarrow f_s=(1+p)f_{s\min}$; $T_s=\frac{1}{f_s}$ $\to$ (3) Độ rộng mỗi bit: $T_b=\frac{T_s}{N}$.
           <div class="a4-fig-row">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 300 132" aria-label="DAC trọng số 4 bit">
@@ -539,11 +528,12 @@ const LKDT_CHEATSHEET_2 = {
         `
       },
       {
-        id: "cs2_6", title: "MẸO CASIO FX-580VN X & 5 BẪY CẤM SAI",
+        id: "cs2_6", title: "ỔN ÁP NỐI TIẾP BJT + ZENER & ĐỔI ĐƠN VỊ SI CUỐI BÀI",
         html: R`
-          • <b>Casio bấm nhanh:</b> (1) JFET bậc 2: nhập <code>X=IDSS(1-(VG-X·RS)/VP)²</code> $\to$ <code>SHIFT+CALC</code>, đoán <code>X=2</code>; (2) Song song: <code>(A⁻¹+B⁻¹)⁻¹</code>; (3) Lưu biến: <code>STO A,B,C</code>; (4) Đổi BIN$\leftrightarrow$DEC: <code>MENU 3 (Base-N)</code>; (5) Đổi tiền tố <code>k,m,µ,n</code>: phím <code>ENG</code>.<br/>
-          • <b>Đơn vị vàng:</b> $\text{mA}\cdot\text{k}\Omega=\text{V}$; &nbsp; $\text{mS}\cdot\text{k}\Omega=$ số thuần.<br/>
-          • <b>5 bẫy cấm sai:</b> (1) Quên lấy $Z_{\text{in,sau}}$ làm tải tầng trước; (2) Chọn nghiệm JFET có $|V_{GS}| \gt |V_P|$; (3) Quên dấu trừ ở CE/CS/Op-Amp đảo/DAC đảo; (4) Viết KCL ở ngõ ra Op-Amp thay vì nút $(-)$; (5) Quên ghi đơn vị &amp; đối chiếu $V_i$ trong đề chữ với hình vẽ.
+          <b>Quan hệ dòng:</b> Nút B: $I_{R1}=I_Z+I_B$; BJT: $I_E=(\beta+1)I_B$; Nút E: $I_E=I_{RE}+I_{Rt}$.<br/>
+          <b>Khi $U_1 \gt U_z$ (Zener dẫn, ổn áp):</b> (1) $U_2=U_z-U_{BE}$ $\to$ (2) $I_{R1}=\frac{U_1-U_z}{R_1}$ (bỏ qua $r_z$) $\to$ (3) Hở tải: $I_E=\frac{U_2}{R_E}$; Có tải: $I_E=\frac{U_2}{R_E}+\frac{U_2}{R_t}$ $\to$ (4) $I_B=\frac{I_E}{\beta+1} \Rightarrow \mathbf{I_z=I_{R1}-I_B}$.<br/>
+          <b>Khi $U_1 \le U_z$ (Zener ngắt, $I_z=0$, mất ổn áp):</b> Đặt $R=R_E\parallel R_t \Rightarrow I_B=\frac{U_1-U_{BE}}{R_1+(\beta+1)R}$; $U_2=(\beta+1)I_B R$.<br/>
+          <b>Đổi SI cuối bài &amp; Casio:</b> $\text{A}\to\text{mA}$ ($\times 10^3$), $\text{A}\to\mu\text{A}$ ($\times 10^6$), $\text{S}\to\text{mS}$ ($\times 10^3$), $\Omega\to\text{k}\Omega$ ($\div 10^3$). Casio: JFET <code>SOLVE</code> đoán <code>X=0.003</code> (A); song song <code>(A⁻¹+B⁻¹)⁻¹</code>; lưu <code>STO A,B,C</code>; đổi BIN$\leftrightarrow$DEC: <code>MENU 3</code>.
         `
       }
     ]
