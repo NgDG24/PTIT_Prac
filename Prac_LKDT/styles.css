@@ -1051,8 +1051,9 @@ code, .mono {
   .a4-sheet.cs2-mode .a4-fig-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .a4-sheet.cs2-mode .a4-fig-row.single { grid-template-columns: 1fr !important; }
   .a4-fig { padding: 2px 3px 1.5px !important; border: 0.6px solid #cbd5e1 !important; background: #fff !important; }
-  .a4-fig svg, .a4-sheet.cs2-mode .a4-fig svg { max-height: 62px !important; }
-  .a4-fig-cap, .a4-sheet.cs2-mode .a4-fig-cap { font-size: 6.7pt !important; color: #334155 !important; }
+  .a4-fig svg { max-height: 60px !important; }
+  .a4-sheet.cs2-mode .a4-fig svg { max-height: 46px !important; }
+  .a4-fig-cap, .a4-sheet.cs2-mode .a4-fig-cap { font-size: 6.4pt !important; color: #334155 !important; }
   .a4-fig svg .w, .a4-fig svg .c { stroke: #111 !important; }
   .a4-fig svg .c { fill: #fff !important; }
   .a4-fig svg .a { stroke: #0f766e !important; }

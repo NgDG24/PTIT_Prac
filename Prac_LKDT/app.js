@@ -671,7 +671,7 @@ function renderCheatsheetView(root) {
 
     <div class="filter-bar no-print" style="margin-bottom:14px">
       <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (10 hình)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV D25VT02 (8 hình)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV D25VT02 (12 hình)</button>
     </div>
 
     <div class="a4-sheet ${activeCheatsheetMode === "cs2" ? "cs2-mode" : ""}">

@@ -213,6 +213,8 @@ const LKDT_CHEATSHEET_2 = {
           &nbsp;&nbsp;(4) $A_{v1}=-g_m(R_D\parallel Z_{in2})$ (nếu tầng 1 là BJT: $A_{v1}=-\dfrac{R_C\parallel Z_{in2}}{r_e}$).<br/>
           &nbsp;&nbsp;(5) $A_{v2}=-\dfrac{R_C}{r_e}$ (nếu tầng 2 là JFET: $A_{v2}=-g_m R_D$).<br/>
           &nbsp;&nbsp;(6) $\mathbf{A_v=A_{v1}\cdot A_{v2}}$; &nbsp; (7) $\mathbf{V_o=A_v\cdot V_i}$; &nbsp; (8) $Z_{in}=$ tầng đầu, $Z_{out}=$ tầng cuối.<br/>
+          • <b>Mạch 1.2 (JFET→JFET):</b> 2 tầng giống nhau (không hỏi $S$); $Z_{in2}=R_G \Rightarrow R_D\parallel R_G\approx R_D$; $A_{v1}\approx A_{v2}=-g_m R_D$; $Z_{in}=R_G, Z_{out}=R_D$.<br/>
+          • <b>Mạch 1.3 (BJT→BJT):</b> 2 tầng giống nhau (+ $S$); $Z_{in1}=Z_{in2}=R_{TH}\parallel r_\pi$; $A_{v1}=-\frac{R_C\parallel Z_{in2}}{r_e}$, $A_{v2}=-\frac{R_C}{r_e}$, $Z_{out}=R_C$ (dùng $V_i$ theo hình để $V_o$ không vượt nguồn).<br/>
           • <b>Mạch 1.4 (Cascode — AC 5 bước):</b> (1) $C_1$ nối đất $B_2 \Rightarrow R_{B1}$ không vào $Z_{in}$; $C_E$ loại $R_E$ $\to$ (2) $r_e=\frac{0{,}026}{I_E}$, $r_\pi=\beta r_e$ $\to$ (3) $A_{v1}\approx -1$ (tải $Q_1$ là $r_e$ của $Q_2$); $A_{v2}\approx +\frac{R_C}{r_e}$ $\to$ (4) $A_v\approx -\frac{R_C}{r_e}$, $V_o=A_v V_i$ $\to$ (5) $Z_{in}=R_{B2}\parallel R_{B3}\parallel r_\pi$; $Z_{out}=R_C$.
           <div class="a4-fig-row">
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
@@ -491,6 +493,57 @@ const LKDT_CHEATSHEET_2 = {
               </svg>
               <div class="a4-fig-cap">🔍 Hình 6: Di pha RC 3 khâu dùng FET (f0 = 1/2πRC√6, gm·RD∥rds ≥ 29)</div>
             </div>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 128" aria-label="Dao động 3 điểm điện cảm Hartley">
+                <!-- Left BJT amplifier stage -->
+                <text x="86" y="13" text-anchor="middle" class="hl">+E</text>
+                <line x1="48" y1="17" x2="112" y2="17" class="w"/>
+                <line x1="48" y1="17" x2="48" y2="23" class="w"/>
+                <rect x="43" y="23" width="10" height="20" class="c"/><text x="38" y="36" text-anchor="end">R1</text>
+                <line x1="48" y1="43" x2="48" y2="80" class="w"/><circle cx="48" cy="64" r="2.5" class="d"/>
+                <rect x="43" y="80" width="10" height="20" class="c"/><text x="38" y="94" text-anchor="end">R2</text>
+                <line x1="48" y1="100" x2="48" y2="112" class="w"/>
+                <!-- RC, BJT, RE -->
+                <line x1="112" y1="17" x2="112" y2="23" class="w"/>
+                <rect x="107" y="23" width="10" height="20" class="c"/><text x="122" y="36">RC</text>
+                <line x1="112" y1="43" x2="112" y2="54" class="w"/><circle cx="112" cy="48" r="2.5" class="d"/>
+                <line x1="48" y1="64" x2="96" y2="64" class="w"/>
+                <circle cx="104" cy="64" r="13" class="w"/>
+                <line x1="98" y1="56" x2="98" y2="72" class="w"/>
+                <line x1="98" y1="60" x2="112" y2="54" class="w"/>
+                <line x1="98" y1="68" x2="112" y2="74" class="w"/>
+                <polygon points="111,73 105,72.5 107.5,69" class="d"/>
+                <line x1="112" y1="74" x2="112" y2="80" class="w"/>
+                <rect x="107" y="80" width="10" height="20" class="c"/><text x="122" y="94">RE</text>
+                <line x1="112" y1="100" x2="112" y2="112" class="w"/>
+                <!-- Feedback tank circuit (L1, L2, C) -->
+                <line x1="112" y1="48" x2="206" y2="48" class="a"/>
+                <text x="160" y="43" text-anchor="middle" class="hl">C2 (C → L1)</text>
+                <!-- L1 coil -->
+                <path d="M206,48 C216,48 216,56 206,56 C216,56 216,64 206,64 C216,64 216,72 206,72" class="a"/>
+                <text x="195" y="64" text-anchor="end" class="hl">L1</text>
+                <!-- Center tap to GND (E) -->
+                <circle cx="206" cy="76" r="2.5" class="d"/>
+                <line x1="206" y1="72" x2="206" y2="80" class="w"/>
+                <polyline points="206,76 184,76 184,112" class="w"/>
+                <!-- L2 coil -->
+                <path d="M206,80 C216,80 216,88 206,88 C216,88 216,96 206,96 C216,96 216,104 206,104" class="a"/>
+                <text x="195" y="96" text-anchor="end" class="hl">L2</text>
+                <!-- Tank capacitor C parallel with L1+L2 -->
+                <line x1="206" y1="48" x2="256" y2="48" class="a"/>
+                <line x1="256" y1="48" x2="256" y2="72" class="a"/>
+                <line x1="246" y1="72" x2="266" y2="72" class="w"/>
+                <line x1="246" y1="78" x2="266" y2="78" class="w"/>
+                <line x1="256" y1="78" x2="256" y2="104" class="a"/>
+                <text x="272" y="79" class="hl">C</text>
+                <!-- Feedback from bottom of L2 back to B -->
+                <polyline points="256,104 206,104 206,120 22,120 22,64 48,64" class="a"/>
+                <!-- GND rail -->
+                <line x1="38" y1="112" x2="194" y2="112" class="w"/>
+                <line x1="106" y1="116" x2="122" y2="116" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">🔍 Hình 7: Dao động 3 điểm điện cảm Hartley (L = L1 + L2, f0 = 1/2π√LC)</div>
+            </div>
           </div>
         `
       }
@@ -537,7 +590,48 @@ const LKDT_CHEATSHEET_2 = {
                 <circle cx="252" cy="76" r="2.6" class="d"/>
                 <text x="284" y="80" text-anchor="middle" class="hl">UA</text>
               </svg>
-              <div class="a4-fig-cap">🔍 Hình 7: DAC trọng số 4-bit (R, 2R, 4R, 8R + Op-Amp đảo RN)</div>
+              <div class="a4-fig-cap">🔍 Hình 8: DAC trọng số 4-bit (R, 2R, 4R, 8R + Op-Amp đảo RN)</div>
+            </div>
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 300 128" aria-label="DAC 8 bit dùng IC DA806">
+                <!-- DA806 IC box -->
+                <rect x="34" y="14" width="96" height="82" rx="5" class="c"/>
+                <text x="82" y="42" text-anchor="middle" class="hl">DA806</text>
+                <text x="82" y="58" text-anchor="middle">(8-bit DAC)</text>
+                <text x="82" y="76" text-anchor="middle" style="font-size:9.5px">A1(MSB) → A8(LSB)</text>
+                <!-- 8-bit input label on left -->
+                <line x1="16" y1="68" x2="34" y2="68" class="a"/>
+                <text x="14" y="56" text-anchor="middle" class="hl">8 bit</text>
+                <text x="14" y="84" text-anchor="middle" class="hl">UD</text>
+                <!-- Uref+ via R14 & Uref- via R15 on top right -->
+                <line x1="130" y1="26" x2="146" y2="26" class="w"/>
+                <rect x="146" y="21" width="26" height="10" class="c"/>
+                <text x="159" y="17" text-anchor="middle">R15</text>
+                <polyline points="172,26 184,26 184,36" class="w"/>
+                <line x1="178" y1="36" x2="190" y2="36" class="w"/>
+                <line x1="130" y1="44" x2="146" y2="44" class="a"/>
+                <rect x="146" y="39" width="26" height="10" class="c"/>
+                <text x="159" y="59" text-anchor="middle" class="hl">R14</text>
+                <line x1="172" y1="44" x2="196" y2="44" class="a"/>
+                <text x="218" y="48" text-anchor="middle" class="hl">+UREF</text>
+                <!-- Output pin 4 -> Op-Amp (-) -->
+                <polyline points="130,82 192,82" class="a"/>
+                <polygon points="192,70 192,114 236,92" class="c"/>
+                <text x="197" y="86">−</text><text x="197" y="106">+</text>
+                <!-- RN feedback -->
+                <circle cx="176" cy="82" r="2.5" class="d"/>
+                <polyline points="176,82 176,64 252,64 252,92" class="a"/>
+                <rect x="200" y="59" width="28" height="10" class="c"/>
+                <text x="214" y="56" text-anchor="middle" class="hl">RN</text>
+                <!-- (+) to GND -->
+                <polyline points="192,102 178,102 178,118" class="w"/>
+                <line x1="170" y1="118" x2="186" y2="118" class="w"/>
+                <!-- Output UA -->
+                <line x1="236" y1="92" x2="270" y2="92" class="w"/>
+                <circle cx="252" cy="92" r="2.5" class="d"/>
+                <text x="284" y="96" text-anchor="middle" class="hl">UA</text>
+              </svg>
+              <div class="a4-fig-cap">🔍 Hình 9: DAC 8-bit IC DA806 (Iref = UREF/R14, 1ULSB = Iref·RN/256)</div>
             </div>
             <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
               <svg viewBox="0 0 300 124" aria-label="Sơ đồ khối ADC đếm xung tiệm cận">
@@ -571,7 +665,7 @@ const LKDT_CHEATSHEET_2 = {
                 <polygon points="54,44 47,40.5 47,47.5" class="d"/>
                 <text x="86" y="98" text-anchor="middle" class="hl">UM</text>
               </svg>
-              <div class="a4-fig-cap">🔍 Hình 8: Sơ đồ khối AD tiệm cận / đếm xung (dừng đếm khi UM ≥ UA)</div>
+              <div class="a4-fig-cap">🔍 Hình 10: Sơ đồ khối AD tiệm cận / đếm xung (thử từ MSB → LSB)</div>
             </div>
           </div>
         `
@@ -583,6 +677,55 @@ const LKDT_CHEATSHEET_2 = {
           <b>Khi $U_1 \gt U_z$ (Zener dẫn, ổn áp):</b> (1) $U_2=U_z-U_{BE}$ $\to$ (2) $I_{R1}=\frac{U_1-U_z}{R_1}$ (bỏ qua $r_z$) $\to$ (3) Hở tải: $I_E=\frac{U_2}{R_E}$; Có tải: $I_E=\frac{U_2}{R_E}+\frac{U_2}{R_t}$ $\to$ (4) $I_B=\frac{I_E}{\beta+1} \Rightarrow \mathbf{I_z=I_{R1}-I_B}$.<br/>
           <b>Khi $U_1 \le U_z$ (Zener ngắt, $I_z=0$, mất ổn áp):</b> Đặt $R=R_E\parallel R_t \Rightarrow I_B=\frac{U_1-U_{BE}}{R_1+(\beta+1)R}$; $U_2=(\beta+1)I_B R$.<br/>
           <b>Đổi SI cuối bài &amp; Casio:</b> $\text{A}\to\text{mA}$ ($\times 10^3$), $\text{A}\to\mu\text{A}$ ($\times 10^6$), $\text{S}\to\text{mS}$ ($\times 10^3$), $\Omega\to\text{k}\Omega$ ($\div 10^3$). Casio: JFET <code>SOLVE</code> đoán <code>X=0.003</code> (A); song song <code>(A⁻¹+B⁻¹)⁻¹</code>; lưu <code>STO A,B,C</code>; đổi BIN$\leftrightarrow$DEC: <code>MENU 3</code>.
+          <div class="a4-fig-row single">
+            <div class="a4-fig" onclick="openCs2Zoom(this)" title="Bấm để phóng to">
+              <svg viewBox="0 0 320 118" aria-label="Mạch ổn áp nối tiếp BJT và Zener">
+                <text x="18" y="28" text-anchor="middle" class="hl">+U1</text>
+                <line x1="32" y1="24" x2="132" y2="24" class="w"/>
+                <circle cx="68" cy="24" r="2.6" class="d"/>
+                <!-- R1 + Zener -->
+                <line x1="68" y1="24" x2="68" y2="30" class="w"/>
+                <rect x="62" y="30" width="12" height="24" class="c"/>
+                <text x="56" y="46" text-anchor="end">R1</text>
+                <line x1="68" y1="54" x2="68" y2="74" class="w"/>
+                <circle cx="68" cy="64" r="2.6" class="d"/>
+                <polygon points="60,90 76,90 68,74" class="c"/>
+                <polyline points="59,77 61,74 75,74 77,71" class="a"/>
+                <text x="54" y="88" text-anchor="end" class="hl">Dz</text>
+                <text x="80" y="88">Uz</text>
+                <line x1="68" y1="90" x2="68" y2="104" class="w"/>
+                <!-- Base IB -->
+                <polyline points="68,64 152,64 152,42" class="a"/>
+                <text x="110" y="59" text-anchor="middle" class="hl">IB</text>
+                <!-- Pass BJT NPN -->
+                <circle cx="152" cy="31" r="15" class="w"/>
+                <line x1="141" y1="40" x2="163" y2="40" class="w"/>
+                <line x1="146" y1="40" x2="132" y2="24" class="w"/>
+                <line x1="158" y1="40" x2="172" y2="24" class="w"/>
+                <polygon points="171,25 163,27 167,31.5" class="d"/>
+                <text x="152" y="12" text-anchor="middle">T (NPN)</text>
+                <!-- Output U2 -->
+                <line x1="172" y1="24" x2="282" y2="24" class="w"/>
+                <text x="300" y="28" text-anchor="middle" class="hl">+U2</text>
+                <!-- RE & Rt -->
+                <circle cx="216" cy="24" r="2.6" class="d"/>
+                <line x1="216" y1="24" x2="216" y2="48" class="w"/>
+                <rect x="210" y="48" width="12" height="28" class="c"/>
+                <text x="204" y="66" text-anchor="end">RE</text>
+                <line x1="216" y1="76" x2="216" y2="104" class="w"/>
+                <circle cx="262" cy="24" r="2.6" class="d"/>
+                <line x1="262" y1="24" x2="262" y2="48" class="w"/>
+                <rect x="256" y="48" width="12" height="28" class="c"/>
+                <text x="274" y="66" class="hl">Rt</text>
+                <line x1="262" y1="76" x2="262" y2="104" class="w"/>
+                <!-- GND -->
+                <line x1="56" y1="104" x2="276" y2="104" class="w"/>
+                <line x1="156" y1="109" x2="176" y2="109" class="w"/>
+                <line x1="161" y1="113" x2="171" y2="113" class="w"/>
+              </svg>
+              <div class="a4-fig-cap">🔍 Hình 11: Ổn áp nối tiếp BJT + Zener (U2 = Uz − UBE, Iz = IR1 − IB)</div>
+            </div>
+          </div>
         `
       }
     ]
