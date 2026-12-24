@@ -149,6 +149,7 @@
       #exam-a4-panel .katex { font-size: 0.94em !important; }
       #exam-a4-panel .katex-display { margin: 0.25em 0 !important; }
       .print-card { border: 1px solid #333 !important; border-radius: 6px !important; break-inside: avoid; background: #fff !important; }
+      .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.4rem !important; }
       .a4-side-2 { break-before: page; page-break-before: always; }
     }
     .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -994,23 +995,51 @@
               </ul>
             </div>
 
-            <!-- Mục 6: Trình tự giải chuẩn & Rà soát trước khi nộp -->
-            <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">6. Trình tự giải chuẩn (3 dạng trọng tâm) &amp; Danh mục rà soát cuối giờ</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="space-y-1">
-                  <p>• <strong>Trình tự xác lập điều hòa (6 bước):</strong> (1) Đổi nguồn về phức hiệu dụng $\dot{E} = \frac{E_m}{\sqrt{2}}\angle\varphi$ → (2) Viết KCL tại nút $a$ → (3) Viết KVL 2 vòng độc lập (hoặc giải nhanh bằng điện áp nút $U$) → (4) Giải tìm $\dot{I}_1, \dot{I}_2, \dot{I}_3$ → (5) Tính $\dot{U}_{ab} = Z_3\dot{I}_3$ → (6) Đổi tức thời $i_k(t)$ và tính $P = \sum R_k|\dot{I}_k|^2$.</p>
-                  <p>• <strong>Trình tự quá độ RC/RL (6 bước):</strong> (1) Xét xác lập DC tại $t = 0^-$ tìm $u_C(0^-)$ hoặc $i_L(0^-)$ → (2) Xác định mạch sau chuyển mạch ($t \ge 0$) → (3) Vẽ sơ đồ toán tử miền $s$ đúng cực nguồn ĐK đầu → (4) Viết KCL/KVL miền $s$ → (5) Tách phân thức &amp; Laplace ngược → (6) Kiểm tra chéo bằng $x(0^+), x(\infty), \tau$.</p>
-                  <p>• <strong>Trình tự mạng bốn cực (5 bước):</strong> (1) Chọn quy ước $I_1, I_2$ hướng vào mạng → (2) Lập ma trận 1 tầng $\mathbf{A}_1$ → (3) Nhân dây chuyền $\mathbf{A} = \mathbf{A}_1\mathbf{A}_2$ và kiểm tra $AD - BC = 1$ → (4) Thay $Z_t$ tìm $K_u(x), |K_u(x)|, \varphi(x)$ → (5) Xét giới hạn $x = 0,\; x \to \infty$ và điểm đặc trưng.</p>
-                </div>
+            <!-- Mục 6: Cách giải chi tiết từng dạng theo Đề cương V2 & Rà soát -->
+            <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">6. Cách giải chi tiết từng dạng theo Đề cương V2 (Từng bước kèm công thức)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 print-grid-3">
+                <!-- Dạng 1 -->
                 <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-                  <div class="font-bold text-[var(--primary)]">Danh mục rà soát trước khi nộp bài:</div>
-                  <div>1. Ghi đủ <strong>đơn vị</strong> ($\text{V, A, W, }\Omega\text{, ms}$) và điều kiện xác định ($t \ge 0$).</div>
-                  <div>2. Thay nghiệm phức ngược lại vào KCL và KVL (hiệu hai vế $\approx 0$).</div>
-                  <div>3. Công suất $P$ dùng <strong>trị hiệu dụng $|\dot{I}|$</strong> và số chưa làm tròn, tuyệt đối không dùng $I_m$.</div>
-                  <div>4. Kiểm tra đúng cực tính nguồn ĐK đầu miền $s$ ($C$ cùng chiều sụt áp, $L$ ngược chiều sụt áp) và kiểm tra $x(0^+)$, $x(\infty)$, $\tau$.</div>
-                  <div>5. Kiểm tra $AD - BC = 1$, phân biệt $C$ ma trận với $C$ điện dung, xét đúng góc phần tư khi tìm pha $\varphi$ và chiều dòng $I_2$.</div>
+                  <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 1 — Mạch xác lập điều hòa (6 bước)</div>
+                  <p><strong>B1. Đổi sang miền phức:</strong> Nguồn hiệu dụng $\dot{E}_k = \frac{E_{mk}}{\sqrt{2}}\angle\varphi_k$ (nếu dạng $\sin \to$ đổi $\cos(\dots - 90^\circ)$). Tổng trở nhánh: $Z_R = R,\; Z_L = j\omega L,\; Z_C = \frac{-j}{\omega C}$.</p>
+                  <p><strong>B2. Viết KCL tại nút $a$:</strong> $\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$ (giả sử $\dot{I}_1$ vào nút, $\dot{I}_2, \dot{I}_3$ ra nút).</p>
+                  <p><strong>B3. Viết KVL 2 vòng độc lập:</strong> $Z_1\dot{I}_1 + Z_2\dot{I}_2 = \dot{E}_1 - \dot{E}_2$ và $-Z_2\dot{I}_2 + Z_3\dot{I}_3 = \dot{E}_2$.</p>
+                  <p><strong>B4. Giải nhanh bằng Điện áp nút (chọn $b$ làm chuẩn):</strong> $U = \dot{U}_{ab} = \dfrac{\dot{E}_1/Z_1 + \dot{E}_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_3}$ $\Rightarrow \dot{I}_1 = \dfrac{\dot{E}_1 - U}{Z_1},\; \dot{I}_2 = \dfrac{U - \dot{E}_2}{Z_2},\; \dot{I}_3 = \dfrac{U}{Z_3}$.</p>
+                  <p><strong>B5. Kiểm tra &amp; tính $\dot{U}_{ab}$:</strong> $\dot{U}_{ab} = Z_3\dot{I}_3$; lưu $\dot{I}_k$ vào biến nhớ Casio và kiểm tra lại KCL/KVL ($\approx 0$).</p>
+                  <p><strong>B6. Dạng tức thời &amp; công suất:</strong> $i_k(t) = \sqrt{2}|\dot{I}_k|\cos(\omega t + \arg\dot{I}_k)$ (xét đúng góc phần tư); $P = \sum R_k|\dot{I}_k|^2$ (dùng trị hiệu dụng chưa làm tròn).</p>
                 </div>
+
+                <!-- Dạng 2 -->
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 2 — Quá độ RC / RL miền $s$ (6 bước)</div>
+                  <p><strong>B1. Xác lập DC tại $t = 0^-$:</strong> Tụ $C$ hở mạch ($i_C(0^-) = 0 \Rightarrow \frac{u_C(0^-)-E_1}{R_1}+\frac{u_C(0^-)-E_2}{R_2}=0$); cuộn $L$ ngắn mạch ($u_L(0^-) = 0 \Rightarrow i_L(0^-) = \frac{E_1}{R_1}+\frac{E_2}{R_2}$). Suy ra $u_C(0^+)=u_C(0^-)$ hoặc $i_L(0^+)=i_L(0^-)$.</p>
+                  <p><strong>B2. Mạch sau chuyển mạch ($t \ge 0$):</strong> Xác định nhánh bị tách (mở $K$: chỉ còn nhánh chính) hoặc nhánh nối thêm (đóng $K$: giữ cả 2 nhánh).</p>
+                  <p><strong>B3. Sơ đồ toán tử miền $s$:</strong> Thay $R \to R,\; E \to E/s$; $C \to \frac{1}{sC}$ nối tiếp nguồn $\frac{u_C(0^-)}{s}$ (<strong>cực $+$ phía dòng vào</strong>); $L \to sL$ nối tiếp nguồn $Li_L(0^-)$ (<strong>cực $-$ phía dòng vào</strong>).</p>
+                  <p><strong>B4. Viết KCL/KVL miền $s$:</strong> Rút $I_C(s), U_C(s)$ (hoặc $I_L(s), U_L(s)$) về dạng $\dfrac{As+B}{s(s+\alpha)}$.</p>
+                  <p><strong>B5. Tách phân thức &amp; Laplace ngược:</strong> $\dfrac{As+B}{s(s+\alpha)} = \dfrac{B/\alpha}{s} + \dfrac{A - B/\alpha}{s+\alpha} \leftrightarrow \dfrac{B}{\alpha} + \left(A - \dfrac{B}{\alpha}\right)e^{-\alpha t}$ ($t \ge 0$).</p>
+                  <p><strong>B6. Kiểm tra chéo:</strong> So khớp $x(0^+),\; x(\infty),\; \tau_{RC}=R_{\text{eq}}C$ hoặc $\tau_{RL}=L/R_{\text{eq}}$ với $x(t)=x(\infty)+[x(0^+)-x(\infty)]e^{-t/\tau}$.</p>
+                </div>
+
+                <!-- Dạng 3 -->
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 3 — Mạng 4 cực &amp; Hàm truyền (5 bước)</div>
+                  <p><strong>B1. Quy ước &amp; thông số 1 tầng:</strong> $I_1, I_2$ đều hướng vào mạng ($U_1 = AU_2 - BI_2;\; I_1 = CU_2 - DI_2$). RL: $Z = j\omega L,\; Y = 1/R$; RC: $Z = R,\; Y = j\omega C$.</p>
+                  <p><strong>B2. Lập ma trận 1 tầng $\mathbf{A}_1$:</strong> $\Gamma$ thuận ($Z$ trước, $Y$ sau): $\begin{bmatrix}1+ZY &amp; Z\\ Y &amp; 1\end{bmatrix}$; $\Gamma$ ngược ($Y$ trước, $Z$ sau): $\begin{bmatrix}1 &amp; Z\\ Y &amp; 1+ZY\end{bmatrix}$.</p>
+                  <p><strong>B3. Nhân dây chuyền 2 tầng &amp; kiểm tra:</strong> $\mathbf{A}=\mathbf{A}_1^2 \Rightarrow A=1+3ZY+Z^2Y^2,\; B=2Z+Z^2Y,\; C=2Y+ZY^2,\; D=1+ZY$ ($\Gamma$ thuận). Kiểm tra $AD - BC = 1$.</p>
+                  <p><strong>B4. Chuẩn hóa $x$ &amp; tìm $K_u$:</strong> RL đặt $x=\frac{\omega L}{R}$, RC đặt $x=\omega RC$. Hở mạch: $K_u = \frac{1}{A}$; Có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t} = \frac{1}{a + jb}$.</p>
+                  <p><strong>B5. Đặc tuyến biên độ &amp; pha:</strong> $|K_u| = \frac{1}{\sqrt{a^2+b^2}},\; \varphi = -\arg(a+jb)$. Xét $x=0$, $x=\sqrt{a_0/\alpha}$ ($\varphi=-90^\circ$), $x\to\infty$ ($|K_u|\to 0,\; \varphi\to -180^\circ$), lập bảng Casio <span class="mono">MENU 8</span>.</p>
+                </div>
+              </div>
+
+              <!-- Danh mục rà soát gọn -->
+              <div class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] leading-snug">
+                <strong class="text-[var(--primary)]">Rà soát cuối giờ:</strong>
+                (1) Ghi đủ đơn vị ($\text{V, A, W, }\Omega\text{, ms}$) &amp; điều kiện $t \ge 0$;
+                (2) Thay nghiệm phức lại KCL/KVL ($\approx 0$);
+                (3) Công suất $P$ dùng $|\dot{I}|$ hiệu dụng chưa làm tròn (không dùng $I_m$);
+                (4) Kiểm tra cực nguồn ĐK đầu miền $s$ &amp; $x(0^+), x(\infty), \tau$;
+                (5) Kiểm tra $AD - BC = 1$, phân biệt $C$ ma trận với $C$ điện dung, xét đúng góc phần tư pha $\varphi$ &amp; chiều $I_2$.
               </div>
             </div>
           </div>
