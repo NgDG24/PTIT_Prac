@@ -909,28 +909,26 @@
 
             <!-- A4 Block 2: Quá trình quá độ RC / RL & Laplace -->
             <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
-              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">2. Quá trình quá độ RC / RL &amp; Toán tử Laplace</h3>
-              <p>• <strong>Xác lập DC ($t = 0^-$):</strong> Tụ $C$ <strong>hở mạch</strong> ($i_C(0^-) = 0$); cuộn cảm $L$ <strong>ngắn mạch</strong> ($u_L(0^-) = 0$).</p>
-              <p>• <strong>Định luật đóng mở:</strong> $u_C(0^+) = u_C(0^-)$; &nbsp; $i_L(0^+) = i_L(0^-)$.</p>
-              <p>• <strong>ĐK đầu mạch 2 nhánh song song:</strong> Tụ $C$: $\frac{u_C(0^-) - E_1}{R_1} + \frac{u_C(0^-) - E_2}{R_2} = 0$; &nbsp; Cuộn $L$: $i_L(0^-) = \frac{E_1}{R_1} + \frac{E_2}{R_2}$.</p>
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">2. Quá trình quá độ RC / RL &amp; Sơ đồ toán tử miền $s$</h3>
+              <p>• <strong>Xác lập DC ($t = 0^-$) &amp; ĐL đóng mở:</strong> $C$ <strong>hở mạch</strong> ($i_C(0^-) = 0$), $L$ <strong>ngắn mạch</strong> ($u_L(0^-) = 0$); &nbsp; $u_C(0^+) = u_C(0^-)$ và $i_L(0^+) = i_L(0^-)$.</p>
+              <p>• <strong>ĐK đầu mạch 2 nhánh:</strong> Nếu $t \lt 0$ khóa K đóng: $C \Rightarrow \frac{u_C(0^-) - E_1}{R_1} + \frac{u_C(0^-) - E_2}{R_2} = 0$; $L \Rightarrow i_L(0^-) = \frac{E_1}{R_1} + \frac{E_2}{R_2}$. Nếu $t \lt 0$ khóa K mở: $u_C(0^-) = E_1$; $i_L(0^-) = \frac{E_1}{R_1}$.</p>
+              <p>• <strong>Cách vẽ mạch sau chuyển mạch ($t \ge 0$):</strong> <strong>K mở:</strong> nhánh chứa K hở mạch ($I=0$) $\Rightarrow$ <strong>xóa bỏ nhánh đó</strong>, chỉ vẽ 1 vòng kín $(E_1/s, R_1)$ nối tiếp $C/L$ ($R_{\text{eq}} = R_1$). <strong>K đóng:</strong> thay K bằng <strong>dây nối liền</strong> $\Rightarrow$ vẽ đủ các nhánh song song, hoặc rút gọn Thevenin 1 vòng: $R_{\text{eq}} = R_1 \parallel R_2,\; U_{\text{th}}(s) = \frac{R_{\text{eq}}}{s}(\frac{E_1}{R_1} + \frac{E_2}{R_2})$.</p>
               <table class="w-full border-collapse text-xs mt-0.5">
                 <thead>
                   <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                    <th class="py-0.5">Phần tử</th>
-                    <th class="py-0.5">Quan hệ miền $s$ (quy ước thụ động)</th>
-                    <th class="py-0.5">Cực nguồn ĐK đầu (dòng vào cực $+$)</th>
+                    <th class="py-0.5">Linh kiện</th>
+                    <th class="py-0.5">Giá trị vẽ trên sơ đồ miền $s$ ($t \ge 0$)</th>
+                    <th class="py-0.5">Cực tính &amp; chú ý khi vẽ</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$R$</td><td>$U(s) = R I(s)$</td><td>Không có</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$L$</td><td>$U_L(s) = sL I_L(s) - L i_L(0^-)$</td><td>Cực âm ở phía dòng vào (ngược sụt áp)</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$C$</td><td>$U_C(s) = \frac{I_C(s)}{sC} + \frac{u_C(0^-)}{s}$</td><td>Cực dương ở phía dòng vào (cùng sụt áp)</td></tr>
-                  <tr><td class="py-0.5">Nguồn DC</td><td>$E(s) = \frac{E}{s}$</td><td>Giữ nguyên chiều nguồn</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">$R$ / $E$</td><td>$Z_R = R$; &nbsp; Nguồn áp $E(s) = \frac{E}{s}$</td><td>Giữ nguyên $R$ và chiều cực $+, -$ của $E$</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">Tụ $C$</td><td>$Z_C(s) = \frac{1}{sC}$ nối tiếp nguồn $\frac{u_C(0^-)}{s}$</td><td><strong>Cực $+$ phía dòng $I_C(s)$ vào</strong> (đổi $\mu\text{F} \to 10^{-6}\text{ F}$)</td></tr>
+                  <tr><td class="py-0.5">Cuộn $L$</td><td>$Z_L(s) = sL$ nối tiếp nguồn $Li_L(0^-)$</td><td><strong>Cực $-$ phía dòng $I_L(s)$ vào</strong> (ngược chiều sụt áp)</td></tr>
                 </tbody>
               </table>
               <p>• <strong>Laplace ngược &amp; Heaviside:</strong> $\frac{K}{s} \leftrightarrow K;\; \frac{K}{s+\alpha} \leftrightarrow K e^{-\alpha t}$ ($t \ge 0$). $\frac{As + B}{s(s + \alpha)} = \frac{C_1}{s} + \frac{C_2}{s + \alpha}$ với $C_1 = \frac{B}{\alpha},\; C_2 = A - \frac{B}{\alpha}$.</p>
-              <p>• <strong>Kiểm tra nghiệm bậc nhất DC:</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$; &nbsp; $\tau_{RC} = R_{\text{eq}}C;\; \tau_{RL} = \frac{L}{R_{\text{eq}}}$ (mở nhánh 2: $R_{\text{eq}} = R_1$; đóng 2 nhánh: $R_{\text{eq}} = R_1 \parallel R_2$).</p>
-              <p>• <strong>Đại lượng còn lại ($t \ge 0$):</strong> $i_C(t) = C\frac{du_C}{dt} = \frac{u_C(\infty) - u_C(0^+)}{R_{\text{eq}}}e^{-t/\tau_{RC}}$; &nbsp; $u_L(t) = L\frac{di_L}{dt} = R_{\text{eq}}[i_L(\infty) - i_L(0^+)]e^{-t/\tau_{RL}}$.</p>
+              <p>• <strong>Kiểm tra nhanh &amp; đại lượng còn lại ($t \ge 0$):</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$ với $\tau_{RC} = R_{\text{eq}}C,\; \tau_{RL} = \frac{L}{R_{\text{eq}}}$; &nbsp; $i_C(t) = \frac{u_C(\infty)-u_C(0^+)}{R_{\text{eq}}}e^{-t/\tau_{RC}}$; &nbsp; $u_L(t) = R_{\text{eq}}[i_L(\infty)-i_L(0^+)]e^{-t/\tau_{RL}}$.</p>
             </div>
 
             <!-- A4 Block 3: Mạng bốn cực & Hàm truyền -->
@@ -1025,8 +1023,8 @@
                 <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
                   <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 2 — Quá độ RC / RL miền $s$ (6 bước)</div>
                   <p><strong>B1. Xác lập DC tại $t = 0^-$:</strong> Tụ $C$ hở mạch ($i_C(0^-) = 0 \Rightarrow \frac{u_C(0^-)-E_1}{R_1}+\frac{u_C(0^-)-E_2}{R_2}=0$); cuộn $L$ ngắn mạch ($u_L(0^-) = 0 \Rightarrow i_L(0^-) = \frac{E_1}{R_1}+\frac{E_2}{R_2}$). Suy ra $u_C(0^+)=u_C(0^-)$ hoặc $i_L(0^+)=i_L(0^-)$.</p>
-                  <p><strong>B2. Mạch sau chuyển mạch ($t \ge 0$):</strong> Xác định nhánh bị tách (mở $K$: chỉ còn nhánh chính) hoặc nhánh nối thêm (đóng $K$: giữ cả 2 nhánh).</p>
-                  <p><strong>B3. Sơ đồ toán tử miền $s$:</strong> Thay $R \to R,\; E \to E/s$; $C \to \frac{1}{sC}$ nối tiếp nguồn $\frac{u_C(0^-)}{s}$ (<strong>cực $+$ phía dòng vào</strong>); $L \to sL$ nối tiếp nguồn $Li_L(0^-)$ (<strong>cực $-$ phía dòng vào</strong>).</p>
+                  <p><strong>B2. Vẽ mạch sau chuyển mạch ($t \ge 0$):</strong> <strong>K mở:</strong> xóa hẳn nhánh chứa K (hở mạch), chỉ vẽ 1 vòng $(E_1, R_1, C/L)$. <strong>K đóng:</strong> thay K bằng dây nối liền, vẽ đủ 3 nhánh song song (hoặc rút gọn Thevenin $R_{\text{eq}} = R_1 \parallel R_2,\; U_{\text{th}}$).</p>
+                  <p><strong>B3. Đổi giá trị linh kiện sang miền $s$:</strong> $R \to R$, $E \to \frac{E}{s}$ (giữ cực $+, -$); $C \to \frac{1}{sC}$ nt $\frac{u_C(0^-)}{s}$ (<strong>$+$ trên</strong>); $L \to sL$ nt $Li_L(0^-)$ (<strong>$-$ trên, $+$ dưới</strong>).</p>
                   <p><strong>B4. Viết KCL/KVL miền $s$:</strong> Rút $I_C(s), U_C(s)$ (hoặc $I_L(s), U_L(s)$) về dạng $\dfrac{As+B}{s(s+\alpha)}$.</p>
                   <p><strong>B5. Tách phân thức &amp; Laplace ngược:</strong> $\dfrac{As+B}{s(s+\alpha)} = \dfrac{B/\alpha}{s} + \dfrac{A - B/\alpha}{s+\alpha} \leftrightarrow \dfrac{B}{\alpha} + \left(A - \dfrac{B}{\alpha}\right)e^{-\alpha t}$ ($t \ge 0$).</p>
                   <p><strong>B6. Kiểm tra chéo:</strong> So khớp $x(0^+),\; x(\infty),\; \tau_{RC}=R_{\text{eq}}C$ hoặc $\tau_{RL}=L/R_{\text{eq}}$ với $x(t)=x(\infty)+[x(0^+)-x(\infty)]e^{-t/\tau}$.</p>
