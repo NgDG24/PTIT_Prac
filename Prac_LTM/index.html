@@ -2273,6 +2273,53 @@
         return;
       }
       const isClose = d.action === 'close';
+      const buildD2DrawGuide = () => {
+        const isRc = d.type === 'rc';
+        const invC = isRc ? fmt(1 / d.Cfarad, 0) : '';
+        const Li0 = isRc ? 0 : d.L * d.i0;
+        const stepFrame = !isClose
+          ? `<strong>(1) Xử lý khóa K mở:</strong> Xóa hẳn nhánh phải $(R_2, E_2)$ vì bị hở mạch $\\Rightarrow$ chỉ vẽ lại <strong>1 vòng kín duy nhất</strong> gồm nhánh trái $(E_1, R_1)$ nối tiếp với nhánh giữa.`
+          : `<strong>(1) Xử lý khóa K đóng:</strong> Thay khóa K bằng <strong>đoạn dây nối liền</strong> $\\Rightarrow$ vẽ đủ cả 3 nhánh mắc song song chung 2 nút trên–dưới (hoặc vẽ sơ đồ rút gọn Thevenin 1 vòng gồm $U_{\\text{th}}/s$ và $R_{\\text{eq}} = R_1 \\parallel R_2$ nối tiếp nhánh giữa).`;
+        const stepDyn = isRc
+          ? `<strong>(3) Vẽ mô hình tụ $C$ miền $s$:</strong> Thay tụ $C$ bằng tổng trở $\\frac{1}{sC} = \\frac{${invC}}{s}$ mắc <strong>nối tiếp</strong> nguồn áp ĐK đầu $\\frac{u_C(0^-)}{s} = \\frac{${fmt(d.u0, 4)}}{s}$ với <strong>cực $+$ ở trên</strong> (đón mũi tên dòng $I_C(s)$ đi xuống).`
+          : `<strong>(3) Vẽ mô hình cuộn $L$ miền $s$:</strong> Thay cuộn $L$ bằng tổng trở $sL = ${d.L}s$ mắc <strong>nối tiếp</strong> nguồn áp ĐK đầu $L i_L(0^-) = ${fmt(Li0, 4)}$ với <strong>cực $-$ ở trên, cực $+$ ở dưới</strong> (ngược chiều mũi tên dòng $I_L(s)$ đi xuống).`;
+        const rightRow = !isClose
+          ? `<tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">Nhánh phải ($R_2, E_2$)</td><td class="py-1 pr-2">Khóa K mở $\\to$ hở mạch ($I = 0$)</td><td class="py-1"><strong>Bỏ khỏi sơ đồ</strong> (không vẽ)</td></tr>`
+          : `<tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">Nhánh phải ($R_2, E_2$)</td><td class="py-1 pr-2">Khóa K đóng ($R_2 = ${d.R2}\\,\\Omega,\\; E_2 = ${d.E2}\\text{ V}$)</td><td class="py-1">$R_2 = ${d.R2}\\,\\Omega$, nguồn $\\dfrac{${d.E2}}{s}$ ($+$ trên)</td></tr>
+             <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">Thevenin 2 nhánh ngoài</td><td class="py-1 pr-2">$R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega$, $U_{\\text{th}} = ${fmt(d.Uth, 4)}\\text{ V}$</td><td class="py-1">$R_{\\text{eq}} = ${fmt(d.Req, 4)}\\,\\Omega$, nguồn $\\dfrac{${fmt(d.Uth, 4)}}{s}$ ($+$ trên)</td></tr>`;
+        const dynRow = isRc
+          ? `<tr><td class="py-1 pr-2 font-semibold">Tụ điện $C$</td><td class="py-1 pr-2">$C = ${fmt(d.CuF, 2)}\\,\\mu\\text{F} = ${fmt(d.Cfarad, 6)}\\text{ F}$, $u_C(0^+) = ${fmt(d.u0, 4)}\\text{ V}$</td><td class="py-1">$Z_C(s) = \\dfrac{${invC}}{s}$ nối tiếp $\\dfrac{${fmt(d.u0, 4)}}{s}$ (<strong>$+$ trên, $-$ dưới</strong>)</td></tr>`
+          : `<tr><td class="py-1 pr-2 font-semibold">Cuộn cảm $L$</td><td class="py-1 pr-2">$L = ${d.L}\\text{ H}$, $i_L(0^+) = ${fmt(d.i0, 4)}\\text{ A}$</td><td class="py-1">$Z_L(s) = ${d.L}s$ nối tiếp $Li_L(0^-) = ${fmt(Li0, 4)}$ (<strong>$-$ trên, $+$ dưới</strong>)</td></tr>`;
+        return `
+          <div class="mt-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1.5 text-xs">
+            <div class="font-bold text-[var(--primary)]">✏️ Cách vẽ mạch sau khi ${isClose ? 'K đóng' : 'K mở'} ($t \\ge 0$) &amp; Giá trị linh kiện:</div>
+            <div class="space-y-0.5">
+              <div>${stepFrame}</div>
+              <div><strong>(2) Đổi nguồn &amp; điện trở sang miền $s$:</strong> Giữ nguyên điện trở $R$, giữ chiều cực nguồn áp ($+$ trên) và đổi giá trị $E \\to \\frac{E}{s}$.</div>
+              <div>${stepDyn}</div>
+            </div>
+            <div class="overflow-x-auto pt-1">
+              <table class="w-full border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                    <th class="py-1 pr-2">Linh kiện</th>
+                    <th class="py-1 pr-2">Sau chuyển mạch ($t \\ge 0$)</th>
+                    <th class="py-1">Giá trị vẽ trên sơ đồ miền $s$</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">Nguồn $E_1$</td><td class="py-1 pr-2">$E_1 = ${d.E1}\\text{ V}$ (cực $+$ trên)</td><td class="py-1">Nguồn áp $\\dfrac{${d.E1}}{s}$ (cực $+$ trên)</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">Điện trở $R_1$</td><td class="py-1 pr-2">$R_1 = ${d.R1}\\,\\Omega$</td><td class="py-1">$R_1 = ${d.R1}\\,\\Omega$</td></tr>
+                  ${rightRow}
+                  ${dynRow}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      };
+      const drawGuideHtml = buildD2DrawGuide();
+
       let steps = [];
       if (d.type === 'rc') {
         const invC = fmt(1 / d.Cfarad, 0);
@@ -2287,9 +2334,10 @@
               `
             },
             {
-              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
+              title: 'Bước 2 & 3 — Vẽ sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
               html: `
                 <div>Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn $\\frac{${d.E1}}{s}$, điện trở $R_1 = ${d.R1}\\,\\Omega$, tổng trở tụ $\\frac{1}{sC} = \\frac{${invC}}{s}$ và nguồn điều kiện đầu $\\frac{u_C(0^-)}{s} = \\frac{${fmt(d.u0, 4)}}{s}$ nối tiếp (cực $+$ ở phía dòng $I_C(s)$ đi vào).</div>
+                ${drawGuideHtml}
               `
             },
             {
@@ -2317,10 +2365,11 @@
               `
             },
             {
-              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
+              title: 'Bước 2 & 3 — Vẽ sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
               html: `
                 <div>Khi đóng K, cả 3 nhánh nối song song vào nút trên tụ: nhánh trái ($\\frac{${d.E1}}{s}, R_1 = ${d.R1}\\,\\Omega$), nhánh giữa ($\\frac{${invC}}{s}$ nối tiếp nguồn $\\frac{${fmt(d.u0, 4)}}{s}$ cực $+$ ở trên) và nhánh phải ($\\frac{${d.E2}}{s}, R_2 = ${d.R2}\\,\\Omega$).</div>
                 <div>Rút gọn phần nguồn ngoài bằng Thevenin: $R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega$; $U_{\\text{th}} = R_{\\text{eq}}\\left(\\frac{E_1}{R_1} + \\frac{E_2}{R_2}\\right) = ${fmt(d.Uth, 4)}\\text{ V}$.</div>
+                ${drawGuideHtml}
               `
             },
             {
@@ -2352,9 +2401,10 @@
               `
             },
             {
-              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
+              title: 'Bước 2 & 3 — Vẽ sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K mở)',
               html: `
                 <div>Nhánh phải bị tách khỏi mạch. Vòng kín còn lại gồm: nguồn $\\frac{${d.E1}}{s}$, điện trở $R_1 = ${d.R1}\\,\\Omega$, tổng trở $sL = ${d.L}s$ và nguồn điều kiện đầu $L i_L(0^-) = ${fmt(Li0, 4)}$ nối tiếp (cực $-$ ở phía dòng $I_L(s)$ đi vào).</div>
+                ${drawGuideHtml}
               `
             },
             {
@@ -2381,11 +2431,12 @@
               `
             },
             {
-              title: 'Bước 2 & 3 — Sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
+              title: 'Bước 2 & 3 — Vẽ sơ đồ toán tử sau chuyển mạch ($t \\ge 0$, K đóng)',
               html: `
                 <div>Khi đóng K, cả 3 nhánh nối song song. Thu gọn 2 nhánh nguồn bên ngoài bằng Thevenin nhìn từ cuộn cảm $L$:</div>
                 <div>$$R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega, \\qquad U_{\\text{th}} = R_{\\text{eq}}\\left(\\frac{E_1}{R_1} + \\frac{E_2}{R_2}\\right) = ${fmt(d.Uth, 4)}\\text{ V}$$</div>
                 <div>Sơ đồ toán tử gồm nguồn $\\frac{${fmt(d.Uth, 4)}}{s}$, $R_{\\text{eq}} = ${fmt(d.Req, 4)}\\,\\Omega$, tổng trở $sL = ${d.L}s$ và nguồn điều kiện đầu $L i_L(0^-) = ${fmt(Li0, 4)}$ (cực $-$ đón dòng $I_L(s)$).</div>
+                ${drawGuideHtml}
               `
             },
             {
