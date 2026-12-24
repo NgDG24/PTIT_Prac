@@ -150,6 +150,8 @@
       #exam-a4-panel .katex-display { margin: 0.25em 0 !important; }
       .print-card { border: 1px solid #333 !important; border-radius: 6px !important; break-inside: avoid; background: #fff !important; }
       .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.4rem !important; }
+      .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.25rem !important; }
+      .a4-mini-svg { height: 64px !important; }
       .a4-side-2 { break-before: page; page-break-before: always; }
     }
     .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -927,6 +929,113 @@
                   <tr><td class="py-0.5">Cuộn $L$</td><td>$Z_L(s) = sL$ nối tiếp nguồn $Li_L(0^-)$</td><td><strong>Cực $-$ phía dòng $I_L(s)$ vào</strong> (ngược chiều sụt áp)</td></tr>
                 </tbody>
               </table>
+              <!-- 4 sơ đồ thu gọn mô phỏng thay linh kiện & K mở/đóng (thuần ký hiệu) -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 print-grid-4 pt-0.5">
+                <!-- 1. Thay tụ C miền s -->
+                <div class="p-1 rounded bg-[var(--content)] border border-[var(--border)] text-center">
+                  <div class="text-[10px] font-bold text-[var(--primary)] leading-tight whitespace-nowrap">Tụ $C$ (miền $s$)</div>
+                  <svg class="a4-mini-svg w-full h-[78px] mx-auto block" viewBox="0 0 115 96" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="38" cy="8" r="2.6" fill="currentColor"/>
+                    <line x1="38" y1="8" x2="38" y2="24"/>
+                    <path d="M38 11 L38 22 M34.5 17.5 L38 22 L41.5 17.5" stroke="#2563eb" stroke-width="1.8"/>
+                    <text x="6" y="19" font-size="9.5" fill="#2563eb" stroke="none" font-weight="700">I_C(s)</text>
+                    <rect x="27" y="24" width="22" height="22" rx="2"/>
+                    <text x="54" y="39" font-size="10.5" fill="currentColor" stroke="none" font-weight="700">1/(sC)</text>
+                    <line x1="38" y1="46" x2="38" y2="55"/>
+                    <circle cx="38" cy="69" r="13.5"/>
+                    <text x="38" y="66.5" font-size="11" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="38" y="79" font-size="11" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="55" y="73" font-size="10" fill="#2563eb" stroke="none" font-weight="700">u_C(0⁻)/s</text>
+                    <line x1="38" y1="82.5" x2="38" y2="90"/>
+                    <circle cx="38" cy="90" r="2.6" fill="currentColor"/>
+                  </svg>
+                </div>
+                <!-- 2. Thay cuộn L miền s -->
+                <div class="p-1 rounded bg-[var(--content)] border border-[var(--border)] text-center">
+                  <div class="text-[10px] font-bold text-[var(--primary)] leading-tight whitespace-nowrap">Cuộn $L$ (miền $s$)</div>
+                  <svg class="a4-mini-svg w-full h-[78px] mx-auto block" viewBox="0 0 115 96" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="38" cy="8" r="2.6" fill="currentColor"/>
+                    <line x1="38" y1="8" x2="38" y2="24"/>
+                    <path d="M38 11 L38 22 M34.5 17.5 L38 22 L41.5 17.5" stroke="#2563eb" stroke-width="1.8"/>
+                    <text x="8" y="19" font-size="9.5" fill="#2563eb" stroke="none" font-weight="700">I_L(s)</text>
+                    <rect x="27" y="24" width="22" height="22" rx="2"/>
+                    <text x="55" y="39" font-size="11" fill="currentColor" stroke="none" font-weight="700">sL</text>
+                    <line x1="38" y1="46" x2="38" y2="55"/>
+                    <circle cx="38" cy="69" r="13.5"/>
+                    <text x="38" y="66.5" font-size="11" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="38" y="79" font-size="11" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="55" y="73" font-size="10" fill="#2563eb" stroke="none" font-weight="700">L·i_L(0⁻)</text>
+                    <line x1="38" y1="82.5" x2="38" y2="90"/>
+                    <circle cx="38" cy="90" r="2.6" fill="currentColor"/>
+                  </svg>
+                </div>
+                <!-- 3. Khi K mở (t >= 0) -->
+                <div class="p-1 rounded bg-[var(--content)] border border-[var(--border)] text-center">
+                  <div class="text-[10px] font-bold text-[var(--primary)] leading-tight whitespace-nowrap">Khi K mở ($t \ge 0$)</div>
+                  <svg class="a4-mini-svg w-full h-[78px] mx-auto block" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <line x1="14" y1="22" x2="26" y2="22"/>
+                    <rect x="26" y="16" width="22" height="12" rx="1.5"/>
+                    <text x="37" y="12" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">R₁</text>
+                    <line x1="48" y1="22" x2="64" y2="22"/>
+                    <line x1="14" y1="22" x2="14" y2="40"/>
+                    <circle cx="14" cy="51" r="10.5"/>
+                    <text x="14" y="49" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="14" y="59" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="27" y="54" font-size="9" fill="currentColor" stroke="none" font-weight="700">E₁/s</text>
+                    <line x1="14" y1="61.5" x2="14" y2="82"/>
+                    <line x1="14" y1="82" x2="64" y2="82"/>
+                    <circle cx="64" cy="22" r="2.2" fill="currentColor"/>
+                    <circle cx="64" cy="82" r="2.2" fill="currentColor"/>
+                    <line x1="64" y1="22" x2="64" y2="34"/>
+                    <rect x="55" y="34" width="18" height="36" rx="2" stroke="#2563eb"/>
+                    <text x="64" y="55" font-size="9.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">C/L</text>
+                    <line x1="64" y1="70" x2="64" y2="82"/>
+                    <!-- Nhánh phải hở -->
+                    <line x1="64" y1="22" x2="82" y2="22" stroke-dasharray="3 2" opacity="0.45"/>
+                    <line x1="82" y1="22" x2="96" y2="12" stroke="#dc2626" stroke-width="1.8"/>
+                    <line x1="97" y1="22" x2="112" y2="22" stroke-dasharray="3 2" opacity="0.45"/>
+                    <line x1="112" y1="22" x2="112" y2="82" stroke-dasharray="3 2" opacity="0.45"/>
+                    <line x1="64" y1="82" x2="112" y2="82" stroke-dasharray="3 2" opacity="0.45"/>
+                    <text x="92" y="46" font-size="8.5" fill="#dc2626" stroke="none" text-anchor="middle" font-weight="700">K mở</text>
+                    <text x="92" y="58" font-size="7.2" fill="currentColor" stroke="none" text-anchor="middle" opacity="0.7">(bỏ nhánh)</text>
+                  </svg>
+                </div>
+                <!-- 4. Khi K đóng (t >= 0) -->
+                <div class="p-1 rounded bg-[var(--content)] border border-[var(--border)] text-center">
+                  <div class="text-[10px] font-bold text-[var(--primary)] leading-tight">Khi K đóng ($t \ge 0$)</div>
+                  <svg class="a4-mini-svg w-full h-[78px] mx-auto block" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <line x1="14" y1="22" x2="25" y2="22"/>
+                    <rect x="25" y="16" width="20" height="12" rx="1.5"/>
+                    <text x="35" y="12" font-size="8.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">R₁</text>
+                    <line x1="45" y1="22" x2="60" y2="22"/>
+                    <line x1="14" y1="22" x2="14" y2="40"/>
+                    <circle cx="14" cy="51" r="10"/>
+                    <text x="14" y="49" font-size="8.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="14" y="59" font-size="8.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="26" y="54" font-size="8.5" fill="currentColor" stroke="none" font-weight="700">E₁/s</text>
+                    <line x1="14" y1="61" x2="14" y2="82"/>
+                    <line x1="14" y1="82" x2="106" y2="82"/>
+                    <circle cx="60" cy="22" r="2.2" fill="currentColor"/>
+                    <circle cx="60" cy="82" r="2.2" fill="currentColor"/>
+                    <line x1="60" y1="22" x2="60" y2="34"/>
+                    <rect x="52" y="34" width="16" height="36" rx="2" stroke="#2563eb"/>
+                    <text x="60" y="55" font-size="9" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">C/L</text>
+                    <line x1="60" y1="70" x2="60" y2="82"/>
+                    <!-- K đóng nối liền nhánh phải -->
+                    <line x1="60" y1="22" x2="106" y2="22" stroke="#2563eb" stroke-width="2"/>
+                    <text x="83" y="15" font-size="8.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">K đóng</text>
+                    <line x1="106" y1="22" x2="106" y2="30"/>
+                    <rect x="100" y="30" width="12" height="19" rx="1.5"/>
+                    <text x="97" y="43" font-size="8.5" fill="currentColor" stroke="none" text-anchor="end" font-weight="700">R₂</text>
+                    <line x1="106" y1="49" x2="106" y2="55"/>
+                    <circle cx="106" cy="65" r="9.5"/>
+                    <text x="106" y="63.5" font-size="8.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="106" y="72.5" font-size="8.5" fill="currentColor" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="94" y="68" font-size="8.5" fill="currentColor" stroke="none" text-anchor="end" font-weight="700">E₂/s</text>
+                    <line x1="106" y1="74.5" x2="106" y2="82"/>
+                  </svg>
+                </div>
+              </div>
               <p>• <strong>Laplace ngược &amp; Heaviside:</strong> $\frac{K}{s} \leftrightarrow K;\; \frac{K}{s+\alpha} \leftrightarrow K e^{-\alpha t}$ ($t \ge 0$). $\frac{As + B}{s(s + \alpha)} = \frac{C_1}{s} + \frac{C_2}{s + \alpha}$ với $C_1 = \frac{B}{\alpha},\; C_2 = A - \frac{B}{\alpha}$.</p>
               <p>• <strong>Kiểm tra nhanh &amp; đại lượng còn lại ($t \ge 0$):</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$ với $\tau_{RC} = R_{\text{eq}}C,\; \tau_{RL} = \frac{L}{R_{\text{eq}}}$; &nbsp; $i_C(t) = \frac{u_C(\infty)-u_C(0^+)}{R_{\text{eq}}}e^{-t/\tau_{RC}}$; &nbsp; $u_L(t) = R_{\text{eq}}[i_L(\infty)-i_L(0^+)]e^{-t/\tau_{RL}}$.</p>
             </div>
@@ -2193,7 +2302,7 @@
           ? `
             <line class="wire" x1="270" y1="45" x2="270" y2="68" />
             <path class="accent-wire" d="M270 50 L270 65 M265 59 L270 65 L275 59" />
-            <text class="label-accent" x="282" y="62">I_C(s)</text>
+            <text class="label-accent" x="258" y="62" text-anchor="end">I_C(s)</text>
             <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
             <text x="292" y="92" font-weight="600">${invC}/s</text>
             <line class="wire" x1="270" y1="108" x2="270" y2="124" />
@@ -2206,7 +2315,7 @@
           : `
             <line class="wire" x1="270" y1="45" x2="270" y2="68" />
             <path class="accent-wire" d="M270 50 L270 65 M265 59 L270 65 L275 59" />
-            <text class="label-accent" x="282" y="62">I_L(s)</text>
+            <text class="label-accent" x="258" y="62" text-anchor="end">I_L(s)</text>
             <rect class="comp" x="256" y="68" width="28" height="40" rx="2" />
             <text x="292" y="92" font-weight="600">${d.L}s</text>
             <line class="wire" x1="270" y1="108" x2="270" y2="124" />
