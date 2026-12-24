@@ -1822,13 +1822,55 @@
         `
       });
 
+      const d1Notes = [];
+      const currents = [
+        { name: '\\dot{I}_1', z: res.I1 },
+        { name: '\\dot{I}_2', z: res.I2 },
+        { name: '\\dot{I}_3', z: res.I3 }
+      ];
+      currents.forEach(({ name, z }) => {
+        const ang = C.argDeg(z);
+        if (z.re < -1e-6 && z.im < -1e-6) {
+          const rawAtan = Math.atan(z.im / z.re) * 180 / Math.PI;
+          d1Notes.push(`<strong>Bẫy góc phần tư III ở $${name}$:</strong> $${name} = ${fmtC(z)}$ có <strong>cả phần thực và phần ảo đều âm</strong> ($a \\lt 0,\\; b \\lt 0$). Nếu bấm tay $\\arctan(b/a) = +${fmt(rawAtan, 2)}^\\circ$ sẽ ra góc dương (góc phần tư I — <strong>SAI!</strong>). Phải trừ $180^\\circ$: $\\varphi = \\arctan(b/a) - 180^\\circ = -(180^\\circ - ${fmt(rawAtan, 2)}^\\circ) = ${fmt(ang, 2)}^\\circ$.`);
+        } else if (z.re < -1e-6 && z.im >= 1e-6) {
+          const rawAtan = Math.atan(z.im / z.re) * 180 / Math.PI;
+          d1Notes.push(`<strong>Bẫy góc phần tư II ở $${name}$:</strong> $${name} = ${fmtC(z)}$ có <strong>phần thực âm, phần ảo dương</strong> ($a \\lt 0,\\; b \\gt 0$). Bấm tay $\\arctan(b/a) = ${fmt(rawAtan, 2)}^\\circ$ sẽ ra góc âm (góc phần tư IV — <strong>SAI!</strong>). Phải cộng $180^\\circ$: $\\varphi = 180^\\circ + \\arctan(b/a) = ${fmt(ang, 2)}^\\circ$.`);
+        } else if (Math.abs(z.im) <= 1e-6 && z.re < -1e-6) {
+          d1Notes.push(`<strong>Góc pha đặc biệt ở $${name}$:</strong> Phần thực âm, phần ảo $= 0 \\Rightarrow \\varphi = \\pm 180^\\circ$ (trục thực âm).`);
+        }
+      });
+      const phaseDiff = ((p.p2 - p.p1) % 360 + 360) % 360;
+      if (Math.abs(phaseDiff - 180) < 1e-6) {
+        d1Notes.push(`<strong>Hai nguồn ngược pha $180^\\circ$:</strong> $\\dot{E}_2$ đổi dấu so với $\\dot{E}_1$, nên hiệu $\\dot{E}_1 - \\dot{E}_2$ trong KVL vòng 1 trở thành <strong>cộng biên độ</strong>, không phải triệt tiêu.`);
+      } else if (Math.abs(phaseDiff - 90) < 1e-6 || Math.abs(phaseDiff - 270) < 1e-6) {
+        d1Notes.push(`<strong>Hai nguồn vuông pha $90^\\circ$:</strong> $e^{\\pm j90^\\circ} = \\pm j$. Nếu đề thi cho nguồn dạng $\\sin(\\omega t + \\alpha)$ nhớ đổi sang $\\cos(\\omega t + \\alpha - 90^\\circ)$ trước khi lập số phức.`);
+      }
+      if (p.r3 > 0) {
+        d1Notes.push(`<strong>Nhánh 3 có điện trở $R_3 = ${p.r3}\\,\\Omega$:</strong> Đừng quên cộng thêm $R_3|\\dot{I}_3|^2$ khi tính tổng công suất tác dụng $P$!`);
+      } else if (p.x3 < 0) {
+        d1Notes.push(`<strong>Nhánh 3 thuần tụ ($Z_3 = -j${Math.abs(p.x3)}\\,\\Omega$):</strong> Chú ý dấu <strong>trừ</strong> của dung kháng $-jX_C$ và nhánh 3 không tiêu thụ công suất tác dụng ($R_3 = 0$).`);
+      } else if (p.x3 > 0) {
+        d1Notes.push(`<strong>Nhánh 3 thuần cảm ($Z_3 = +j${p.x3}\\,\\Omega$):</strong> Không tiêu thụ công suất $P$ ($R_3 = 0$), nhưng vẫn mang dòng $\\dot{I}_3$ và tạo áp $\\dot{U}_{ab} = Z_3\\dot{I}_3$.`);
+      }
+      d1Notes.push(`<strong>Công suất &amp; trị tức thời:</strong> Tính $P = \\sum R_k|\\dot{I}_k|^2$ bằng <strong>trị hiệu dụng $|\\dot{I}_k|$</strong> (lưu biến Casio chưa làm tròn); chỉ nhân $\\sqrt{2}$ khi viết $i_k(t)$.`);
+
+      const d1NoteHtml = d1VisibleSteps >= steps.length ? `
+        <div class="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs sm:text-sm space-y-1">
+          <div class="font-bold text-amber-600 dark:text-amber-400">⚠️ Chú ý dễ sai ở bài này</div>
+          <ul class="list-disc pl-4 space-y-1">
+            ${d1Notes.map(n => `<li>${n}</li>`).join('')}
+          </ul>
+        </div>
+      ` : '';
+
       const container = document.getElementById('d1-steps');
       container.innerHTML = steps.map((st, idx) => `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] ${idx >= d1VisibleSteps ? 'hidden' : ''}">
           <div class="text-xs font-bold text-[var(--primary)] mb-1">${st.title}</div>
           <div class="text-xs sm:text-sm space-y-0.5">${st.html}</div>
         </div>
-      `).join('');
+      `).join('') + d1NoteHtml;
 
       document.getElementById('d1-toggle-btn').textContent = d1VisibleSteps >= steps.length ? 'Ẩn lời giải' : 'Hiện toàn bộ';
       renderMath(document.getElementById('tab-dang1'));
@@ -2023,8 +2065,10 @@
       const R1 = Math.max(0.1, +document.getElementById('d2-r1').value || 60);
       const R2 = Math.max(0.1, +document.getElementById('d2-r2').value || 20);
       const LC = Math.max(0.001, +document.getElementById('d2-lc').value || 100);
-      const E1 = +document.getElementById('d2-e1').value || 24;
-      const E2 = +document.getElementById('d2-e2').value || 8;
+      const E1Val = parseFloat(document.getElementById('d2-e1').value);
+      const E2Val = parseFloat(document.getElementById('d2-e2').value);
+      const E1 = Number.isFinite(E1Val) ? E1Val : 24;
+      const E2 = Number.isFinite(E2Val) ? E2Val : 8;
       const Req = (R1 * R2) / (R1 + R2);
       const Uth = Req * (E1 / R1 + E2 / R2);
       const isClose = d2Action === 'close';
@@ -2360,12 +2404,48 @@
           ];
         }
       }
+      const d2Notes = [];
+      if (!isClose) {
+        d2Notes.push(`<strong>Mở khóa K tại $t = 0$:</strong> Trước chuyển mạch ($t = 0^-$) khóa K <strong>đang đóng</strong> (cả 2 nhánh nguồn tham gia tính ĐK đầu); sau khi mở K ($t \\ge 0$) nhánh phải $(R_2, E_2)$ bị tách hẳn nên chỉ còn $R_1$ ($\\tau = ${d.type === 'rc' ? 'R_1 C' : 'L/R_1'} = ${fmt(d.tau * 1000, 3)}\\text{ ms}$).`);
+      } else {
+        d2Notes.push(`<strong>Đóng khóa K tại $t = 0$:</strong> Trước chuyển mạch ($t = 0^-$) khóa K <strong>đang mở</strong> (chỉ có nhánh trái $R_1, E_1$); sau khi đóng K ($t \\ge 0$) hai nhánh mắc song song nên phải dùng <strong>$R_{\\text{eq}} = R_1 \\parallel R_2 = ${fmt(d.Req, 4)}\\,\\Omega$</strong> (rất hay nhầm lấy $R_1 + R_2$!).`);
+      }
+      if (d.type === 'rc') {
+        d2Notes.push(`<strong>Cực tính nguồn ĐK đầu tụ $C$ miền $s$:</strong> Nguồn $\\frac{u_C(0^-)}{s}$ nối tiếp với $\\frac{1}{sC}$ có <strong>cực $+$ ở phía dòng $I_C(s)$ đi vào</strong> (cùng chiều sụt áp). Đổi $C = ${fmt(d.CuF, 2)}\\,\\mu\\text{F} = ${fmt(d.Cfarad, 6)}\\text{ F}$ trước khi tính $\\tau$.`);
+        if (d.i0p < -1e-6) {
+          d2Notes.push(`<strong>Bẫy dấu dòng phóng điện:</strong> Vì $u_C(\\infty) = ${fmt(d.uInf, 3)}\\text{ V} \\lt u_C(0^+) = ${fmt(d.u0, 3)}\\text{ V}$, tụ đang <strong>phóng điện</strong> nên $i_C(t)$ mang <strong>dấu âm</strong> ($i_C(0^+) = ${fmt(d.i0p, 4)}\\text{ A} \\lt 0$) — tuyệt đối không bỏ dấu trừ!`);
+        } else if (d.i0p > 1e-6) {
+          d2Notes.push(`<strong>Chiều dòng nạp tụ:</strong> Vì $u_C(\\infty) = ${fmt(d.uInf, 3)}\\text{ V} \\gt u_C(0^+) = ${fmt(d.u0, 3)}\\text{ V}$, tụ nạp thêm nên $i_C(t) \\gt 0$ và giảm về $0$ khi $t \\to \\infty$.`);
+        }
+      } else {
+        d2Notes.push(`<strong>Cực tính nguồn ĐK đầu cuộn $L$ miền $s$:</strong> Nguồn $L i_L(0^-)$ nối tiếp với $sL$ có <strong>cực $-$ ở phía dòng $I_L(s)$ đi vào</strong> (ngược chiều sụt áp $\\Rightarrow$ cộng vào vế nguồn trong KVL).`);
+        if (d.u0p < -1e-6) {
+          d2Notes.push(`<strong>Bẫy dấu điện áp $u_L(t)$:</strong> Vì $i_L(\\infty) = ${fmt(d.iInf, 3)}\\text{ A} \\lt i_L(0^+) = ${fmt(d.i0, 3)}\\text{ A}$, cuộn cảm đang <strong>xả dòng</strong> nên $u_L(t) = L\\frac{di_L}{dt}$ mang <strong>dấu âm</strong> ($u_L(0^+) = ${fmt(d.u0p, 4)}\\text{ V} \\lt 0$). Nhớ $u_L$ nhảy bậc tại $t = 0^+$, chỉ có $i_L$ liên tục!`);
+        } else if (d.u0p > 1e-6) {
+          d2Notes.push(`<strong>Chiều điện áp $u_L(t)$:</strong> Vì $i_L(\\infty) = ${fmt(d.iInf, 3)}\\text{ A} \\gt i_L(0^+) = ${fmt(d.i0, 3)}\\text{ A}$, dòng tăng nên $u_L(0^+) = ${fmt(d.u0p, 4)}\\text{ V} \\gt 0$ và giảm về $0$ khi $t \\to \\infty$.`);
+        }
+      }
+      if (d.E2 === 0) {
+        d2Notes.push(`<strong>Nhánh 2 có $E_2 = 0$:</strong> Nhánh phải chỉ là điện trở $R_2 = ${d.R2}\\,\\Omega$ nối mass — khi khóa K đóng, không được xóa nhánh 2 vì $R_2$ vẫn chia áp/chia dòng với $R_1$!`);
+      } else if (d.E1 < d.E2) {
+        d2Notes.push(`<strong>Lưu ý $E_1 \\lt E_2$ ($${d.E1}\\text{ V} \\lt ${d.E2}\\text{ V}$):</strong> Cẩn thận dấu của hiệu $(x(0^+) - x(\\infty))$ khi viết biểu thức mũ $e^{-\\alpha t}$.`);
+      }
+
+      const d2NoteHtml = `
+        <div class="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs sm:text-sm space-y-1">
+          <div class="font-bold text-amber-600 dark:text-amber-400">⚠️ Chú ý dễ sai ở bài này</div>
+          <ul class="list-disc pl-4 space-y-1">
+            ${d2Notes.map(n => `<li>${n}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
       box.innerHTML = steps.map(st => `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
           <div class="text-xs font-bold text-[var(--primary)] mb-1">${st.title}</div>
           <div class="text-xs sm:text-sm space-y-0.5">${st.html}</div>
         </div>
-      `).join('');
+      `).join('') + d2NoteHtml;
     }
 
     function drawD2Chart() {
@@ -2609,6 +2689,27 @@
             <div>Pha: $\\varphi(x) = -\\operatorname{atan2}(\\operatorname{Im}, \\operatorname{Re})$ — giảm liên tục từ $0^\\circ$ ($x = 0$), qua $-90^\\circ$ tại điểm phần thực mẫu số bằng $0$, tiến về $-180^\\circ$ khi $x \\to \\infty$.</div>
           </div>
         </div>
+        ${(() => {
+          const kVal = at0.k;
+          const x90 = d3Type === 'rl'
+            ? (isFinite(kVal) ? Math.sqrt(1 / (1 + 1 / kVal)) : 1)
+            : (isFinite(kVal) ? Math.sqrt(1 + 2 / kVal) : 1);
+          const d3Notes = [
+            `<strong>Bẫy nhảy góc phần tư tại $x = ${fmt(x90, 3)}$ ($\\varphi = -90^\\circ$):</strong> Khi $x \\lt ${fmt(x90, 3)}$, mẫu số ở góc phần tư I ($a \\gt 0,\\; b \\gt 0$) nên $\\varphi = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$. Khi <strong>$x \\gt ${fmt(x90, 3)}$</strong>, phần thực mẫu số <strong>đổi sang âm ($a \\lt 0,\\; b \\gt 0$, góc phần tư II)</strong>: nếu bấm tay $-\\arctan(b/a)$ sẽ ra góc dương (<strong>SAI!</strong>) — phải lấy <strong>$\\varphi = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$</strong>!`,
+            load === 'open'
+              ? `<strong>Cửa 2 hở mạch ($Z_t = \\infty,\\; I_2 = 0$):</strong> Dùng $K_u = \\frac{1}{A}$ (không cộng $B/Z_t$), nên tại $x = 0$ luôn đạt $|K_u(0)| = 1$.`
+              : `<strong>Cửa 2 có tải $R_t = ${load}$:</strong> Tuyệt đối <strong>không dùng $K_u = 1/A$</strong> mà phải dùng $K_u = \\frac{1}{A + B/R_t}$! Tại $x = 0$, ${d3Type === 'rl' ? 'cuộn $L$ ngắn mạch nên $|K_u(0)| = 1$ dù có tải' : `tụ $C$ hở mạch nên 2 điện trở $R$ nối tiếp chia áp với $R_t = ${load}$ cho $|K_u(0)| = ${fmt(at0.mag, 4)}$`}.`,
+            `<strong>Quy ước &amp; ký hiệu:</strong> Chọn $I_1, I_2$ đều hướng <strong>vào mạng</strong> ($U_1 = AU_2 - BI_2$), kiểm tra $AD - BC = 1$, và <strong>phân biệt phần tử $C$ của ma trận với điện dung $C$</strong> của tụ!`
+          ];
+          return `
+            <div class="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs sm:text-sm space-y-1">
+              <div class="font-bold text-amber-600 dark:text-amber-400">⚠️ Chú ý dễ sai ở bài này</div>
+              <ul class="list-disc pl-4 space-y-1">
+                ${d3Notes.map(n => `<li>${n}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        })()}
       `;
 
       renderMath(document.getElementById('tab-dang3'));
