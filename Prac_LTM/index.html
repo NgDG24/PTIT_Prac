@@ -1147,12 +1147,20 @@
 
                 <!-- Dạng 3 -->
                 <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-                  <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 3 — Mạng 4 cực &amp; Hàm truyền (5 bước)</div>
-                  <p><strong>B1. Quy ước &amp; thông số 1 tầng:</strong> $I_1, I_2$ đều hướng vào mạng ($U_1 = AU_2 - BI_2;\; I_1 = CU_2 - DI_2$). RL: $Z = j\omega L,\; Y = 1/R$; RC: $Z = R,\; Y = j\omega C$.</p>
-                  <p><strong>B2. Lập ma trận 1 tầng $\mathbf{A}_1$:</strong> $\Gamma$ thuận ($Z$ trước, $Y$ sau): $\begin{bmatrix}1+ZY &amp; Z\\ Y &amp; 1\end{bmatrix}$; $\Gamma$ ngược ($Y$ trước, $Z$ sau): $\begin{bmatrix}1 &amp; Z\\ Y &amp; 1+ZY\end{bmatrix}$.</p>
-                  <p><strong>B3. Nhân dây chuyền 2 tầng &amp; kiểm tra:</strong> $\mathbf{A}=\mathbf{A}_1^2 \Rightarrow A=1+3ZY+Z^2Y^2,\; B=2Z+Z^2Y,\; C=2Y+ZY^2,\; D=1+ZY$ ($\Gamma$ thuận). Kiểm tra $AD - BC = 1$.</p>
-                  <p><strong>B4. Chuẩn hóa $x$ &amp; tìm $K_u$:</strong> RL đặt $x=\frac{\omega L}{R}$, RC đặt $x=\omega RC$. Hở mạch: $K_u = \frac{1}{A}$; Có tải $Z_t$: $K_u = \frac{1}{A + B/Z_t} = \frac{1}{a + jb}$.</p>
-                  <p><strong>B5. Đặc tuyến biên độ &amp; pha:</strong> $|K_u| = \frac{1}{\sqrt{a^2+b^2}},\; \varphi = -\arg(a+jb)$. Xét $x=0$, $x=\sqrt{a_0/\alpha}$ ($\varphi=-90^\circ$), $x\to\infty$ ($|K_u|\to 0,\; \varphi\to -180^\circ$), lập bảng Casio <span class="mono">MENU 8</span>.</p>
+                  <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Dạng 3 — Mạng 4 cực &amp; Hàm truyền (5 bước gọn)</div>
+                  <p><strong>B1. Đọc $Z, Y$ 1 tầng &amp; đặt biến $x$:</strong><br/>
+                    • <em>RL:</em> $Z = j\omega L,\; Y = \frac{1}{R} \Rightarrow x = \frac{\omega L}{R}$.<br/>
+                    • <em>RC:</em> $Z = R,\; Y = j\omega C \Rightarrow x = \omega RC$.<br/>
+                    <em>(Cả 2 mạch đều có $ZY = jx$ và $Z^2Y^2 = -x^2$!)</em>
+                  </p>
+                  <p><strong>B2. Ma trận 1 tầng $\Gamma$ thuận ($Z$ trước, $Y$ sau):</strong> $\mathbf{A}_1 = \begin{bmatrix}1+ZY &amp; Z\\ Y &amp; 1\end{bmatrix}$.</p>
+                  <p><strong>B3. Nhân 2 tầng ($\mathbf{A} = \mathbf{A}_1^2$):</strong><br/>
+                    • $A = 1 + 3ZY + Z^2Y^2 = (1 - x^2) + j3x$<br/>
+                    • $B = Z(2 + ZY) = Z(2 + jx)$<br/>
+                    • $C = Y(2 + jx);\; D = 1 + jx$ <em>(kiểm tra $AD - BC = 1$)</em>.
+                  </p>
+                  <p><strong>B4. Tính $K_u = \frac{1}{a + jb}$:</strong> Hở mạch: $K_u = \frac{1}{A}$. Có tải $R_t$: tính riêng $\frac{B}{R_t}$, cộng với $A$ để tách rõ thực $a$, ảo $b \Rightarrow K_u = \frac{1}{A + B/R_t}$.</p>
+                  <p><strong>B5. Biên độ, pha &amp; 3 mốc vẽ:</strong> $|K_u| = \frac{1}{\sqrt{a^2+b^2}},\; \varphi = -\arg(a+jb)$. Lấy 3 mốc: $x = 0$ ($\varphi=0^\circ$), giải $a = 0 \Rightarrow x_{90}$ ($\varphi=-90^\circ$), $x \to \infty$ ($|K_u|\to 0,\; \varphi\to -180^\circ$).</p>
                 </div>
               </div>
 
@@ -2823,41 +2831,85 @@
 
       const Ztex = d3Type === 'rl' ? 'j\\omega L' : 'R';
       const Ytex = d3Type === 'rl' ? '\\frac{1}{R}' : 'j\\omega C';
-      const Atex = d3Type === 'rl' ? '1 + 3j\\frac{\\omega L}{R} - \\left(\\frac{\\omega L}{R}\\right)^2' : '1 + 3j\\omega RC - \\omega^2 R^2 C^2';
-      const Btex = d3Type === 'rl' ? '2j\\omega L - \\frac{\\omega^2 L^2}{R}' : '2R + j\\omega R^2 C';
-      const Ctex = d3Type === 'rl' ? '\\frac{2}{R} + j\\frac{\\omega L}{R^2}' : '2j\\omega C - \\omega^2 RC^2';
-      const Dtex = d3Type === 'rl' ? '1 + j\\frac{\\omega L}{R}' : '1 + j\\omega RC';
-      const loadExprTex = load === 'open'
-        ? 'K_u = \\frac{1}{A}'
-        : `K_u = \\frac{1}{A + B/${load}}`;
+      const Btex = d3Type === 'rl' ? 'j\\omega L(2 + jx) = R(-x^2 + j2x)' : 'R(2 + jx)';
+      const Ctex = d3Type === 'rl' ? '\\frac{1}{R}(2 + jx)' : 'j\\omega C(2 + jx)';
+      const kVal = at0.k;
+      const x90 = d3Type === 'rl'
+        ? (isFinite(kVal) ? Math.sqrt(1 / (1 + 1 / kVal)) : 1)
+        : (isFinite(kVal) ? Math.sqrt(1 + 2 / kVal) : 1);
+      const atX90 = evalD3(x90);
+      const at1 = evalD3(1);
+      const brtTex = load === 'open'
+        ? ''
+        : (d3Type === 'rl'
+          ? `\\frac{B}{R_t} = \\frac{R(-x^2 + j2x)}{${load}} = -${fmt(1 / kVal, 2)}x^2 + j${fmt(2 / kVal, 2)}x`
+          : `\\frac{B}{R_t} = \\frac{R(2 + jx)}{${load}} = ${fmt(2 / kVal, 2)} + j${fmt(1 / kVal, 2)}x`);
+      const denomReTex = d3Type === 'rl'
+        ? (isFinite(kVal) ? `1 - ${fmt(1 + 1 / kVal, 2)}x^2` : `1 - x^2`)
+        : (isFinite(kVal) ? `${fmt(1 + 2 / kVal, 2)} - x^2` : `1 - x^2`);
+      const denomImTex = d3Type === 'rl'
+        ? (isFinite(kVal) ? `${fmt(3 + 2 / kVal, 2)}x` : `3x`)
+        : (isFinite(kVal) ? `${fmt(3 + 1 / kVal, 2)}x` : `3x`);
 
       document.getElementById('d3-steps').innerHTML = `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 1 — Ma trận truyền đạt của một tầng ($Z = ${Ztex},\\; Y = ${Ytex}$)</div>
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 1 — Đọc thông số 1 tầng &amp; đặt biến chuẩn hóa $x$</div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <div>Mỗi tầng $\\Gamma$ gồm phần tử nối tiếp $Z = ${Ztex}$ và phần tử song song $Y = ${Ytex}$.</div>
+            <div>Đặt <strong>$${xVarTex}$</strong> $\\implies ZY = jx$ và $(ZY)^2 = -x^2$ (thay $ZY = jx$ ngay từ đầu sẽ làm phép nhân ma trận cực kỳ gọn!).</div>
+          </div>
+        </div>
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 2 — Lập ma trận truyền đạt 1 tầng $\\mathbf{A}_1$</div>
           <div class="text-xs sm:text-sm">
-            $$\\mathbf{A}_{1\\text{ tầng}} = \\begin{bmatrix} 1 & Z \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 0 \\\\ Y & 1 \\end{bmatrix} = \\begin{bmatrix} 1 + ZY & Z \\\\ Y & 1 \\end{bmatrix}$$
+            <div>Ghép dây chuyền khâu nối tiếp $Z$ trước, khâu song song $Y$ sau:</div>
+            $$\\mathbf{A}_1 = \\begin{bmatrix} 1 & Z \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 0 \\\\ Y & 1 \\end{bmatrix} = \\begin{bmatrix} 1 + ZY & Z \\\\ Y & 1 \\end{bmatrix} = \\begin{bmatrix} 1 + jx & Z \\\\ Y & 1 \\end{bmatrix}$$
           </div>
         </div>
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 2 — Nhân ma trận 2 tầng ghép dây chuyền ($\\mathbf{A} = \\mathbf{A}_{1\\text{ tầng}} \\cdot \\mathbf{A}_{1\\text{ tầng}}$)</div>
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 3 — Nhân 2 tầng giống nhau ($\\mathbf{A} = \\mathbf{A}_1 \\cdot \\mathbf{A}_1$) &amp; kiểm tra</div>
           <div class="text-xs sm:text-sm space-y-1">
-            <div>$$\\begin{aligned} A &= 1 + 3ZY + Z^2Y^2 = ${Atex} \\\\ B &= 2Z + Z^2Y = ${Btex} \\\\ C &= 2Y + ZY^2 = ${Ctex} \\\\ D &= 1 + ZY = ${Dtex} \\end{aligned}$$</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Kiểm tra điều kiện tương hỗ: $AD - BC = (1 + 3ZY + Z^2Y^2)(1 + ZY) - (2Z + Z^2Y)(2Y + ZY^2) = 1$ ✓</div>
+            <div>$$\\begin{aligned} A &= 1 + 3ZY + Z^2Y^2 = (1 - x^2) + j3x \\\\ B &= Z(2 + ZY) = ${Btex} \\\\ C &= Y(2 + ZY) = ${Ctex} \\\\ D &= 1 + ZY = 1 + jx \\end{aligned}$$</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Kiểm tra tương hỗ: $AD - BC = 1$ ✓ &nbsp;(nhớ $C$ ở đây là phần tử ma trận, khác tụ điện $C$).</div>
           </div>
         </div>
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 3 — Hàm truyền điện áp $K_u$, biên độ $|K_u|$ và pha $\\varphi$</div>
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 4 — Tính hàm truyền điện áp $K_u(jx) = \\frac{1}{a + jb}$</div>
           <div class="text-xs sm:text-sm space-y-1">
-            <div>Đặt $${xVarTex}$. ${load === 'open' ? 'Cửa 2 hở mạch:' : `Cửa 2 nối tải $R_t = ${load}$:`} $$${loadExprTex} = ${kuTex}$$</div>
-            <div>Biên độ: $$|K_u(x)| = ${magTex}$$ Giảm đơn điệu từ $${fmt(at0.mag, 4)}$ (tại $x = 0$) về $0$ (khi $x \\to \\infty$).</div>
-            <div>Pha: $\\varphi(x) = -\\operatorname{atan2}(\\operatorname{Im}, \\operatorname{Re})$ — giảm liên tục từ $0^\\circ$ ($x = 0$), qua $-90^\\circ$ tại điểm phần thực mẫu số bằng $0$, tiến về $-180^\\circ$ khi $x \\to \\infty$.</div>
+            ${load === 'open'
+              ? `<div>Cửa 2 <strong>hở mạch</strong> ($I_2 = 0$) nên dùng $K_u = \\dfrac{1}{A}$:</div>`
+              : `<div>Cửa 2 nối tải <strong>$R_t = ${load}$</strong> nên dùng $K_u = \\dfrac{1}{A + B/R_t}$. Tính riêng $\\dfrac{B}{R_t}$ trước:</div>
+                 <div>$$${brtTex}$$</div>
+                 <div>Cộng với $A = (1 - x^2) + j3x$ và gom phần thực $a$, phần ảo $b$:</div>`}
+            <div>$$K_u(jx) = ${kuTex} \\implies a = ${denomReTex}, \\quad b = ${denomImTex}$$</div>
+          </div>
+        </div>
+        <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 5 — Đặc tuyến biên độ $|K_u(x)|$, pha $\\varphi(x)$ &amp; Bảng điểm vẽ đồ thị</div>
+          <div class="text-xs sm:text-sm space-y-1.5">
+            <div>• <strong>Biên độ:</strong> $|K_u(x)| = \\dfrac{1}{\\sqrt{a^2 + b^2}} = ${magTex}$ (giảm đơn điệu từ $${fmt(at0.mag, 4)}$ về $0$).</div>
+            <div>• <strong>Pha:</strong> $\\varphi(x) = -\\arg(a + jb)$: khi $x \\lt ${fmt(x90, 3)}$ thì $\\varphi = -\\arctan(b/a)$; khi $x \\gt ${fmt(x90, 3)}$ ($a \\lt 0$) thì $\\varphi = -(180^\\circ + \\arctan(b/a))$.</div>
+            <div class="overflow-x-auto pt-0.5">
+              <table class="w-full border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                    <th class="py-1 pr-2">Mốc tần số chuẩn hóa $x$</th>
+                    <th class="py-1 pr-2">Biên độ $|K_u(x)|$</th>
+                    <th class="py-1 pr-2">Pha $\\varphi(x)$</th>
+                    <th class="py-1">Ý nghĩa khi vẽ đồ thị</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 0$ (DC)</td><td class="py-1 pr-2 mono">${fmt(at0.mag, 4)}</td><td class="py-1 pr-2 mono">0°</td><td class="py-1">Điểm xuất phát lớn nhất</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 1$</td><td class="py-1 pr-2 mono">${fmt(at1.mag, 4)}</td><td class="py-1 pr-2 mono">${fmt(at1.phaseDeg, 1)}°</td><td class="py-1">Điểm trung gian đối chiếu</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_{90} = ${fmt(x90, 3)}$ ($a = 0$)</td><td class="py-1 pr-2 mono">${fmt(atX90.mag, 4)}</td><td class="py-1 pr-2 mono">−90.0°</td><td class="py-1">Điểm đổi dấu phần thực $a$</td></tr>
+                  <tr><td class="py-1 pr-2 font-semibold">$x \\to \\infty$</td><td class="py-1 pr-2 mono">→ 0</td><td class="py-1 pr-2 mono">→ −180°</td><td class="py-1">Tiệm cận lọc thông thấp bậc 2</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
         ${(() => {
-          const kVal = at0.k;
-          const x90 = d3Type === 'rl'
-            ? (isFinite(kVal) ? Math.sqrt(1 / (1 + 1 / kVal)) : 1)
-            : (isFinite(kVal) ? Math.sqrt(1 + 2 / kVal) : 1);
           const d3Notes = [
             `<strong>Bẫy nhảy góc phần tư tại $x = ${fmt(x90, 3)}$ ($\\varphi = -90^\\circ$):</strong> Khi $x \\lt ${fmt(x90, 3)}$, mẫu số ở góc phần tư I ($a \\gt 0,\\; b \\gt 0$) nên $\\varphi = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$. Khi <strong>$x \\gt ${fmt(x90, 3)}$</strong>, phần thực mẫu số <strong>đổi sang âm ($a \\lt 0,\\; b \\gt 0$, góc phần tư II)</strong>: nếu bấm tay $-\\arctan(b/a)$ sẽ ra góc dương (<strong>SAI!</strong>) — phải lấy <strong>$\\varphi = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$</strong>!`,
             load === 'open'
