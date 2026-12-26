@@ -9,161 +9,210 @@ const CS3_IMG = (id, label) => `
   </div>
 `;
 
+/* Helpers vẽ linh kiện chuẩn sách giáo khoa / vẽ tay (Boylestad style) */
+const _zzV = (x, y) =>
+  `<path class="w" d="M${x} ${y} l0 5 l-5 2.5 l10 5 l-10 5 l10 5 l-10 5 l10 5 l-5 2.5 l0 5"/>`;
+const _gnd = (x, y) =>
+  `<line class="w" x1="${x}" y1="${y}" x2="${x}" y2="${y + 8}"/>
+   <line class="w" x1="${x - 9}" y1="${y + 8}" x2="${x + 9}" y2="${y + 8}"/>
+   <line class="w" x1="${x - 5.5}" y1="${y + 12}" x2="${x + 5.5}" y2="${y + 12}"/>
+   <line class="w" x1="${x - 2.5}" y1="${y + 16}" x2="${x + 2.5}" y2="${y + 16}"/>`;
+const _dSrc = (cx, cy) =>
+  `<polygon class="c" points="${cx},${cy - 16} ${cx + 14},${cy} ${cx},${cy + 16} ${cx - 14},${cy}"/>
+   <path class="a" d="M${cx} ${cy - 8} L${cx} ${cy + 8} M${cx - 3.5} ${cy + 3.5} L${cx} ${cy + 8} L${cx + 3.5} ${cy + 3.5}"/>`;
+const _dot = (x, y) => `<circle class="d" cx="${x}" cy="${y}" r="2.6"/>`;
+const _term = (x, y) => `<circle class="c" cx="${x}" cy="${y}" r="3"/>`;
+
+function openCs3SvgZoom(el, title) {
+  const svgEl = el.querySelector("svg");
+  if (!svgEl) return;
+  let modal = document.getElementById("cs3SvgZoomModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "cs3SvgZoomModal";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;";
+    modal.onclick = () => { modal.style.display = "none"; };
+    modal.innerHTML = `
+      <div style="background:#fff;border-radius:12px;padding:16px 20px;width:min(92vw,860px);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px">
+          <strong id="cs3SvgZoomTitle" style="color:#0f172a;font-size:14px"></strong>
+          <button onclick="document.getElementById('cs3SvgZoomModal').style.display='none'" style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600">✕ Đóng</button>
+        </div>
+        <div id="cs3SvgZoomBody" class="cs3-ac-svg" style="border:none;padding:0;margin:0"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  document.getElementById("cs3SvgZoomTitle").textContent = title;
+  const body = document.getElementById("cs3SvgZoomBody");
+  body.innerHTML = svgEl.outerHTML;
+  const zoomed = body.querySelector("svg");
+  if (zoomed) { zoomed.style.maxHeight = "65vh"; zoomed.style.width = "100%"; }
+  modal.style.display = "flex";
+}
+
+/* Mạch 1.1: JFET (CS) + BJT (CE) */
 const CS3_AC_SVG_11 = `
-  <div class="cs3-ac-svg">
-    <svg viewBox="0 0 360 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ground bus -->
-      <line class="w" x1="16" y1="88" x2="344" y2="88"/>
-      <!-- Vi & RG -->
-      <circle class="d" cx="20" cy="30" r="2.2"/><text x="6" y="24" class="hl">V_i</text>
-      <line class="w" x1="20" y1="30" x2="72" y2="30"/>
-      <rect class="c" x="40" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="46" y1="30" x2="46" y2="42"/><line class="w" x1="46" y1="74" x2="46" y2="88"/>
-      <text x="55" y="61">R_G</text>
-      <text x="72" y="24" class="hl">G</text><text x="70" y="60">v_gs</text>
-      <!-- JFET gm*vgs & RD -->
-      <circle class="c" cx="116" cy="58" r="13"/>
-      <path class="a" d="M116 49 L116 66 M112 61 L116 66 L120 61"/>
-      <line class="w" x1="116" y1="30" x2="116" y2="45"/><line class="w" x1="116" y1="71" x2="116" y2="88"/>
-      <text x="90" y="24">g_m v_gs</text>
-      <line class="w" x1="116" y1="30" x2="236" y2="30"/>
-      <rect class="c" x="148" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="154" y1="30" x2="154" y2="42"/><line class="w" x1="154" y1="74" x2="154" y2="88"/>
-      <text x="163" y="61">R_D</text>
-      <!-- Rth & beta*re -->
-      <rect class="c" x="188" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="194" y1="30" x2="194" y2="42"/><line class="w" x1="194" y1="74" x2="194" y2="88"/>
-      <text x="203" y="61">R_th</text>
-      <rect class="c" x="230" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="236" y1="30" x2="236" y2="42"/><line class="w" x1="236" y1="74" x2="236" y2="88"/>
-      <text x="245" y="61">βr_e</text>
-      <!-- BJT beta*ib & RC -->
-      <circle class="c" cx="288" cy="58" r="13"/>
-      <path class="a" d="M288 49 L288 66 M284 61 L288 66 L292 61"/>
-      <line class="w" x1="288" y1="30" x2="288" y2="45"/><line class="w" x1="288" y1="71" x2="288" y2="88"/>
-      <text x="275" y="24">βi_b</text>
-      <line class="w" x1="288" y1="30" x2="342" y2="30"/>
-      <rect class="c" x="318" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="324" y1="30" x2="324" y2="42"/><line class="w" x1="324" y1="74" x2="324" y2="88"/>
-      <text x="333" y="61">R_C</text>
-      <circle class="d" cx="342" cy="30" r="2.2"/><text x="338" y="24" class="hl">V_o</text>
+  <div class="cs3-ac-svg" onclick="openCs3SvgZoom(this, 'Mạch tương đương AC tín hiệu nhỏ — Mạch 1.1 (JFET CS + BJT CE)')" title="Bấm để phóng to sơ đồ AC">
+    <svg viewBox="0 0 470 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Đường mass chung -->
+      <line class="w" x1="22" y1="102" x2="448" y2="102"/>
+      ${_gnd(235, 102)}
+      <!-- Ngõ vào Vi + RG -->
+      ${_term(24, 34)}<text x="12" y="25" class="hl">V_i</text>
+      <line class="w" x1="27" y1="34" x2="88" y2="34"/>
+      ${_dot(52, 34)}<line class="w" x1="52" y1="34" x2="52" y2="48"/>${_zzV(52, 48)}<line class="w" x1="52" y1="88" x2="52" y2="102"/>${_dot(52, 102)}
+      <text x="61" y="65">R_G</text><text x="61" y="77" class="sub">3.3MΩ</text>
+      <!-- Cực G - S (hở mạch v_gs) -->
+      ${_dot(88, 34)}<text x="86" y="24" class="hl">G</text>
+      <text x="95" y="45" class="hl">+</text>
+      <text x="92" y="69" class="hl">v_gs</text>
+      <text x="95" y="96" class="hl">−</text>
+      ${_dot(88, 102)}<text x="86" y="116" class="sub">S (GND)</text>
+      <!-- Tầng 1: Nguồn dòng hình thoi gm*vgs + RD -->
+      <line class="w" x1="146" y1="34" x2="146" y2="52"/>${_dSrc(146, 68)}<line class="w" x1="146" y1="84" x2="146" y2="102"/>${_dot(146, 102)}
+      <text x="142" y="20" text-anchor="middle" class="hl">g_m v_gs</text>
+      <line class="w" x1="146" y1="34" x2="318" y2="34"/>
+      ${_dot(146, 34)}<text x="172" y="28" class="sub">D</text>
+      <!-- RD = 2.4k -->
+      ${_dot(190, 34)}<line class="w" x1="190" y1="34" x2="190" y2="48"/>${_zzV(190, 48)}<line class="w" x1="190" y1="88" x2="190" y2="102"/>${_dot(190, 102)}
+      <text x="199" y="65">R_D</text><text x="199" y="77" class="sub">2.4kΩ</text>
+      <!-- Tầng 2: R1||R2 (15k||4.7k) + ib -> beta*re -->
+      ${_dot(246, 34)}<line class="w" x1="246" y1="34" x2="246" y2="48"/>${_zzV(246, 48)}<line class="w" x1="246" y1="88" x2="246" y2="102"/>${_dot(246, 102)}
+      <text x="255" y="64">R₁∥R₂</text><text x="255" y="76" class="sub">3.58kΩ</text>
+      <path class="a" d="M286 28 L306 28 M301 25 L306 28 L301 31"/><text x="296" y="22" text-anchor="middle" class="hl">i_b</text>
+      ${_dot(318, 34)}<text x="318" y="24" text-anchor="middle" class="hl">B</text>
+      <line class="w" x1="318" y1="34" x2="318" y2="48"/>${_zzV(318, 48)}<line class="w" x1="318" y1="88" x2="318" y2="102"/>${_dot(318, 102)}
+      <text x="327" y="65">βr_e</text><text x="327" y="77" class="sub">1.30kΩ</text>
+      <text x="318" y="116" text-anchor="middle" class="sub">E (GND)</text>
+      <!-- Tầng 2: Nguồn dòng hình thoi beta*ib + RC + Vo -->
+      <line class="w" x1="378" y1="34" x2="378" y2="52"/>${_dSrc(378, 68)}<line class="w" x1="378" y1="84" x2="378" y2="102"/>${_dot(378, 102)}
+      <text x="376" y="20" text-anchor="middle" class="hl">βi_b</text>
+      <line class="w" x1="378" y1="34" x2="446" y2="34"/>
+      ${_dot(378, 34)}<text x="398" y="28" class="sub">C</text>
+      ${_dot(414, 34)}<line class="w" x1="414" y1="34" x2="414" y2="48"/>${_zzV(414, 48)}<line class="w" x1="414" y1="88" x2="414" y2="102"/>${_dot(414, 102)}
+      <text x="423" y="65">R_C</text><text x="423" y="77" class="sub">2.2kΩ</text>
+      ${_term(446, 34)}<text x="446" y="24" text-anchor="middle" class="hl">V_o</text>
     </svg>
-    <div class="cs3-ac-cap">Mạch tương đương AC tín hiệu nhỏ Mạch 1.1 (JFET CS + BJT CE)</div>
+    <div class="cs3-ac-cap">✏️ Sơ đồ tương đương AC tín hiệu nhỏ Mạch 1.1 (bấm để phóng to chép theo hình gốc)</div>
   </div>
 `;
 
+/* Mạch 1.2: JFET (CS) + JFET (CS) */
 const CS3_AC_SVG_12 = `
-  <div class="cs3-ac-svg">
-    <svg viewBox="0 0 360 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line class="w" x1="16" y1="88" x2="344" y2="88"/>
-      <circle class="d" cx="20" cy="30" r="2.2"/><text x="6" y="24" class="hl">V_i</text>
-      <line class="w" x1="20" y1="30" x2="72" y2="30"/>
-      <rect class="c" x="40" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="46" y1="30" x2="46" y2="42"/><line class="w" x1="46" y1="74" x2="46" y2="88"/>
-      <text x="55" y="61">R_G1</text>
-      <!-- Stage 1 -->
-      <circle class="c" cx="116" cy="58" r="13"/>
-      <path class="a" d="M116 49 L116 66 M112 61 L116 66 L120 61"/>
-      <line class="w" x1="116" y1="30" x2="116" y2="45"/><line class="w" x1="116" y1="71" x2="116" y2="88"/>
-      <text x="90" y="24">g_m1 v_gs1</text>
-      <line class="w" x1="116" y1="30" x2="215" y2="30"/>
-      <rect class="c" x="150" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="156" y1="30" x2="156" y2="42"/><line class="w" x1="156" y1="74" x2="156" y2="88"/>
-      <text x="165" y="61">R_D1</text>
-      <rect class="c" x="198" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="204" y1="30" x2="204" y2="42"/><line class="w" x1="204" y1="74" x2="204" y2="88"/>
-      <text x="213" y="61">R_G2</text>
-      <!-- Stage 2 -->
-      <circle class="c" cx="272" cy="58" r="13"/>
-      <path class="a" d="M272 49 L272 66 M268 61 L272 66 L276 61"/>
-      <line class="w" x1="272" y1="30" x2="272" y2="45"/><line class="w" x1="272" y1="71" x2="272" y2="88"/>
-      <text x="248" y="24">g_m2 v_gs2</text>
-      <line class="w" x1="272" y1="30" x2="342" y2="30"/>
-      <rect class="c" x="312" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="318" y1="30" x2="318" y2="42"/><line class="w" x1="318" y1="74" x2="318" y2="88"/>
-      <text x="327" y="61">R_D2</text>
-      <circle class="d" cx="342" cy="30" r="2.2"/><text x="338" y="24" class="hl">V_o</text>
+  <div class="cs3-ac-svg" onclick="openCs3SvgZoom(this, 'Mạch tương đương AC tín hiệu nhỏ — Mạch 1.2 (JFET CS + JFET CS)')" title="Bấm để phóng to sơ đồ AC">
+    <svg viewBox="0 0 470 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line class="w" x1="22" y1="102" x2="448" y2="102"/>
+      ${_gnd(235, 102)}
+      <!-- Ngõ vào Vi + RG1 -->
+      ${_term(24, 34)}<text x="12" y="25" class="hl">V_i</text>
+      <line class="w" x1="27" y1="34" x2="86" y2="34"/>
+      ${_dot(52, 34)}<line class="w" x1="52" y1="34" x2="52" y2="48"/>${_zzV(52, 48)}<line class="w" x1="52" y1="88" x2="52" y2="102"/>${_dot(52, 102)}
+      <text x="61" y="65">R_G1</text><text x="61" y="77" class="sub">3.3MΩ</text>
+      ${_dot(86, 34)}<text x="86" y="24" text-anchor="middle" class="hl">G₁</text>
+      <text x="94" y="45" class="hl">+</text><text x="90" y="69" class="hl">v_gs1</text><text x="94" y="96" class="hl">−</text>
+      ${_dot(86, 102)}<text x="86" y="116" text-anchor="middle" class="sub">S₁</text>
+      <!-- Tầng 1: gm1*vgs1 + RD1 + RG2 -->
+      <line class="w" x1="150" y1="34" x2="150" y2="52"/>${_dSrc(150, 68)}<line class="w" x1="150" y1="84" x2="150" y2="102"/>${_dot(150, 102)}
+      <text x="150" y="23" text-anchor="middle" class="hl">g_m1 v_gs1</text>
+      <line class="w" x1="150" y1="34" x2="292" y2="34"/>
+      ${_dot(150, 34)}
+      ${_dot(198, 34)}<line class="w" x1="198" y1="34" x2="198" y2="48"/>${_zzV(198, 48)}<line class="w" x1="198" y1="88" x2="198" y2="102"/>${_dot(198, 102)}
+      <text x="207" y="65">R_D1</text><text x="207" y="77" class="sub">2.4kΩ</text>
+      ${_dot(252, 34)}<line class="w" x1="252" y1="34" x2="252" y2="48"/>${_zzV(252, 48)}<line class="w" x1="252" y1="88" x2="252" y2="102"/>${_dot(252, 102)}
+      <text x="261" y="65">R_G2</text><text x="261" y="77" class="sub">3.3MΩ</text>
+      <!-- G2 - S2 -->
+      ${_dot(292, 34)}<text x="292" y="24" text-anchor="middle" class="hl">G₂</text>
+      <text x="300" y="45" class="hl">+</text><text x="296" y="69" class="hl">v_gs2</text><text x="300" y="96" class="hl">−</text>
+      ${_dot(292, 102)}<text x="292" y="116" text-anchor="middle" class="sub">S₂</text>
+      <!-- Tầng 2: gm2*vgs2 + RD2 + Vo -->
+      <line class="w" x1="358" y1="34" x2="358" y2="52"/>${_dSrc(358, 68)}<line class="w" x1="358" y1="84" x2="358" y2="102"/>${_dot(358, 102)}
+      <text x="358" y="23" text-anchor="middle" class="hl">g_m2 v_gs2</text>
+      <line class="w" x1="358" y1="34" x2="446" y2="34"/>
+      ${_dot(358, 34)}
+      ${_dot(406, 34)}<line class="w" x1="406" y1="34" x2="406" y2="48"/>${_zzV(406, 48)}<line class="w" x1="406" y1="88" x2="406" y2="102"/>${_dot(406, 102)}
+      <text x="415" y="65">R_D2</text><text x="415" y="77" class="sub">2.4kΩ</text>
+      ${_term(446, 34)}<text x="446" y="24" text-anchor="middle" class="hl">V_o</text>
     </svg>
-    <div class="cs3-ac-cap">Mạch tương đương AC tín hiệu nhỏ Mạch 1.2 (JFET CS + JFET CS)</div>
+    <div class="cs3-ac-cap">✏️ Sơ đồ tương đương AC tín hiệu nhỏ Mạch 1.2 (bấm để phóng to chép theo hình gốc)</div>
   </div>
 `;
 
+/* Mạch 1.3: BJT (CE) + BJT (CE) */
 const CS3_AC_SVG_13 = `
-  <div class="cs3-ac-svg">
-    <svg viewBox="0 0 360 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line class="w" x1="16" y1="88" x2="344" y2="88"/>
-      <circle class="d" cx="20" cy="30" r="2.2"/><text x="6" y="24" class="hl">V_i</text>
-      <line class="w" x1="20" y1="30" x2="78" y2="30"/>
-      <rect class="c" x="36" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="42" y1="30" x2="42" y2="42"/><line class="w" x1="42" y1="74" x2="42" y2="88"/>
-      <text x="50" y="61">R_th1</text>
-      <rect class="c" x="72" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="78" y1="30" x2="78" y2="42"/><line class="w" x1="78" y1="74" x2="78" y2="88"/>
-      <text x="86" y="61">βr_e1</text>
-      <!-- Stage 1 out -> Stage 2 in -->
-      <circle class="c" cx="132" cy="58" r="13"/>
-      <path class="a" d="M132 49 L132 66 M128 61 L132 66 L136 61"/>
-      <line class="w" x1="132" y1="30" x2="132" y2="45"/><line class="w" x1="132" y1="71" x2="132" y2="88"/>
-      <text x="118" y="24">βi_b1</text>
-      <line class="w" x1="132" y1="30" x2="244" y2="30"/>
-      <rect class="c" x="160" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="166" y1="30" x2="166" y2="42"/><line class="w" x1="166" y1="74" x2="166" y2="88"/>
-      <text x="174" y="61">R_C1</text>
-      <rect class="c" x="198" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="204" y1="30" x2="204" y2="42"/><line class="w" x1="204" y1="74" x2="204" y2="88"/>
-      <text x="212" y="61">R_th2</text>
-      <rect class="c" x="238" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="244" y1="30" x2="244" y2="42"/><line class="w" x1="244" y1="74" x2="244" y2="88"/>
-      <text x="252" y="61">βr_e2</text>
-      <!-- Stage 2 out -->
-      <circle class="c" cx="294" cy="58" r="13"/>
-      <path class="a" d="M294 49 L294 66 M290 61 L294 66 L298 61"/>
-      <line class="w" x1="294" y1="30" x2="294" y2="45"/><line class="w" x1="294" y1="71" x2="294" y2="88"/>
-      <text x="280" y="24">βi_b2</text>
-      <line class="w" x1="294" y1="30" x2="342" y2="30"/>
-      <rect class="c" x="320" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="326" y1="30" x2="326" y2="42"/><line class="w" x1="326" y1="74" x2="326" y2="88"/>
-      <text x="334" y="61">R_C2</text>
-      <circle class="d" cx="342" cy="30" r="2.2"/><text x="338" y="24" class="hl">V_o</text>
+  <div class="cs3-ac-svg" onclick="openCs3SvgZoom(this, 'Mạch tương đương AC tín hiệu nhỏ — Mạch 1.3 (BJT CE + BJT CE)')" title="Bấm để phóng to sơ đồ AC">
+    <svg viewBox="0 0 470 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line class="w" x1="20" y1="102" x2="450" y2="102"/>
+      ${_gnd(235, 102)}
+      <!-- Ngõ vào Vi + Rth1 + beta*re1 -->
+      ${_term(22, 34)}<text x="12" y="25" class="hl">V_i</text>
+      <line class="w" x1="25" y1="34" x2="104" y2="34"/>
+      ${_dot(46, 34)}<line class="w" x1="46" y1="34" x2="46" y2="48"/>${_zzV(46, 48)}<line class="w" x1="46" y1="88" x2="46" y2="102"/>${_dot(46, 102)}
+      <text x="55" y="64">R_th1</text><text x="55" y="76" class="sub">3.58k</text>
+      <path class="a" d="M78 28 L94 28 M89 25 L94 28 L89 31"/><text x="86" y="22" text-anchor="middle" class="hl">i_b1</text>
+      ${_dot(104, 34)}<text x="104" y="24" text-anchor="middle" class="hl">B₁</text>
+      <line class="w" x1="104" y1="34" x2="104" y2="48"/>${_zzV(104, 48)}<line class="w" x1="104" y1="88" x2="104" y2="102"/>${_dot(104, 102)}
+      <text x="113" y="64">βr_e1</text><text x="113" y="76" class="sub">1.30k</text>
+      <!-- Tầng 1: beta*ib1 + RC1 + Rth2 + beta*re2 -->
+      <line class="w" x1="162" y1="34" x2="162" y2="52"/>${_dSrc(162, 68)}<line class="w" x1="162" y1="84" x2="162" y2="102"/>${_dot(162, 102)}
+      <text x="162" y="23" text-anchor="middle" class="hl">βi_b1</text>
+      <line class="w" x1="162" y1="34" x2="318" y2="34"/>
+      ${_dot(162, 34)}
+      ${_dot(204, 34)}<line class="w" x1="204" y1="34" x2="204" y2="48"/>${_zzV(204, 48)}<line class="w" x1="204" y1="88" x2="204" y2="102"/>${_dot(204, 102)}
+      <text x="213" y="64">R_C1</text><text x="213" y="76" class="sub">2.2k</text>
+      ${_dot(256, 34)}<line class="w" x1="256" y1="34" x2="256" y2="48"/>${_zzV(256, 48)}<line class="w" x1="256" y1="88" x2="256" y2="102"/>${_dot(256, 102)}
+      <text x="265" y="64">R_th2</text><text x="265" y="76" class="sub">3.58k</text>
+      <path class="a" d="M292 28 L308 28 M303 25 L308 28 L303 31"/><text x="300" y="22" text-anchor="middle" class="hl">i_b2</text>
+      ${_dot(318, 34)}<text x="318" y="24" text-anchor="middle" class="hl">B₂</text>
+      <line class="w" x1="318" y1="34" x2="318" y2="48"/>${_zzV(318, 48)}<line class="w" x1="318" y1="88" x2="318" y2="102"/>${_dot(318, 102)}
+      <text x="327" y="64">βr_e2</text><text x="327" y="76" class="sub">1.30k</text>
+      <!-- Tầng 2: beta*ib2 + RC2 + Vo -->
+      <line class="w" x1="378" y1="34" x2="378" y2="52"/>${_dSrc(378, 68)}<line class="w" x1="378" y1="84" x2="378" y2="102"/>${_dot(378, 102)}
+      <text x="378" y="23" text-anchor="middle" class="hl">βi_b2</text>
+      <line class="w" x1="378" y1="34" x2="448" y2="34"/>
+      ${_dot(378, 34)}
+      ${_dot(414, 34)}<line class="w" x1="414" y1="34" x2="414" y2="48"/>${_zzV(414, 48)}<line class="w" x1="414" y1="88" x2="414" y2="102"/>${_dot(414, 102)}
+      <text x="423" y="64">R_C2</text><text x="423" y="76" class="sub">2.2k</text>
+      ${_term(448, 34)}<text x="448" y="24" text-anchor="middle" class="hl">V_o</text>
     </svg>
-    <div class="cs3-ac-cap">Mạch tương đương AC tín hiệu nhỏ Mạch 1.3 (BJT CE + BJT CE)</div>
+    <div class="cs3-ac-cap">✏️ Sơ đồ tương đương AC tín hiệu nhỏ Mạch 1.3 (bấm để phóng to chép theo hình gốc)</div>
   </div>
 `;
 
+/* Mạch 1.4: Cascode (Q1 CE nối tiếp Q2 CB, B2 nối mass AC qua C1) */
 const CS3_AC_SVG_14 = `
-  <div class="cs3-ac-svg">
-    <svg viewBox="0 0 360 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line class="w" x1="16" y1="88" x2="344" y2="88"/>
-      <circle class="d" cx="20" cy="30" r="2.2"/><text x="6" y="24" class="hl">V_i</text>
-      <line class="w" x1="20" y1="30" x2="90" y2="30"/>
-      <rect class="c" x="38" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="44" y1="30" x2="44" y2="42"/><line class="w" x1="44" y1="74" x2="44" y2="88"/>
-      <text x="52" y="61">R_B3∥R_B2</text>
-      <rect class="c" x="84" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="90" y1="30" x2="90" y2="42"/><line class="w" x1="90" y1="74" x2="90" y2="88"/>
-      <text x="99" y="61">βr_e1</text>
-      <!-- Q1 out -> Q2 CB emitter input (r_e2) -->
-      <circle class="c" cx="152" cy="58" r="13"/>
-      <path class="a" d="M152 49 L152 66 M148 61 L152 66 L156 61"/>
-      <line class="w" x1="152" y1="30" x2="152" y2="45"/><line class="w" x1="152" y1="71" x2="152" y2="88"/>
-      <text x="136" y="24">βi_b1</text>
-      <line class="w" x1="152" y1="30" x2="212" y2="30"/>
-      <rect class="c" x="206" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="212" y1="30" x2="212" y2="42"/><line class="w" x1="212" y1="74" x2="212" y2="88"/>
-      <text x="222" y="61">r_e2 (E2)</text>
-      <text x="180" y="24" class="hl">C1≡E2</text>
-      <!-- Q2 CB output (alpha*ie2 = ic1) & RC -->
-      <circle class="c" cx="278" cy="58" r="13"/>
-      <path class="a" d="M278 49 L278 66 M274 61 L278 66 L282 61"/>
-      <line class="w" x1="278" y1="30" x2="278" y2="45"/><line class="w" x1="278" y1="71" x2="278" y2="88"/>
-      <text x="256" y="24">αi_e2≈i_c1</text>
-      <line class="w" x1="278" y1="30" x2="342" y2="30"/>
-      <rect class="c" x="316" y="42" width="12" height="32" rx="1.5"/>
-      <line class="w" x1="322" y1="30" x2="322" y2="42"/><line class="w" x1="322" y1="74" x2="322" y2="88"/>
-      <text x="331" y="61">R_C</text>
-      <circle class="d" cx="342" cy="30" r="2.2"/><text x="338" y="24" class="hl">V_o</text>
+  <div class="cs3-ac-svg" onclick="openCs3SvgZoom(this, 'Mạch tương đương AC tín hiệu nhỏ — Mạch 1.4 (Cascode CE–CB)')" title="Bấm để phóng to sơ đồ AC">
+    <svg viewBox="0 0 470 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line class="w" x1="18" y1="102" x2="452" y2="102"/>
+      ${_gnd(154, 102)}
+      <!-- Ngõ vào Vi1 + RB3 || RB2 (vì C1 nối B2 xuống mass AC) + beta*re1 -->
+      ${_term(20, 34)}<text x="12" y="24" class="hl">V_i1</text>
+      <line class="w" x1="23" y1="34" x2="120" y2="34"/>
+      ${_dot(44, 34)}<line class="w" x1="44" y1="34" x2="44" y2="48"/>${_zzV(44, 48)}<line class="w" x1="44" y1="88" x2="44" y2="102"/>${_dot(44, 102)}
+      <text x="53" y="63" style="font-size:8.6px">R_B2∥R_B3</text><text x="53" y="75" class="sub">2.55kΩ</text>
+      ${_dot(120, 34)}<text x="120" y="24" text-anchor="middle" class="hl">B₁</text>
+      <line class="w" x1="120" y1="34" x2="120" y2="48"/>${_zzV(120, 48)}<line class="w" x1="120" y1="88" x2="120" y2="102"/>${_dot(120, 102)}
+      <text x="129" y="64">βr_e1</text><text x="129" y="76" class="sub">1.35k</text>
+      <!-- Q1 (CE): beta*ib1 -> nút C1 = E2 (Vo1) -> Q2 (CB): r_e2 xuống B2 (mass AC) -->
+      <line class="w" x1="182" y1="34" x2="182" y2="52"/>${_dSrc(182, 68)}<line class="w" x1="182" y1="84" x2="182" y2="102"/>${_dot(182, 102)}
+      <text x="182" y="22" text-anchor="middle" class="hl">βi_b1</text>
+      <line class="w" x1="182" y1="34" x2="270" y2="34"/>
+      ${_dot(182, 34)}
+      ${_term(226, 34)}<text x="226" y="22" text-anchor="middle" class="hl">V_o1</text>
+      <text x="226" y="48" text-anchor="middle" class="sub">(C₁≡E₂)</text>
+      ${_dot(270, 34)}<line class="w" x1="270" y1="34" x2="270" y2="48"/>${_zzV(270, 48)}<line class="w" x1="270" y1="88" x2="270" y2="102"/>${_dot(270, 102)}
+      <text x="279" y="64">r_e2</text><text x="279" y="76" class="sub">6.73Ω</text>
+      <text x="270" y="116" text-anchor="middle" class="sub">B₂ (GND qua C₁)</text>
+      <!-- Q2 (CB): nguồn dòng alpha*ie2 (= ic1) + RC + Vo2 -->
+      <line class="w" x1="346" y1="34" x2="346" y2="52"/>${_dSrc(346, 68)}<line class="w" x1="346" y1="84" x2="346" y2="102"/>${_dot(346, 102)}
+      <text x="346" y="22" text-anchor="middle" class="hl">αi_e2 ≈ βi_b1</text>
+      <line class="w" x1="346" y1="34" x2="448" y2="34"/>
+      ${_dot(346, 34)}
+      ${_dot(404, 34)}<line class="w" x1="404" y1="34" x2="404" y2="48"/>${_zzV(404, 48)}<line class="w" x1="404" y1="88" x2="404" y2="102"/>${_dot(404, 102)}
+      <text x="413" y="64">R_C</text><text x="413" y="76" class="sub">1.8kΩ</text>
+      ${_term(448, 34)}<text x="448" y="24" text-anchor="middle" class="hl">V_o2</text>
     </svg>
-    <div class="cs3-ac-cap">Mạch tương đương AC tín hiệu nhỏ Mạch 1.4 (Cascode CE–CB, B₂ nối đất AC qua C₁)</div>
+    <div class="cs3-ac-cap">✏️ Sơ đồ tương đương AC tín hiệu nhỏ Mạch 1.4 — Cascode CE–CB (bấm để phóng to)</div>
   </div>
 `;
 
