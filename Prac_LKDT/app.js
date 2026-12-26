@@ -667,42 +667,40 @@ function renderCheatsheetView(root) {
     </div>
   `;
 
+  const sidesList = Array.isArray(sheetData.sides)
+    ? sheetData.sides
+    : [
+        { ...sheetData.side1, badge: "Mặt 1 / 2", badgeClass: "badge-teal" },
+        { ...sheetData.side2, badge: "Mặt 2 / 2", badgeClass: "badge-amber" }
+      ];
+
   root.innerHTML = `
     <div class="page-header no-print">
       <div>
-        <h2>Tờ A4 Công thức &amp; Giải đề (1 tờ · 2 mặt)</h2>
-        <p>Chọn <strong>Cheatsheet 1</strong> (tổng hợp 7 chương), <strong>Cheatsheet 2</strong> (thứ tự giải tổng quát), hoặc <strong>Cheatsheet 3</strong> (giải trọn bộ 16 bài Đề GV D25VT02 kèm 15 ảnh mạch gốc để chép trực tiếp) — mỗi bản đều căn chỉnh vừa khít đúng 2 mặt A4.</p>
+        <h2>Tờ A4 Công thức &amp; Giải trọn đề</h2>
+        <p>Chọn <strong>Cheatsheet 1</strong> (tổng hợp 7 chương · 2 mặt), <strong>Cheatsheet 2</strong> (thứ tự giải tổng quát · 2 mặt), hoặc <strong>Cheatsheet 3</strong> (lời giải tự luận chi tiết 16 bài Đề GV D25VT02 + 15 ảnh mạch gốc + 4 sơ đồ AC · 4 trang A4 = 1 Câu/trang).</p>
       </div>
-      <button class="btn btn-primary" onclick="window.print()">🖨️ In bản đang xem (2 mặt A4)</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ In bản đang xem (${sidesList.length} trang A4)</button>
     </div>
 
     <div class="filter-bar no-print" style="margin-bottom:14px">
-      <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (10 hình)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV (12 hình)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs3" ? "active" : ""}" onclick="setCheatsheetMode('cs3')">📝 Cheatsheet 3 · Giải trọn bộ 16 bài Đề GV (15 ảnh gốc)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (2 mặt)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV (2 mặt)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs3" ? "active" : ""}" onclick="setCheatsheetMode('cs3')">📝 Cheatsheet 3 · Giải chi tiết 16 bài Đề GV (4 trang · đủ a–e)</button>
     </div>
 
-    <div class="a4-sheet ${modeClass}">
-      <div class="a4-sheet-header">
-        <strong>${sheetData.side1.title}</strong>
-        <span class="badge badge-teal">Mặt 1 / 2</span>
+    ${sidesList.map((side, idx) => `
+      <div class="a4-sheet ${modeClass}">
+        <div class="a4-sheet-header">
+          <strong>${side.title}</strong>
+          <span class="badge ${side.badgeClass || (idx % 2 === 0 ? "badge-teal" : "badge-amber")}">${side.badge || `Trang ${idx + 1} / ${sidesList.length}`}</span>
+        </div>
+        <div class="a4-columns">
+          <div>${side.col1.map(renderBlock).join("")}</div>
+          <div>${side.col2.map(renderBlock).join("")}</div>
+        </div>
       </div>
-      <div class="a4-columns">
-        <div>${sheetData.side1.col1.map(renderBlock).join("")}</div>
-        <div>${sheetData.side1.col2.map(renderBlock).join("")}</div>
-      </div>
-    </div>
-
-    <div class="a4-sheet ${modeClass}">
-      <div class="a4-sheet-header">
-        <strong>${sheetData.side2.title}</strong>
-        <span class="badge badge-amber">Mặt 2 / 2</span>
-      </div>
-      <div class="a4-columns">
-        <div>${sheetData.side2.col1.map(renderBlock).join("")}</div>
-        <div>${sheetData.side2.col2.map(renderBlock).join("")}</div>
-      </div>
-    </div>
+    `).join("")}
   `;
 }
 

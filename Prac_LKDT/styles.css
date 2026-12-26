@@ -1060,21 +1060,37 @@ code, .mono {
   .a4-fig svg .d, .a4-fig svg text { fill: #111 !important; }
   .a4-fig svg text.hl { fill: #0f766e !important; }
   .a4-sheet.cs3-mode .a4-block {
-    padding: 3px 5px !important;
-    margin-bottom: 3.5px !important;
-    font-size: 6.7pt !important;
-    line-height: 1.22 !important;
+    padding: 3.5px 5.5px !important;
+    margin-bottom: 4px !important;
+    font-size: 7.2pt !important;
+    line-height: 1.24 !important;
   }
-  .a4-sheet.cs3-mode .a4-block h4 { font-size: 7.3pt !important; }
-  .a4-sheet.cs3-mode .katex { font-size: 0.86em !important; }
+  .a4-sheet.cs3-mode .a4-block h4 { font-size: 7.8pt !important; }
+  .a4-sheet.cs3-mode .katex { font-size: 0.88em !important; }
+  .a4-sheet.cs3-mode .katex-display { margin: 0.16em 0 !important; }
   .a4-sheet.cs3-mode .cs3-img-wrap {
     padding: 1.5px !important;
     margin: 2px 0 3px !important;
     border: 0.5px solid #cbd5e1 !important;
   }
   .a4-sheet.cs3-mode .cs3-img-wrap img {
-    max-height: 52px !important;
+    max-height: 70px !important;
   }
+  .a4-sheet.cs3-mode .cs3-ac-svg {
+    padding: 1.5px 3px !important;
+    margin: 2px 0 3px !important;
+    border: 0.5px solid #cbd5e1 !important;
+    background: #fff !important;
+  }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg {
+    max-height: 58px !important;
+  }
+  .a4-sheet.cs3-mode .cs3-ac-cap { font-size: 6.2pt !important; color: #334155 !important; }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg .w, .a4-sheet.cs3-mode .cs3-ac-svg svg .c { stroke: #111 !important; }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg .c { fill: #fff !important; }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg .a { stroke: #0f766e !important; }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg .d, .a4-sheet.cs3-mode .cs3-ac-svg svg text { fill: #111 !important; }
+  .a4-sheet.cs3-mode .cs3-ac-svg svg text.hl { fill: #0f766e !important; }
 }
 
 /* ==================== CHEATSHEET 3 SCREEN STYLES ==================== */
@@ -1094,13 +1110,41 @@ code, .mono {
 }
 .cs3-img-wrap img {
   max-width: 100%;
-  max-height: 165px;
+  max-height: 185px;
   height: auto;
   display: block;
   margin: 0 auto;
   border-radius: 3px;
 }
-.cs3-body > div + div {
-  margin-top: 3px;
+.cs3-ac-svg {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px 4px;
+  margin: 4px 0 6px;
+  text-align: center;
 }
+.cs3-ac-svg svg {
+  display: block;
+  width: 100%;
+  max-height: 112px;
+  height: auto;
+  margin: 0 auto;
+}
+.cs3-ac-svg svg .w { stroke: #0f172a; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cs3-ac-svg svg .c { stroke: #0f172a; stroke-width: 1.7; fill: #ffffff; }
+.cs3-ac-svg svg .a { stroke: #0f766e; stroke-width: 1.9; fill: none; }
+.cs3-ac-svg svg .d { fill: #0f172a; }
+.cs3-ac-svg svg text { fill: #0f172a; font-family: "Be Vietnam Pro", system-ui, sans-serif; font-size: 9.5px; font-weight: 700; }
+.cs3-ac-svg svg text.hl { fill: #0f766e; font-weight: 800; }
+.cs3-ac-cap {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 2px;
+}
+.cs3-body > div + div {
+  margin-top: 4px;
+}
+
 
