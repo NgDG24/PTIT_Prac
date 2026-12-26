@@ -154,8 +154,42 @@
       .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.35rem !important; }
       .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.25rem !important; }
       .a4-mini-svg { height: 60px !important; }
+      #exam-cs2-panel { gap: 0.35rem !important; }
+      #exam-cs2-panel .space-y-2 > * + * { margin-top: 0.25rem !important; }
+      #exam-cs2-panel .space-y-1\.5 > * + * { margin-top: 0.14rem !important; }
+      #exam-cs2-panel .space-y-1 > * + * { margin-top: 0.12rem !important; }
+      #exam-cs2-panel .gap-4 { gap: 0.35rem !important; }
+      #exam-cs2-panel .gap-3 { gap: 0.28rem !important; }
+      #exam-cs2-panel .p-4 { padding: 0.34rem 0.45rem !important; }
+      #exam-cs2-panel .p-2\.5 { padding: 0.26rem 0.36rem !important; }
+      #exam-cs2-panel .text-xs { font-size: 7.4pt !important; line-height: 1.22 !important; }
+      #exam-cs2-panel .text-sm { font-size: 8.5pt !important; }
+      #exam-cs2-panel .katex { font-size: 0.89em !important; }
+      #exam-cs2-panel .katex-display { margin: 0.14em 0 !important; }
+      #exam-cs2-panel .cs2-img-wrap { padding: 2px !important; margin: 2px 0 !important; border: 0.5px solid #999 !important; }
+      #exam-cs2-panel .cs2-img-wrap img { max-height: 76px !important; }
+      #exam-cs2-panel .cs2-op-svg { padding: 2px !important; margin: 2px 0 !important; border: 0.5px solid #999 !important; background: #fff !important; }
+      #exam-cs2-panel .cs2-op-svg svg { max-height: 66px !important; }
       .a4-side-2 { break-before: page; page-break-before: always; }
     }
+    .cs2-img-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .cs2-img-wrap:hover { border-color: var(--primary); }
+    .cs2-img-wrap img { max-width: 100%; max-height: 155px; height: auto; display: block; margin: 0 auto; }
+    .cs2-op-svg {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .cs2-op-svg svg { max-width: 100%; max-height: 92px; height: auto; display: block; margin: 0 auto; }
     .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
     .katex { font-size: 1.03em; }
   </style>
@@ -853,9 +887,10 @@
     <section id="tab-exam" class="hidden space-y-5">
       <!-- Sub-toggle -->
       <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button id="exam-sub-mock" onclick="setExamSub('mock')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">⏱️ Đề thi thử 90 phút</button>
-          <button id="exam-sub-a4" onclick="setExamSub('a4')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📄 Tờ A4 Công thức</button>
+          <button id="exam-sub-a4" onclick="setExamSub('a4')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📄 Cheatsheet 1 · Tờ A4 Công thức</button>
+          <button id="exam-sub-cs2" onclick="setExamSub('cs2')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📝 Cheatsheet 2 · Giải trọn 6 bài Đề cương V2</button>
         </div>
         <div id="exam-timer-controls" class="flex items-center gap-2">
           <span id="exam-timer-display" class="mono text-base font-bold px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">90:00</span>
@@ -1173,6 +1208,234 @@
                 (4) Kiểm tra cực nguồn ĐK đầu miền $s$ &amp; $x(0^+), x(\infty), \tau$;
                 (5) Kiểm tra $AD - BC = 1$, phân biệt $C$ ma trận với $C$ điện dung, xét đúng góc phần tư pha $\varphi$ &amp; chiều $I_2$.
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cheatsheet 2 Panel: Giải trọn bộ 6 bài Đề cương V2 (7 hình gốc + sơ đồ toán tử) -->
+      <div id="exam-cs2-panel" class="hidden space-y-5">
+        <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">📝 Cheatsheet 2 — Giải trọn bộ 6 bài Đề cương cuối kỳ LTM V2 (kèm 7 hình gốc + 2 sơ đồ toán tử)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Trình bày chuẩn tự luận, đủ mọi ý a–d, bấm vào bất kỳ hình mạch/đồ thị nào để phóng to — căn chỉnh vừa khít đúng 2 mặt A4 (1 tờ).</p>
+          </div>
+        </div>
+
+        <!-- MẶT 1: DẠNG 1 (BÀI 1.1 & 1.2) + DẠNG 2 (BÀI 2.1 & 2.2) -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 1 — Dạng 1 (Bài 1.1 &amp; 1.2: Xác lập điều hòa · 4đ) &amp; Dạng 2 (Bài 2.1 &amp; 2.2: Quá độ RC/RL · 3đ)</div>
+
+          <!-- Dạng 1: Bài 1.1 & 1.2 -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+            <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">Dạng 1 — Giải trọn Bài 1.1 &amp; Bài 1.2 (Mạch xác lập điều hòa 2 nút – 3 nhánh)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 print-grid-3 items-start">
+              <!-- Ảnh mạch gốc chung + Thông số -->
+              <div class="space-y-1">
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image1.png', 'Dạng 1 · Sơ đồ gốc Bài 1.1 & 1.2')">
+                  <img src="img/image1.png" alt="Sơ đồ mạch Bài 1.1 và 1.2" />
+                </div>
+                <div class="p-2 rounded bg-[var(--content)] border border-[var(--border)] space-y-0.5">
+                  <div><strong>Đề Bài 1.1:</strong> $e_1 = 20\sqrt{2}\cos(100t)$, $e_2 = 10\sqrt{2}\cos(100t+30^\circ)$; $Z_1 = 3+j4$, $Z_2 = 4-j3$, $Z_3 = j5\,\Omega$.</div>
+                  <div><strong>Đề Bài 1.2:</strong> $e_1 = 25\sqrt{2}\cos(100t+30^\circ)$, $e_2 = 15\sqrt{2}\cos(100t-30^\circ)$; $Z_1 = 6+j8$, $Z_2 = 8-j6$, $Z_3 = -j5\,\Omega$.</div>
+                </div>
+              </div>
+
+              <!-- Lời giải Bài 1.1 -->
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Lời giải Bài 1.1 (a → d)</div>
+                <p><strong>a) Nguồn phức hiệu dụng:</strong> $\dot{E}_1 = 20\angle 0^\circ = \mathbf{20\text{ V}}$; $\dot{E}_2 = 10\angle 30^\circ = \mathbf{8{,}6603 + j5\text{ V}}$.</p>
+                <p><strong>b) Hệ KCL/KVL (hoặc Điện áp nút $U = \dot{U}_{ab}$):</strong><br/>
+                • $\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$<br/>
+                • $(3+j4)\dot{I}_1 + (4-j3)\dot{I}_2 = 11{,}3397 - j5$<br/>
+                • $-(4-j3)\dot{I}_2 + j5\dot{I}_3 = 8{,}6603 + j5$<br/>
+                <em>Giải hệ:</em> $\mathbf{\dot{I}_1 = 0{,}8736 - j2{,}1048\text{ A}}$ ($2{,}2789\angle -67{,}460^\circ$);<br/>
+                $\mathbf{\dot{I}_2 = 0{,}3095 - j0{,}3128\text{ A}}$ ($0{,}4401\angle -45{,}300^\circ$);<br/>
+                $\mathbf{\dot{I}_3 = 0{,}5640 - j1{,}7920\text{ A}}$ ($1{,}8786\angle -72{,}529^\circ$).</p>
+                <p><strong>c) Điện áp phức:</strong> $\dot{U}_{ab} = j5\dot{I}_3 = \mathbf{8{,}9600 + j2{,}8201\text{ V}}$.</p>
+                <p><strong>d) Tức thời &amp; Công suất $P$:</strong><br/>
+                • $i_1(t) = \mathbf{3{,}2228\cos(100t - 67{,}460^\circ)\text{ A}}$<br/>
+                • $i_2(t) = \mathbf{0{,}6224\cos(100t - 45{,}300^\circ)\text{ A}}$<br/>
+                • $i_3(t) = \mathbf{2{,}6568\cos(100t - 72{,}529^\circ)\text{ A}}$<br/>
+                • $P = 3|\dot{I}_1|^2 + 4|\dot{I}_2|^2 = \mathbf{16{,}3548\text{ W}}$.</p>
+              </div>
+
+              <!-- Lời giải Bài 1.2 -->
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)] border-b border-[var(--border)] pb-0.5">Lời giải Bài 1.2 (a → d)</div>
+                <p><strong>a) Nguồn phức hiệu dụng:</strong> $\dot{E}_1 = 25\angle 30^\circ = \mathbf{21{,}6506 + j12{,}5\text{ V}}$; $\dot{E}_2 = 15\angle -30^\circ = \mathbf{12{,}9904 - j7{,}5\text{ V}}$.</p>
+                <p><strong>b) Hệ KCL/KVL (hoặc Điện áp nút $U = \dot{U}_{ab}$):</strong><br/>
+                • $\dot{I}_1 - \dot{I}_2 - \dot{I}_3 = 0$<br/>
+                • $(6+j8)\dot{I}_1 + (8-j6)\dot{I}_2 = 8{,}6603 + j20$<br/>
+                • $-(8-j6)\dot{I}_2 - j5\dot{I}_3 = 12{,}9904 - j7{,}5$<br/>
+                <em>Giải hệ:</em> $\mathbf{\dot{I}_1 = 3{,}0757 + j0{,}5281\text{ A}}$ ($3{,}1207\angle 9{,}742^\circ$);<br/>
+                $\mathbf{\dot{I}_2 = 0{,}0209 - j0{,}9561\text{ A}}$ ($0{,}9563\angle -88{,}748^\circ$);<br/>
+                $\mathbf{\dot{I}_3 = 3{,}0548 + j1{,}4842\text{ A}}$ ($3{,}3963\angle 25{,}913^\circ$).</p>
+                <p><strong>c) Điện áp phức:</strong> $\dot{U}_{ab} = -j5\dot{I}_3 = \mathbf{7{,}4209 - j15{,}2742\text{ V}}$.</p>
+                <p><strong>d) Tức thời &amp; Công suất $P$:</strong><br/>
+                • $i_1(t) = \mathbf{4{,}4134\cos(100t + 9{,}742^\circ)\text{ A}}$<br/>
+                • $i_2(t) = \mathbf{1{,}3525\cos(100t - 88{,}748^\circ)\text{ A}}$<br/>
+                • $i_3(t) = \mathbf{4{,}8031\cos(100t + 25{,}913^\circ)\text{ A}}$<br/>
+                • $P = 6|\dot{I}_1|^2 + 8|\dot{I}_2|^2 = \mathbf{65{,}7500\text{ W}}$.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dạng 2: Bài 2.1 (RC) & Bài 2.2 (RL) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Bài 2.1 RC -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">Dạng 2 · Bài 2.1 — Quá độ RC (K mở tại $t = 0$)</h3>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image2.png', 'Bài 2.1 · Mạch RC gốc')">
+                  <img src="img/image2.png" alt="Mạch RC Bài 2.1" />
+                </div>
+                <div class="cs2-op-svg">
+                  <svg viewBox="0 0 210 92" fill="none" stroke="#0f172a" stroke-width="1.6">
+                    <line x1="22" y1="18" x2="54" y2="18"/><rect x="54" y="11" width="38" height="14" rx="2" fill="#fff"/>
+                    <text x="73" y="9" font-size="9.5" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">60 Ω</text>
+                    <line x1="92" y1="18" x2="148" y2="18"/>
+                    <line x1="22" y1="18" x2="22" y2="36"/><circle cx="22" cy="49" r="12.5" fill="#fff"/>
+                    <text x="22" y="46.5" font-size="10" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="22" y="57.5" font-size="10" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="38" y="53" font-size="10" fill="#0f172a" stroke="none" font-weight="700">24/s</text>
+                    <line x1="22" y1="61.5" x2="22" y2="82"/><line x1="22" y1="82" x2="148" y2="82"/>
+                    <path d="M148 21 L148 31 M144.5 27 L148 31 L151.5 27" stroke="#2563eb" stroke-width="1.7"/>
+                    <text x="140" y="30" font-size="9" fill="#2563eb" stroke="none" text-anchor="end" font-weight="700">I_C(s)</text>
+                    <line x1="148" y1="18" x2="148" y2="32"/><rect x="137" y="32" width="22" height="18" rx="2" fill="#fff"/>
+                    <text x="163" y="44" font-size="9.5" fill="#0f172a" stroke="none" font-weight="700">10⁴/s</text>
+                    <line x1="148" y1="50" x2="148" y2="56"/><circle cx="148" cy="67" r="11" fill="#fff"/>
+                    <text x="148" y="65" font-size="9.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="148" y="75" font-size="9.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="163" y="71" font-size="9.5" fill="#2563eb" stroke="none" font-weight="700">12/s</text>
+                    <line x1="148" y1="78" x2="148" y2="82"/>
+                  </svg>
+                  <div class="text-[9.5px] text-slate-600 font-semibold">Sơ đồ toán tử miền $s$ ($t \ge 0$, K mở)</div>
+                </div>
+              </div>
+              <p><strong>Đề:</strong> $R_1 = 60\,\Omega, R_2 = 20\,\Omega, C = 100\,\mu\text{F}, E_1 = 24\text{ V}, E_2 = 8\text{ V}$. K đang đóng, tại $t=0$ mở K.</p>
+              <p><strong>a) ĐK đầu ($t = 0^-$, K đóng):</strong> Tụ hở mạch $\Rightarrow \mathbf{i_C(0^-) = 0\text{ A}}$.<br/>
+              $\dfrac{u_C(0^-) - 24}{60} + \dfrac{u_C(0^-) - 8}{20} = 0 \implies \mathbf{u_C(0^-) = u_C(0^+) = 12\text{ V}}$.</p>
+              <p><strong>b) Sơ đồ toán tử ($t \ge 0$, K mở):</strong> Bỏ nhánh phải $(R_2, E_2)$. Còn 1 vòng kín: nguồn $\frac{24}{s}$, $R_1 = 60\,\Omega$, $Z_C = \frac{1}{s\cdot 10^{-4}} = \frac{10^4}{s}$ nối tiếp nguồn $\frac{12}{s}$ (<strong>cực $+$ ở trên</strong>).</p>
+              <p><strong>c) KVL miền $s$ &amp; Laplace ngược:</strong> $\dfrac{24}{s} = \left(60 + \dfrac{10^4}{s}\right)I_C(s) + \dfrac{12}{s} \implies I_C(s) = \dfrac{0{,}2}{s + 166{,}6667}$.<br/>
+              $U_C(s) = \dfrac{10^4}{s}I_C(s) + \dfrac{12}{s} = \dfrac{24}{s} - \dfrac{12}{s + 166{,}6667}$<br/>
+              $\implies \mathbf{u_C(t) = 24 - 12\,e^{-166{,}6667t}\text{ (V)}}$; $\mathbf{i_C(t) = 0{,}2\,e^{-166{,}6667t}\text{ (A)}}$ ($t \ge 0$).<br/>
+              <em>Kiểm tra:</em> $\tau = R_1 C = 6\text{ ms}$; $u_C(0^+) = 12\text{ V}$; $u_C(\infty) = 24\text{ V}$ ✓.</p>
+            </div>
+
+            <!-- Bài 2.2 RL -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">Dạng 2 · Bài 2.2 — Quá độ RL (K mở tại $t = 0$)</h3>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image3.png', 'Bài 2.2 · Mạch RL gốc')">
+                  <img src="img/image3.png" alt="Mạch RL Bài 2.2" />
+                </div>
+                <div class="cs2-op-svg">
+                  <svg viewBox="0 0 210 92" fill="none" stroke="#0f172a" stroke-width="1.6">
+                    <line x1="22" y1="18" x2="54" y2="18"/><rect x="54" y="11" width="38" height="14" rx="2" fill="#fff"/>
+                    <text x="73" y="9" font-size="9.5" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">6 Ω</text>
+                    <line x1="92" y1="18" x2="148" y2="18"/>
+                    <line x1="22" y1="18" x2="22" y2="36"/><circle cx="22" cy="49" r="12.5" fill="#fff"/>
+                    <text x="22" y="46.5" font-size="10" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="22" y="57.5" font-size="10" fill="#0f172a" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="38" y="53" font-size="10" fill="#0f172a" stroke="none" font-weight="700">18/s</text>
+                    <line x1="22" y1="61.5" x2="22" y2="82"/><line x1="22" y1="82" x2="148" y2="82"/>
+                    <path d="M148 21 L148 31 M144.5 27 L148 31 L151.5 27" stroke="#2563eb" stroke-width="1.7"/>
+                    <text x="140" y="30" font-size="9" fill="#2563eb" stroke="none" text-anchor="end" font-weight="700">I_L(s)</text>
+                    <line x1="148" y1="18" x2="148" y2="32"/><rect x="137" y="32" width="22" height="18" rx="2" fill="#fff"/>
+                    <text x="163" y="44" font-size="9.5" fill="#0f172a" stroke="none" font-weight="700">0.3s</text>
+                    <line x1="148" y1="50" x2="148" y2="56"/><circle cx="148" cy="67" r="11" fill="#fff"/>
+                    <text x="148" y="65" font-size="9.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">−</text>
+                    <text x="148" y="75" font-size="9.5" fill="#2563eb" stroke="none" text-anchor="middle" font-weight="700">+</text>
+                    <text x="163" y="71" font-size="9.5" fill="#2563eb" stroke="none" font-weight="700">1.2</text>
+                    <line x1="148" y1="78" x2="148" y2="82"/>
+                  </svg>
+                  <div class="text-[9.5px] text-slate-600 font-semibold">Sơ đồ toán tử miền $s$ ($t \ge 0$, K mở)</div>
+                </div>
+              </div>
+              <p><strong>Đề:</strong> $R_1 = 6\,\Omega, R_2 = 12\,\Omega, L = 0{,}3\text{ H}, E_1 = 18\text{ V}, E_2 = 12\text{ V}$. K đang đóng, tại $t=0$ mở K.</p>
+              <p><strong>a) ĐK đầu ($t = 0^-$, K đóng):</strong> Cuộn cảm ngắn mạch $\Rightarrow \mathbf{u_L(0^-) = 0\text{ V}}$.<br/>
+              $i_L(0^-) = \dfrac{18}{6} + \dfrac{12}{12} = 3 + 1 = \mathbf{4\text{ A}} \implies \mathbf{i_L(0^+) = 4\text{ A}}$.</p>
+              <p><strong>b) Sơ đồ toán tử ($t \ge 0$, K mở):</strong> Bỏ nhánh phải $(R_2, E_2)$. Còn 1 vòng kín: nguồn $\frac{18}{s}$, $R_1 = 6\,\Omega$, $Z_L = 0{,}3s$ nối tiếp nguồn $Li_L(0^-) = 0{,}3\times 4 = 1{,}2$ (<strong>cực $-$ ở trên, $+$ ở dưới</strong>).</p>
+              <p><strong>c) KVL miền $s$ &amp; Laplace ngược:</strong> $\dfrac{18}{s} + 1{,}2 = (6 + 0{,}3s)I_L(s)$<br/>
+              $\implies I_L(s) = \dfrac{4s + 60}{s(s + 20)} = \dfrac{3}{s} + \dfrac{1}{s + 20}$<br/>
+              $\implies \mathbf{i_L(t) = 3 + e^{-20t}\text{ (A)}}$; $\mathbf{u_L(t) = L\frac{di_L}{dt} = -6\,e^{-20t}\text{ (V)}}$ ($t \ge 0$).<br/>
+              <em>Kiểm tra:</em> $\tau = L/R_1 = 50\text{ ms}$; $i_L(0^+) = 4\text{ A}$; $i_L(\infty) = 3\text{ A}$ ✓.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MẶT 2: DẠNG 3 (BÀI 3.1 & BÀI 3.2) + MẸO ĐỔI SỐ -->
+        <div class="a4-side-2 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] px-1">Mặt 2 — Dạng 3 (Bài 3.1 &amp; 3.2: Mạng bốn cực &amp; Hàm truyền · 3đ) &amp; Mẹo thay số phòng thi</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Bài 3.1 RL -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">Dạng 3 · Bài 3.1 — Mạng 4 cực RL 2 tầng (Cửa 2 hở mạch)</h3>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image4.png', 'Bài 3.1 · Mạng RL 2 tầng gốc')">
+                  <img src="img/image4.png" alt="Mạch RL 2 tầng Bài 3.1" />
+                </div>
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image5.png', 'Bài 3.1 · Đồ thị |Ku(x)| gốc')">
+                  <img src="img/image5.png" alt="Đồ thị biên độ Bài 3.1" />
+                </div>
+              </div>
+              <p><strong>a) Ma trận thông số truyền đạt $\mathbf{A}$ (quy ước $I_1, I_2$ vào mạng):</strong><br/>
+              • Đặt $Z = j\omega L$, $Y = \dfrac{1}{R}$, biến chuẩn hóa $x = \dfrac{\omega L}{R} \implies ZY = jx,\; Z^2Y^2 = -x^2$.<br/>
+              • Ma trận 1 tầng $\Gamma$ thuận: $\mathbf{A}_1 = \begin{bmatrix}1 &amp; Z\\ 0 &amp; 1\end{bmatrix}\begin{bmatrix}1 &amp; 0\\ Y &amp; 1\end{bmatrix} = \begin{bmatrix}1+ZY &amp; Z\\ Y &amp; 1\end{bmatrix}$.<br/>
+              • Nhân dây chuyền 2 tầng $\mathbf{A} = \mathbf{A}_1 \cdot \mathbf{A}_1$:<br/>
+              $$A = 1 + 3ZY + Z^2Y^2 = (1 - x^2) + j3x, \quad B = 2Z + Z^2Y = j\omega L(2 + jx)$$<br/>
+              $$C = 2Y + ZY^2 = \frac{1}{R}(2 + jx), \quad D = 1 + ZY = 1 + jx$$<br/>
+              • Kiểm tra điều kiện tương hỗ: $AD - BC = 1$ ✓.</p>
+              <p><strong>b) Hàm truyền điện áp $K_u$ (cửa 2 hở mạch, $I_2 = 0$), biên độ &amp; pha:</strong><br/>
+              • $K_u(jx) = \dfrac{1}{A} = \mathbf{\dfrac{1}{(1 - x^2) + j3x}} \implies a = 1 - x^2,\; b = 3x$.<br/>
+              • Biên độ: $\mathbf{|K_u(x)| = \dfrac{1}{\sqrt{(1-x^2)^2 + (3x)^2}} = \dfrac{1}{\sqrt{x^4 + 7x^2 + 1}}}$.<br/>
+              • Pha: $\varphi(x) = -\arg[(1-x^2) + j3x] \in [-180^\circ, 0^\circ]$ (vì $b = 3x \ge 0$).<br/>
+              • <strong>Các điểm đặc biệt vẽ đồ thị:</strong><br/>
+              — $x = 0$: $a=1, b=0 \Rightarrow |K_u| = \mathbf{1},\; \varphi = \mathbf{0^\circ}$.<br/>
+              — $x = 1$ ($a = 0$): $|K_u| = \mathbf{1/3 \approx 0{,}333},\; \varphi = \mathbf{-90^\circ}$.<br/>
+              — $x \to \infty$: $|K_u| \approx 1/x^2 \to \mathbf{0},\; \varphi \to \mathbf{-180^\circ}$ (giảm đơn điệu, lọc thông thấp bậc 2).<br/>
+              — Tần số cắt ($|K_u| = 1/\sqrt{2}$): $x^4 + 7x^2 - 1 = 0 \Rightarrow x_c = \sqrt{\frac{-7+\sqrt{53}}{2}} \approx \mathbf{0{,}374}$ ($\omega_c \approx 0{,}374\frac{R}{L}$).</p>
+            </div>
+
+            <!-- Bài 3.2 RC -->
+            <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs">
+              <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1">Dạng 3 · Bài 3.2 — Mạng 4 cực RC 2 tầng (Cửa 2 có tải $R_t = R$)</h3>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image6.png', 'Bài 3.2 · Mạng RC 2 tầng gốc')">
+                  <img src="img/image6.png" alt="Mạch RC 2 tầng Bài 3.2" />
+                </div>
+                <div class="cs2-img-wrap" onclick="openLtmImgZoom('img/image7.png', 'Bài 3.2 · Đồ thị |Ku(x)| gốc')">
+                  <img src="img/image7.png" alt="Đồ thị biên độ Bài 3.2" />
+                </div>
+              </div>
+              <p><strong>a) Ma trận thông số truyền đạt $\mathbf{A}$ (quy ước $I_1, I_2$ vào mạng):</strong><br/>
+              • Đặt $Z = R$, $Y = j\omega C$, biến chuẩn hóa $x = \omega RC \implies ZY = jx,\; Z^2Y^2 = -x^2$.<br/>
+              • Ma trận 1 tầng $\Gamma$ thuận: $\mathbf{A}_1 = \begin{bmatrix}1+ZY &amp; Z\\ Y &amp; 1\end{bmatrix} = \begin{bmatrix}1+jx &amp; R\\ j\omega C &amp; 1\end{bmatrix}$.<br/>
+              • Nhân dây chuyền 2 tầng $\mathbf{A} = \mathbf{A}_1 \cdot \mathbf{A}_1$ (<em>chú ý $C$ vế trái là phần tử ma trận, $C$ vế phải là điện dung</em>):<br/>
+              $$A = 1 + 3j\omega RC - \omega^2 R^2 C^2 = (1 - x^2) + j3x, \quad B = 2R + j\omega R^2 C = R(2 + jx)$$<br/>
+              $$C = 2j\omega C - \omega^2 RC^2 = j\omega C(2 + jx), \quad D = 1 + j\omega RC = 1 + jx$$<br/>
+              • Kiểm tra điều kiện tương hỗ: $AD - BC = 1$ ✓.</p>
+              <p><strong>b) Hàm truyền điện áp $K_u$ (cửa 2 nối tải $R_t = R$), biên độ &amp; pha:</strong><br/>
+              • Tính riêng $\dfrac{B}{R_t} = \dfrac{R(2 + jx)}{R} = 2 + jx \Rightarrow A + \dfrac{B}{R} = (3 - x^2) + j4x$.<br/>
+              • $K_u(jx) = \dfrac{1}{A + B/R} = \mathbf{\dfrac{1}{(3 - x^2) + j4x}} \implies a = 3 - x^2,\; b = 4x$.<br/>
+              • Biên độ: $\mathbf{|K_u(x)| = \dfrac{1}{\sqrt{(3-x^2)^2 + (4x)^2}} = \dfrac{1}{\sqrt{x^4 + 10x^2 + 9}}}$.<br/>
+              • Pha: $\varphi(x) = -\arg[(3-x^2) + j4x] \in [-180^\circ, 0^\circ]$.<br/>
+              • <strong>Các điểm đặc biệt vẽ đồ thị:</strong><br/>
+              — $x = 0$: $a=3, b=0 \Rightarrow |K_u| = \mathbf{1/3 \approx 0{,}333},\; \varphi = \mathbf{0^\circ}$.<br/>
+              — $x = \sqrt{3} \approx \mathbf{1{,}732}$ ($a = 0$): $|K_u| = \frac{1}{4\sqrt{3}} \approx \mathbf{0{,}144},\; \varphi = \mathbf{-90^\circ}$.<br/>
+              — $x \to \infty$: $|K_u| \approx 1/x^2 \to \mathbf{0},\; \varphi \to \mathbf{-180^\circ}$ (giảm đơn điệu, lọc thông thấp bậc 2).<br/>
+              — Tần số cắt ($|K_u| = \frac{1}{3\sqrt{2}}$): $x^4 + 10x^2 - 9 = 0 \Rightarrow x_c = \sqrt{-5 + \sqrt{34}} \approx \mathbf{0{,}911}$ ($\omega_c \approx \frac{0{,}911}{RC}$).</p>
+            </div>
+          </div>
+
+          <!-- Mẹo thay số nhanh khi đề thi đổi thông số -->
+          <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-xs space-y-1">
+            <div class="font-bold text-[var(--primary)]">📌 Mẹo thay số siêu tốc nếu đề thi thật giữ nguyên dạng nhưng đổi trị số:</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 print-grid-3">
+              <div><strong>Dạng 1 (đổi $E, Z$):</strong> Bấm 1 dòng Casio `MODE 2`: $U = \frac{\dot{E}_1/Z_1 + \dot{E}_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_3}$ lưu biến `A` $\to \dot{I}_1 = (\dot{E}_1-A)/Z_1$, $\dot{I}_2 = (A-\dot{E}_2)/Z_2$, $\dot{I}_3 = A/Z_3$. Kiểm tra lại $P = \sum R_k|\dot{I}_k|^2$ (không dùng $I_m$).</div>
+              <div><strong>Dạng 2 (đổi $R, C, L, E$ hoặc Đóng K):</strong> Mở K $\Rightarrow R_{\text{eq}} = R_1, E_{\text{eq}} = E_1$; Đóng K $\Rightarrow R_{\text{eq}} = R_1 \parallel R_2, E_{\text{eq}} = R_{\text{eq}}(\frac{E_1}{R_1}+\frac{E_2}{R_2})$. Nhẩm nghiệm trước: $x(t) = x(\infty) + [x(0^+)-x(\infty)]e^{-t/\tau}$ để kiểm tra lại Laplace!</div>
+              <div><strong>Dạng 3 (đổi tải $R_t = kR$):</strong> Ma trận $\mathbf{A}$ của 2 tầng RL/RC <strong>giữ nguyên 100%</strong>! Chỉ thay $\frac{B}{kR}$: với RL thêm $\frac{-x^2+j2x}{k}$; với RC thêm $\frac{2+jx}{k}$ vào $A = (1-x^2)+j3x$.</div>
             </div>
           </div>
         </div>
@@ -3074,11 +3337,37 @@
     function setExamSub(sub) {
       document.getElementById('exam-sub-mock').setAttribute('data-active', sub === 'mock' ? 'true' : 'false');
       document.getElementById('exam-sub-a4').setAttribute('data-active', sub === 'a4' ? 'true' : 'false');
+      document.getElementById('exam-sub-cs2').setAttribute('data-active', sub === 'cs2' ? 'true' : 'false');
       document.getElementById('exam-mock-panel').classList.toggle('hidden', sub !== 'mock');
       document.getElementById('exam-a4-panel').classList.toggle('hidden', sub !== 'a4');
+      document.getElementById('exam-cs2-panel').classList.toggle('hidden', sub !== 'cs2');
       document.getElementById('exam-timer-controls').classList.toggle('hidden', sub !== 'mock');
-      document.getElementById('a4-print-controls').classList.toggle('hidden', sub !== 'a4');
+      document.getElementById('a4-print-controls').classList.toggle('hidden', sub === 'mock');
       if (sub === 'a4') renderMath(document.getElementById('exam-a4-panel'));
+      if (sub === 'cs2') renderMath(document.getElementById('exam-cs2-panel'));
+    }
+
+    function openLtmImgZoom(src, title) {
+      let modal = document.getElementById('ltmImgZoomModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'ltmImgZoomModal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;';
+        modal.onclick = () => { modal.style.display = 'none'; };
+        modal.innerHTML = `
+          <div style="background:#fff;border-radius:12px;padding:14px;max-width:95vw;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)" onclick="event.stopPropagation()">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px">
+              <strong id="ltmZoomTitle" style="color:#0f172a;font-size:14px"></strong>
+              <button onclick="document.getElementById('ltmImgZoomModal').style.display='none'" style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600">✕ Đóng</button>
+            </div>
+            <img id="ltmZoomImg" src="" alt="" style="max-width:100%;max-height:80vh;height:auto;display:block;margin:0 auto" />
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('ltmZoomTitle').textContent = title;
+      document.getElementById('ltmZoomImg').src = src;
+      modal.style.display = 'flex';
     }
 
     function updateTimerDisplay() {
