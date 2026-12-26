@@ -2885,27 +2885,43 @@
           </div>
         </div>
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 5 — Đặc tuyến biên độ $|K_u(x)|$, pha $\\varphi(x)$ &amp; Bảng điểm vẽ đồ thị</div>
-          <div class="text-xs sm:text-sm space-y-1.5">
-            <div>• <strong>Biên độ:</strong> $|K_u(x)| = \\dfrac{1}{\\sqrt{a^2 + b^2}} = ${magTex}$ (giảm đơn điệu từ $${fmt(at0.mag, 4)}$ về $0$).</div>
-            <div>• <strong>Pha:</strong> $\\varphi(x) = -\\arg(a + jb)$: khi $x \\lt ${fmt(x90, 3)}$ thì $\\varphi = -\\arctan(b/a)$; khi $x \\gt ${fmt(x90, 3)}$ ($a \\lt 0$) thì $\\varphi = -(180^\\circ + \\arctan(b/a))$.</div>
-            <div class="overflow-x-auto pt-0.5">
-              <table class="w-full border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                    <th class="py-1 pr-2">Mốc tần số chuẩn hóa $x$</th>
-                    <th class="py-1 pr-2">Biên độ $|K_u(x)|$</th>
-                    <th class="py-1 pr-2">Pha $\\varphi(x)$</th>
-                    <th class="py-1">Ý nghĩa khi vẽ đồ thị</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 0$ (DC)</td><td class="py-1 pr-2 mono">${fmt(at0.mag, 4)}</td><td class="py-1 pr-2 mono">0°</td><td class="py-1">Điểm xuất phát lớn nhất</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 1$</td><td class="py-1 pr-2 mono">${fmt(at1.mag, 4)}</td><td class="py-1 pr-2 mono">${fmt(at1.phaseDeg, 1)}°</td><td class="py-1">Điểm trung gian đối chiếu</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_{90} = ${fmt(x90, 3)}$ ($a = 0$)</td><td class="py-1 pr-2 mono">${fmt(atX90.mag, 4)}</td><td class="py-1 pr-2 mono">−90.0°</td><td class="py-1">Điểm đổi dấu phần thực $a$</td></tr>
-                  <tr><td class="py-1 pr-2 font-semibold">$x \\to \\infty$</td><td class="py-1 pr-2 mono">→ 0</td><td class="py-1 pr-2 mono">→ −180°</td><td class="py-1">Tiệm cận lọc thông thấp bậc 2</td></tr>
-                </tbody>
-              </table>
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 5 — Giải thích đặc tuyến biên độ $|K_u(x)|$, pha $\\varphi(x)$ &amp; Cách vẽ đồ thị</div>
+          <div class="text-xs sm:text-sm space-y-2">
+            <div>
+              <strong>5.1. Đặc tuyến biên độ $|K_u(x)|$:</strong> Mô-đun của thương bằng mô-đun tử chia mô-đun mẫu:
+              $$|K_u(x)| = \\frac{|1|}{|a + jb|} = \\frac{1}{\\sqrt{a^2 + b^2}} = ${magTex}$$
+              <div class="text-xs text-[var(--muted-foreground)]">Thay $a = ${denomReTex}$, $b = ${denomImTex}$: khi $x$ tăng từ $0 \\to \\infty$, mẫu số tăng liên tục nên $|K_u(x)|$ <strong>giảm đơn điệu</strong> từ $${fmt(at0.mag, 4)}$ về $0$.</div>
+            </div>
+            <div class="space-y-1">
+              <div><strong>5.2. Đặc tuyến pha $\\varphi(x)$ (tại sao có điểm đổi dấu $x_{90} = ${fmt(x90, 3)}$?):</strong></div>
+              <div>Góc pha của phân số $\\dfrac{1}{a + jb}$ là $\\varphi(x) = \\arg(1) - \\arg(a + jb) = -\\arg(a + jb)$. Vì $b = ${denomImTex} \\gt 0$ với mọi $x \\gt 0$, dấu của phần thực $a = ${denomReTex}$ quyết định mẫu số nằm ở góc phần tư I hay II:</div>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li><strong>Giải $a = 0$ tìm điểm bản lề:</strong> $${denomReTex} = 0 \\implies x_{90} = ${fmt(x90, 3)}$ (tại đây mẫu thuần ảo dương $+jb \\implies \\varphi = -90^\\circ$).</li>
+                <li><strong>Khi $0 \\lt x \\lt ${fmt(x90, 3)}$</strong> ($a \\gt 0, b \\gt 0$, góc phần tư I): $\\varphi(x) = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$.</li>
+                <li><strong>Khi $x \\gt ${fmt(x90, 3)}$</strong> ($a \\lt 0, b \\gt 0$, góc phần tư II): $\\arctan(b/a)$ ra số <em>âm</em>, nên <strong>phải cộng $180^\\circ$ trước khi lấy dấu trừ</strong>: $\\varphi(x) = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$ (tránh nhảy ngược sang góc dương!).</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <div><strong>5.3. Bảng các mốc vàng để vẽ 2 đồ thị nhanh (hoặc bấm Casio <span class="mono">MENU 8</span>):</strong></div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                      <th class="py-1 pr-2">Mốc tần số chuẩn hóa $x$</th>
+                      <th class="py-1 pr-2">Biên độ $|K_u(x)|$</th>
+                      <th class="py-1 pr-2">Pha $\\varphi(x)$</th>
+                      <th class="py-1">Cách chấm &amp; vẽ trên giấy thi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 0$ (DC)</td><td class="py-1 pr-2 mono">${fmt(at0.mag, 4)}</td><td class="py-1 pr-2 mono">0°</td><td class="py-1">Điểm bắt đầu cao nhất trên trục tung</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 1$</td><td class="py-1 pr-2 mono">${fmt(at1.mag, 4)}</td><td class="py-1 pr-2 mono">${fmt(at1.phaseDeg, 1)}°</td><td class="py-1">Điểm trung gian giúp uốn cong mượt</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_{90} = ${fmt(x90, 3)}$ ($a = 0$)</td><td class="py-1 pr-2 mono">${fmt(atX90.mag, 4)}</td><td class="py-1 pr-2 mono">−90.0°</td><td class="py-1">Điểm bản lề ở giữa đồ thị pha ($a$ đổi dấu)</td></tr>
+                    <tr><td class="py-1 pr-2 font-semibold">$x \\to \\infty$</td><td class="py-1 pr-2 mono">→ 0</td><td class="py-1 pr-2 mono">→ −180°</td><td class="py-1">Tiệm cận ngang về $0$ (biên độ) &amp; $-180^\\circ$ (pha)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">Mẹo Casio <span class="mono">MENU 8 (Table)</span>: Nhập $f(X) = |K_u(X)|$, chọn <span class="mono">Start = 0, End = 3, Step = 0.5</span> để lấy nhanh thêm điểm phụ nối mượt đồ thị.</div>
             </div>
           </div>
         </div>
