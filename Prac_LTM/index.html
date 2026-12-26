@@ -2884,40 +2884,62 @@
             <div>$$K_u(jx) = ${kuTex} \\implies a = ${denomReTex}, \\quad b = ${denomImTex}$$</div>
           </div>
         </div>
+        ${(() => {
+          const a0 = d3Type === 'rl' ? 1 : (isFinite(kVal) ? 1 + 2 / kVal : 1);
+          const c2 = d3Type === 'rl' ? (isFinite(kVal) ? 1 + 1 / kVal : 1) : 1;
+          const c1 = d3Type === 'rl' ? (isFinite(kVal) ? 3 + 2 / kVal : 3) : (isFinite(kVal) ? 3 + 1 / kVal : 3);
+          const Aq = c2 * c2;
+          const Bq = c1 * c1 - 2 * a0 * c2;
+          const Cq = a0 * a0; // equation: Aq*x^4 + Bq*x^2 - Cq = 0
+          const disc = Bq * Bq + 4 * Aq * Cq;
+          const xc = Math.sqrt((-Bq + Math.sqrt(disc)) / (2 * Aq));
+          const aqStr = Math.abs(Aq - 1) < 1e-6 ? '' : fmt(Aq, 2);
+          const bqSign = Bq >= 0 ? '+' : '-';
+          const asymTex = Math.abs(c2 - 1) < 1e-6 ? '\\frac{1}{x^2}' : `\\frac{1}{${fmt(c2, 2)}x^2}`;
+          const wcTex = d3Type === 'rl'
+            ? `\\omega_c \\approx ${fmt(xc, 3)}\\,\\frac{R}{L}`
+            : `\\omega_c \\approx \\frac{${fmt(xc, 3)}}{RC}`;
+          const kuCutTarget = Math.abs(a0 - 1) < 1e-6 ? '\\frac{1}{\\sqrt{2}}' : `\\frac{1}{${fmt(a0, 2)}\\sqrt{2}}`;
+          const bAtX90 = c1 * x90;
+
+          return `
         <div class="step-card p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 5 — Giải thích đặc tuyến biên độ $|K_u(x)|$, pha $\\varphi(x)$ &amp; Cách vẽ đồ thị</div>
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">Bước 5 — Đặc tuyến biên độ $|K_u(x)|$, pha $\\varphi(x)$ &amp; Tần số cắt (Mẫu trình bày tự luận)</div>
           <div class="text-xs sm:text-sm space-y-2">
             <div>
-              <strong>5.1. Đặc tuyến biên độ $|K_u(x)|$:</strong> Mô-đun của thương bằng mô-đun tử chia mô-đun mẫu:
-              $$|K_u(x)| = \\frac{|1|}{|a + jb|} = \\frac{1}{\\sqrt{a^2 + b^2}} = ${magTex}$$
-              <div class="text-xs text-[var(--muted-foreground)]">Thay $a = ${denomReTex}$, $b = ${denomImTex}$: khi $x$ tăng từ $0 \\to \\infty$, mẫu số tăng liên tục nên $|K_u(x)|$ <strong>giảm đơn điệu</strong> từ $${fmt(at0.mag, 4)}$ về $0$.</div>
+              $$|K_u| = \\frac{1}{\\sqrt{a^2 + b^2}} = \\boxed{${magTex}}, \\qquad \\varphi = -\\arg(a + jb) = -\\arg\\big[(${denomReTex}) + j(${denomImTex})\\big]$$
+              <div>Vì $b = ${denomImTex} \\ge 0$ nên $\\arg(a + jb) \\in [0^\\circ, 180^\\circ]$, do đó $\\varphi \\in [-180^\\circ, 0^\\circ]$.</div>
             </div>
-            <div class="space-y-1">
-              <div><strong>5.2. Đặc tuyến pha $\\varphi(x)$ (tại sao có điểm đổi dấu $x_{90} = ${fmt(x90, 3)}$?):</strong></div>
-              <div>Góc pha của phân số $\\dfrac{1}{a + jb}$ là $\\varphi(x) = \\arg(1) - \\arg(a + jb) = -\\arg(a + jb)$. Vì $b = ${denomImTex} \\gt 0$ với mọi $x \\gt 0$, dấu của phần thực $a = ${denomReTex}$ quyết định mẫu số nằm ở góc phần tư I hay II:</div>
-              <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                <li><strong>Giải $a = 0$ tìm điểm bản lề:</strong> $${denomReTex} = 0 \\implies x_{90} = ${fmt(x90, 3)}$ (tại đây mẫu thuần ảo dương $+jb \\implies \\varphi = -90^\\circ$).</li>
-                <li><strong>Khi $0 \\lt x \\lt ${fmt(x90, 3)}$</strong> ($a \\gt 0, b \\gt 0$, góc phần tư I): $\\varphi(x) = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$.</li>
-                <li><strong>Khi $x \\gt ${fmt(x90, 3)}$</strong> ($a \\lt 0, b \\gt 0$, góc phần tư II): $\\arctan(b/a)$ ra số <em>âm</em>, nên <strong>phải cộng $180^\\circ$ trước khi lấy dấu trừ</strong>: $\\varphi(x) = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$ (tránh nhảy ngược sang góc dương!).</li>
+            <div>
+              <div class="font-semibold">Các điểm đặc biệt (ghi thẳng vào bài thi):</div>
+              <ul class="list-disc pl-4 space-y-1 mt-0.5">
+                <li><strong>$x = 0$:</strong> $a = ${fmt(a0, 2)},\\; b = 0$, nên $|K_u| = ${fmt(at0.mag, 4)},\\; \\varphi = 0^\\circ$.</li>
+                <li><strong>$x = ${fmt(x90, 3)}$ (khi $a = 0$):</strong> $|K_u| = \\dfrac{1}{${fmt(bAtX90, 3)}} = ${fmt(atX90.mag, 4)},\\; \\varphi = -90^\\circ$.</li>
+                <li><strong>$x \\to \\infty$:</strong> $|K_u| \\approx ${asymTex} \\to 0,\\; \\varphi \\to -180^\\circ$.</li>
+                <li><strong>Tần số cắt $-3\\text{ dB}$ ($|K_u| = ${kuCutTarget}$):</strong> $${aqStr}x^4 ${bqSign} ${fmt(Math.abs(Bq), 2)}x^2 - ${fmt(Cq, 2)} = 0 \\implies x_c = \\sqrt{\\frac{${fmt(-Bq, 2)} + \\sqrt{${fmt(disc, 2)}}}{${fmt(2 * Aq, 2)}}} \\approx ${fmt(xc, 3)}$ tức $${wcTex}$.</li>
               </ul>
             </div>
-            <div class="space-y-1">
-              <div><strong>5.3. Bảng các mốc vàng để vẽ 2 đồ thị nhanh (hoặc bấm Casio <span class="mono">MENU 8</span>):</strong></div>
-              <div class="overflow-x-auto">
+            <div class="space-y-1 pt-1 border-t border-[var(--border)]">
+              <div class="text-xs font-semibold text-[var(--primary)]">Giải thích cách xét góc pha $\\varphi(x)$ &amp; Mẹo vẽ nhanh:</div>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li><strong>Khi $0 \\lt x \\lt ${fmt(x90, 3)}$</strong> ($a \\gt 0, b \\gt 0$, góc phần tư I): $\\varphi(x) = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$.</li>
+                <li><strong>Khi $x \\gt ${fmt(x90, 3)}$</strong> ($a \\lt 0, b \\gt 0$, góc phần tư II): $\\arctan(b/a)$ ra số <em>âm</em> nên <strong>phải cộng $180^\\circ$ trước khi lấy dấu trừ</strong>: $\\varphi(x) = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$.</li>
+              </ul>
+              <div class="overflow-x-auto pt-0.5">
                 <table class="w-full border-collapse text-xs">
                   <thead>
                     <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                      <th class="py-1 pr-2">Mốc tần số chuẩn hóa $x$</th>
+                      <th class="py-1 pr-2">Mốc $x$</th>
                       <th class="py-1 pr-2">Biên độ $|K_u(x)|$</th>
                       <th class="py-1 pr-2">Pha $\\varphi(x)$</th>
-                      <th class="py-1">Cách chấm &amp; vẽ trên giấy thi</th>
+                      <th class="py-1">Ý nghĩa khi vẽ đồ thị</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 0$ (DC)</td><td class="py-1 pr-2 mono">${fmt(at0.mag, 4)}</td><td class="py-1 pr-2 mono">0°</td><td class="py-1">Điểm bắt đầu cao nhất trên trục tung</td></tr>
-                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x = 1$</td><td class="py-1 pr-2 mono">${fmt(at1.mag, 4)}</td><td class="py-1 pr-2 mono">${fmt(at1.phaseDeg, 1)}°</td><td class="py-1">Điểm trung gian giúp uốn cong mượt</td></tr>
-                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_{90} = ${fmt(x90, 3)}$ ($a = 0$)</td><td class="py-1 pr-2 mono">${fmt(atX90.mag, 4)}</td><td class="py-1 pr-2 mono">−90.0°</td><td class="py-1">Điểm bản lề ở giữa đồ thị pha ($a$ đổi dấu)</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold">$x \\to \\infty$</td><td class="py-1 pr-2 mono">→ 0</td><td class="py-1 pr-2 mono">→ −180°</td><td class="py-1">Tiệm cận ngang về $0$ (biên độ) &amp; $-180^\\circ$ (pha)</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_c \\approx ${fmt(xc, 3)}$ (−3 dB)</td><td class="py-1 pr-2 mono">${fmt(at0.mag / Math.SQRT2, 4)}</td><td class="py-1 pr-2 mono">${fmt(evalD3(xc).phaseDeg, 1)}°</td><td class="py-1">Tần số cắt ($|K_u| = |K_u(0)|/\\sqrt{2}$)</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="py-1 pr-2 font-semibold">$x_{90} = ${fmt(x90, 3)}$ ($a = 0$)</td><td class="py-1 pr-2 mono">${fmt(atX90.mag, 4)}</td><td class="py-1 pr-2 mono">−90.0°</td><td class="py-1">Điểm bản lề đồ thị pha ($a$ đổi dấu)</td></tr>
+                    <tr><td class="py-1 pr-2 font-semibold">$x \\to \\infty$</td><td class="py-1 pr-2 mono">→ 0</td><td class="py-1 pr-2 mono">→ −180°</td><td class="py-1">Tiệm cận ngang $0$ (biên độ) &amp; $-180^\\circ$ (pha)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2925,6 +2947,8 @@
             </div>
           </div>
         </div>
+          `;
+        })()}
         ${(() => {
           const d3Notes = [
             `<strong>Bẫy nhảy góc phần tư tại $x = ${fmt(x90, 3)}$ ($\\varphi = -90^\\circ$):</strong> Khi $x \\lt ${fmt(x90, 3)}$, mẫu số ở góc phần tư I ($a \\gt 0,\\; b \\gt 0$) nên $\\varphi = -\\arctan(b/a) \\in (-90^\\circ, 0^\\circ)$. Khi <strong>$x \\gt ${fmt(x90, 3)}$</strong>, phần thực mẫu số <strong>đổi sang âm ($a \\lt 0,\\; b \\gt 0$, góc phần tư II)</strong>: nếu bấm tay $-\\arctan(b/a)$ sẽ ra góc dương (<strong>SAI!</strong>) — phải lấy <strong>$\\varphi = -(180^\\circ + \\arctan(b/a)) \\in (-180^\\circ, -90^\\circ)$</strong>!`,
