@@ -925,8 +925,8 @@
                 </thead>
                 <tbody>
                   <tr class="border-b border-[var(--border)]"><td class="py-0.5">$R$ / $E$</td><td>$Z_R = R$; &nbsp; Nguồn áp $E(s) = \frac{E}{s}$</td><td>Giữ nguyên $R$ và chiều cực $+, -$ của $E$</td></tr>
-                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">Tụ $C$</td><td>$Z_C(s) = \frac{1}{sC}$ nối tiếp nguồn $\frac{u_C(0^-)}{s}$</td><td><strong>Cực $+$ phía dòng $I_C(s)$ vào</strong> (đổi $\mu\text{F} \to 10^{-6}\text{ F}$)</td></tr>
-                  <tr><td class="py-0.5">Cuộn $L$</td><td>$Z_L(s) = sL$ nối tiếp nguồn $Li_L(0^-)$</td><td><strong>Cực $-$ phía dòng $I_L(s)$ vào</strong> (ngược chiều sụt áp)</td></tr>
+                  <tr class="border-b border-[var(--border)]"><td class="py-0.5">Tụ $C$</td><td>$Z_C(s) = \frac{1}{sC} = \frac{10^6}{c\cdot s}$ ($c\,\mu\text{F}$) nt $\frac{u_C(0^-)}{s}$</td><td><strong>Cực $+$ phía dòng $I_C(s)$ vào</strong> (nguồn <strong>có chia $s$</strong>)</td></tr>
+                  <tr><td class="py-0.5">Cuộn $L$</td><td>$Z_L(s) = sL$ nối tiếp nguồn $Li_L(0^-)$</td><td><strong>Cực $-$ phía dòng $I_L(s)$ vào</strong> (nguồn <strong>không chia $s$</strong>)</td></tr>
                 </tbody>
               </table>
               <!-- 4 sơ đồ thu gọn mô phỏng thay linh kiện & K mở/đóng (thuần ký hiệu) -->
@@ -1036,6 +1036,7 @@
                   </svg>
                 </div>
               </div>
+              <p>• <strong>Chuyển miền $t \to s$ &amp; đổi đơn vị nhanh:</strong> $C = c\,\mu\text{F} = c\cdot 10^{-6}\text{ F} \Rightarrow \frac{1}{sC} = \frac{10^6}{c\cdot s}$ (<em>VD: $100\,\mu\text{F} \to \frac{10^4}{s}$, $u_C(0^-)=12\text{ V} \to \frac{12}{s}$</em>); &nbsp; $L = l\,\text{mH} = l\cdot 10^{-3}\text{ H} \Rightarrow sL$ &amp; nguồn $Li_L(0^-)$ (<em>VD: $L=0.3\text{ H},\; i_L(0^-)=4\text{ A} \to 0.3s$ &amp; $1.2$</em>); &nbsp; $E \to \frac{E}{s}$; &nbsp; $R \to R$.</p>
               <p>• <strong>Laplace ngược &amp; Heaviside:</strong> $\frac{K}{s} \leftrightarrow K;\; \frac{K}{s+\alpha} \leftrightarrow K e^{-\alpha t}$ ($t \ge 0$). $\frac{As + B}{s(s + \alpha)} = \frac{C_1}{s} + \frac{C_2}{s + \alpha}$ với $C_1 = \frac{B}{\alpha},\; C_2 = A - \frac{B}{\alpha}$.</p>
               <p>• <strong>Kiểm tra nhanh &amp; đại lượng còn lại ($t \ge 0$):</strong> $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$ với $\tau_{RC} = R_{\text{eq}}C,\; \tau_{RL} = \frac{L}{R_{\text{eq}}}$; &nbsp; $i_C(t) = \frac{u_C(\infty)-u_C(0^+)}{R_{\text{eq}}}e^{-t/\tau_{RC}}$; &nbsp; $u_L(t) = R_{\text{eq}}[i_L(\infty)-i_L(0^+)]e^{-t/\tau_{RL}}$.</p>
             </div>
