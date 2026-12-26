@@ -643,9 +643,16 @@ function setCheatsheetMode(mode) {
 }
 
 function renderCheatsheetView(root) {
-  const sheetData = (activeCheatsheetMode === "cs2" && typeof LKDT_CHEATSHEET_2 !== "undefined")
-    ? LKDT_CHEATSHEET_2
-    : LKDT_CHEATSHEET;
+  const sheetData = (activeCheatsheetMode === "cs3" && typeof LKDT_CHEATSHEET_3 !== "undefined")
+    ? LKDT_CHEATSHEET_3
+    : (activeCheatsheetMode === "cs2" && typeof LKDT_CHEATSHEET_2 !== "undefined")
+      ? LKDT_CHEATSHEET_2
+      : LKDT_CHEATSHEET;
+  const modeClass = activeCheatsheetMode === "cs3"
+    ? "cs3-mode"
+    : activeCheatsheetMode === "cs2"
+      ? "cs2-mode"
+      : "";
 
   const renderBlock = b => `
     <div class="a4-block">
@@ -663,18 +670,19 @@ function renderCheatsheetView(root) {
   root.innerHTML = `
     <div class="page-header no-print">
       <div>
-        <h2>Tờ A4 Công thức &amp; Quy trình giải (1 tờ · 2 mặt)</h2>
-        <p>Chọn giữa <strong>Cheatsheet 1</strong> (tổng hợp 7 chương) hoặc <strong>Cheatsheet 2</strong> (thứ tự giải từng bước 100% Đề GV D25VT02 kèm sơ đồ) — mỗi bản đều căn chỉnh vừa khít đúng 2 mặt A4.</p>
+        <h2>Tờ A4 Công thức &amp; Giải đề (1 tờ · 2 mặt)</h2>
+        <p>Chọn <strong>Cheatsheet 1</strong> (tổng hợp 7 chương), <strong>Cheatsheet 2</strong> (thứ tự giải tổng quát), hoặc <strong>Cheatsheet 3</strong> (giải trọn bộ 16 bài Đề GV D25VT02 kèm 15 ảnh mạch gốc để chép trực tiếp) — mỗi bản đều căn chỉnh vừa khít đúng 2 mặt A4.</p>
       </div>
       <button class="btn btn-primary" onclick="window.print()">🖨️ In bản đang xem (2 mặt A4)</button>
     </div>
 
     <div class="filter-bar no-print" style="margin-bottom:14px">
       <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (10 hình)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV D25VT02 (12 hình)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV (12 hình)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs3" ? "active" : ""}" onclick="setCheatsheetMode('cs3')">📝 Cheatsheet 3 · Giải trọn bộ 16 bài Đề GV (15 ảnh gốc)</button>
     </div>
 
-    <div class="a4-sheet ${activeCheatsheetMode === "cs2" ? "cs2-mode" : ""}">
+    <div class="a4-sheet ${modeClass}">
       <div class="a4-sheet-header">
         <strong>${sheetData.side1.title}</strong>
         <span class="badge badge-teal">Mặt 1 / 2</span>
@@ -685,7 +693,7 @@ function renderCheatsheetView(root) {
       </div>
     </div>
 
-    <div class="a4-sheet ${activeCheatsheetMode === "cs2" ? "cs2-mode" : ""}">
+    <div class="a4-sheet ${modeClass}">
       <div class="a4-sheet-header">
         <strong>${sheetData.side2.title}</strong>
         <span class="badge badge-amber">Mặt 2 / 2</span>
