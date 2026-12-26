@@ -134,24 +134,26 @@
       font-size: 12px;
     }
     @media print {
-      @page { size: A4 portrait; margin: 7mm; }
+      @page { size: A4 portrait; margin: 6mm; }
       .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; font-size: 9.5pt !important; line-height: 1.32 !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 9pt !important; line-height: 1.26 !important; }
       main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      #exam-a4-panel { gap: 0.5rem !important; }
-      #exam-a4-panel .space-y-2 > * + * { margin-top: 0.35rem !important; }
-      #exam-a4-panel .space-y-1\.5 > * + * { margin-top: 0.2rem !important; }
-      #exam-a4-panel .gap-4 { gap: 0.45rem !important; }
-      #exam-a4-panel .gap-3 { gap: 0.35rem !important; }
-      #exam-a4-panel .p-4 { padding: 0.45rem 0.55rem !important; }
-      #exam-a4-panel .text-xs { font-size: 8.2pt !important; line-height: 1.3 !important; }
-      #exam-a4-panel .text-sm { font-size: 9.2pt !important; }
-      #exam-a4-panel .katex { font-size: 0.94em !important; }
-      #exam-a4-panel .katex-display { margin: 0.25em 0 !important; }
+      #exam-a4-panel { gap: 0.4rem !important; }
+      #exam-a4-panel .space-y-2 > * + * { margin-top: 0.28rem !important; }
+      #exam-a4-panel .space-y-1\.5 > * + * { margin-top: 0.16rem !important; }
+      #exam-a4-panel .space-y-1 > * + * { margin-top: 0.14rem !important; }
+      #exam-a4-panel .gap-4 { gap: 0.38rem !important; }
+      #exam-a4-panel .gap-3 { gap: 0.3rem !important; }
+      #exam-a4-panel .p-4 { padding: 0.36rem 0.48rem !important; }
+      #exam-a4-panel .p-2\.5 { padding: 0.3rem 0.4rem !important; }
+      #exam-a4-panel .text-xs { font-size: 7.8pt !important; line-height: 1.24 !important; }
+      #exam-a4-panel .text-sm { font-size: 8.8pt !important; }
+      #exam-a4-panel .katex { font-size: 0.91em !important; }
+      #exam-a4-panel .katex-display { margin: 0.2em 0 !important; }
       .print-card { border: 1px solid #333 !important; border-radius: 6px !important; break-inside: avoid; background: #fff !important; }
-      .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.4rem !important; }
+      .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.35rem !important; }
       .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.25rem !important; }
-      .a4-mini-svg { height: 64px !important; }
+      .a4-mini-svg { height: 60px !important; }
       .a4-side-2 { break-before: page; page-break-before: always; }
     }
     .katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -1135,7 +1137,10 @@
                   <p><strong>B1. Xác lập DC tại $t = 0^-$:</strong> Tụ $C$ hở mạch ($i_C(0^-) = 0 \Rightarrow \frac{u_C(0^-)-E_1}{R_1}+\frac{u_C(0^-)-E_2}{R_2}=0$); cuộn $L$ ngắn mạch ($u_L(0^-) = 0 \Rightarrow i_L(0^-) = \frac{E_1}{R_1}+\frac{E_2}{R_2}$). Suy ra $u_C(0^+)=u_C(0^-)$ hoặc $i_L(0^+)=i_L(0^-)$.</p>
                   <p><strong>B2. Vẽ mạch sau chuyển mạch ($t \ge 0$):</strong> <strong>K mở:</strong> xóa hẳn nhánh chứa K (hở mạch), chỉ vẽ 1 vòng $(E_1, R_1, C/L)$. <strong>K đóng:</strong> thay K bằng dây nối liền, vẽ đủ 3 nhánh song song (hoặc rút gọn Thevenin $R_{\text{eq}} = R_1 \parallel R_2,\; U_{\text{th}}$).</p>
                   <p><strong>B3. Chuyển miền $t \to s$ &amp; đổi đơn vị:</strong> $R \to R$; $E \to \frac{E}{s}$ (giữ cực $+, -$). <strong>Tụ $C = c\,\mu\text{F}$</strong> $\to \frac{1}{sC} = \frac{10^6}{c\cdot s}$ nt $\frac{u_C(0^-)}{s}$ (<strong>$+$ trên, có chia $s$</strong> — <em>VD: $100\,\mu\text{F} \to \frac{10^4}{s},\; 12\text{ V} \to \frac{12}{s}$</em>). <strong>Cuộn $L$</strong> ($\text{mH}\to 10^{-3}\text{ H}$) $\to sL$ nt $Li_L(0^-)$ (<strong>$-$ trên, không chia $s$</strong> — <em>VD: $0.3\text{ H}, 4\text{ A} \to 0.3s,\; 1.2$</em>).</p>
-                  <p><strong>B4. Viết KCL/KVL miền $s$:</strong> Rút $I_C(s), U_C(s)$ (hoặc $I_L(s), U_L(s)$) về dạng $\dfrac{As+B}{s(s+\alpha)}$.</p>
+                  <p><strong>B4. Viết KVL miền $s$ ($s \equiv p$, lấy $R_{\text{eq}}, E_{\text{eq}}$ sau chuyển mạch):</strong><br/>
+                    • <em>RC:</em> $\frac{E_{\text{eq}}}{s} = \left(R_{\text{eq}} + \frac{1}{sC}\right)I_C(s) + \frac{u_C(0^-)}{s} \Rightarrow I_C(s) = \frac{(E_{\text{eq}}-u_C(0^-))/R_{\text{eq}}}{s + 1/(R_{\text{eq}}C)}$, rồi suy ra <strong>$U_C(s) = \frac{1}{sC}I_C(s) + \frac{u_C(0^-)}{s}$</strong>.<br/>
+                    • <em>RL:</em> $\frac{E_{\text{eq}}}{s} + Li_L(0^-) = (R_{\text{eq}} + sL)I_L(s) \Rightarrow I_L(s) = \frac{i_L(0^-)s + E_{\text{eq}}/L}{s(s + R_{\text{eq}}/L)}$, và <strong>$U_L(s) = sL\,I_L(s) - Li_L(0^-)$</strong>.
+                  </p>
                   <p><strong>B5. Tách phân thức &amp; Laplace ngược:</strong> $\dfrac{As+B}{s(s+\alpha)} = \dfrac{B/\alpha}{s} + \dfrac{A - B/\alpha}{s+\alpha} \leftrightarrow \dfrac{B}{\alpha} + \left(A - \dfrac{B}{\alpha}\right)e^{-\alpha t}$ ($t \ge 0$).</p>
                   <p><strong>B6. Kiểm tra chéo:</strong> So khớp $x(0^+),\; x(\infty),\; \tau_{RC}=R_{\text{eq}}C$ hoặc $\tau_{RL}=L/R_{\text{eq}}$ với $x(t)=x(\infty)+[x(0^+)-x(\infty)]e^{-t/\tau}$.</p>
                 </div>
@@ -2449,10 +2454,10 @@
               `
             },
             {
-              title: 'Bước 4 — Viết KVL trong miền $s$',
+              title: 'Bước 4 — Viết KVL trong miền $s$ & Suy ra $U_C(s)$',
               html: `
                 <div>$$\\frac{${d.E1}}{s} = ${d.R1}I_C(s) + \\frac{${invC}}{s}I_C(s) + \\frac{${fmt(d.u0, 4)}}{s} \\implies I_C(s) = \\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
-                <div>$$U_C(s) = \\frac{${d.E1}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
+                <div>$$U_C(s) = \\frac{1}{sC}I_C(s) + \\frac{u_C(0^-)}{s} = \\frac{${invC}}{s}\\cdot\\frac{${fmt(d.i0p, 4)}}{s + ${fmt(d.alpha, 4)}} + \\frac{${fmt(d.u0, 4)}}{s} = \\frac{${d.E1}}{s} ${diff >= 0 ? '+' : '-'} \\frac{${fmt(Math.abs(diff), 4)}}{s + ${fmt(d.alpha, 4)}}$$</div>
               `
             },
             {
