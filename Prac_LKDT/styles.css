@@ -1091,9 +1091,34 @@ code, .mono {
   .a4-sheet.cs3-mode .cs3-ac-svg svg .a { stroke: #0f766e !important; }
   .a4-sheet.cs3-mode .cs3-ac-svg svg .d, .a4-sheet.cs3-mode .cs3-ac-svg svg text { fill: #111 !important; }
   .a4-sheet.cs3-mode .cs3-ac-svg svg text.hl { fill: #0f766e !important; }
+  .a4-sheet.cs4-mode .a4-block {
+    padding: 3.2px 5px !important;
+    margin-bottom: 3.5px !important;
+    font-size: 6.9pt !important;
+    line-height: 1.21 !important;
+  }
+  .a4-sheet.cs4-mode .a4-block h4 { font-size: 7.4pt !important; }
+  .a4-sheet.cs4-mode .katex { font-size: 0.86em !important; }
+  .a4-sheet.cs4-mode .katex-display { margin: 0.1em 0 !important; }
+  .a4-sheet.cs4-mode .cs4-steps { margin: 1px 0 0 13px !important; padding: 0 !important; }
+  .a4-sheet.cs4-mode .cs4-steps li { margin-bottom: 1.5px !important; }
 }
 
-/* ==================== CHEATSHEET 3 SCREEN STYLES ==================== */
+/* ==================== CHEATSHEET 3 & 4 SCREEN STYLES ==================== */
+.cs4-steps {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+.cs4-steps li {
+  margin-bottom: 4px;
+}
+.cs4-steps li:last-child {
+  margin-bottom: 0;
+}
+.cs4-steps li::marker {
+  font-weight: 700;
+  color: var(--primary);
+}
 .cs3-img-wrap {
   background: #ffffff;
   border: 1px solid var(--border);

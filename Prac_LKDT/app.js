@@ -643,16 +643,20 @@ function setCheatsheetMode(mode) {
 }
 
 function renderCheatsheetView(root) {
-  const sheetData = (activeCheatsheetMode === "cs3" && typeof LKDT_CHEATSHEET_3 !== "undefined")
-    ? LKDT_CHEATSHEET_3
-    : (activeCheatsheetMode === "cs2" && typeof LKDT_CHEATSHEET_2 !== "undefined")
-      ? LKDT_CHEATSHEET_2
-      : LKDT_CHEATSHEET;
-  const modeClass = activeCheatsheetMode === "cs3"
-    ? "cs3-mode"
-    : activeCheatsheetMode === "cs2"
-      ? "cs2-mode"
-      : "";
+  const sheetData = (activeCheatsheetMode === "cs4" && typeof LKDT_CHEATSHEET_4 !== "undefined")
+    ? LKDT_CHEATSHEET_4
+    : (activeCheatsheetMode === "cs3" && typeof LKDT_CHEATSHEET_3 !== "undefined")
+      ? LKDT_CHEATSHEET_3
+      : (activeCheatsheetMode === "cs2" && typeof LKDT_CHEATSHEET_2 !== "undefined")
+        ? LKDT_CHEATSHEET_2
+        : LKDT_CHEATSHEET;
+  const modeClass = activeCheatsheetMode === "cs4"
+    ? "cs4-mode"
+    : activeCheatsheetMode === "cs3"
+      ? "cs3-mode"
+      : activeCheatsheetMode === "cs2"
+        ? "cs2-mode"
+        : "";
 
   const renderBlock = b => `
     <div class="a4-block">
@@ -677,16 +681,17 @@ function renderCheatsheetView(root) {
   root.innerHTML = `
     <div class="page-header no-print">
       <div>
-        <h2>Tờ A4 Công thức &amp; Giải trọn đề</h2>
-        <p>Chọn <strong>Cheatsheet 1</strong> (tổng hợp 7 chương · 2 mặt), <strong>Cheatsheet 2</strong> (thứ tự giải tổng quát · 2 mặt), hoặc <strong>Cheatsheet 3</strong> (lời giải tự luận chi tiết 16 bài Đề GV D25VT02 + 15 ảnh mạch gốc + 4 sơ đồ AC · 4 trang A4 = 1 Câu/trang).</p>
+        <h2>Tờ A4 Công thức &amp; Quy trình giải</h2>
+        <p>Chọn <strong>Cheatsheet 1</strong> (tổng hợp 7 chương · 2 mặt), <strong>Cheatsheet 2</strong> (tổng quát kèm sơ đồ · 2 mặt), <strong>Cheatsheet 3</strong> (giải trọn đáp án 16 bài + ảnh gốc · 4 trang), hoặc <strong>Cheatsheet 4</strong> (thứ tự bước giải + công thức riêng từng bài cho 16 bài Đề GV · 2 mặt A4).</p>
       </div>
       <button class="btn btn-primary" onclick="window.print()">🖨️ In bản đang xem (${sidesList.length} trang A4)</button>
     </div>
 
     <div class="filter-bar no-print" style="margin-bottom:14px">
       <button class="filter-chip ${activeCheatsheetMode === "cs1" ? "active" : ""}" onclick="setCheatsheetMode('cs1')">📄 Cheatsheet 1 · Tổng hợp 7 Chương (2 mặt)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Thứ tự giải Đề GV (2 mặt)</button>
-      <button class="filter-chip ${activeCheatsheetMode === "cs3" ? "active" : ""}" onclick="setCheatsheetMode('cs3')">📝 Cheatsheet 3 · Giải chi tiết 16 bài Đề GV (4 trang · đủ a–e)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs2" ? "active" : ""}" onclick="setCheatsheetMode('cs2')">⚡ Cheatsheet 2 · Tổng quát &amp; 12 SVG (2 mặt)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs3" ? "active" : ""}" onclick="setCheatsheetMode('cs3')">📝 Cheatsheet 3 · Giải trọn 16 bài Đề GV (4 trang)</button>
+      <button class="filter-chip ${activeCheatsheetMode === "cs4" ? "active" : ""}" onclick="setCheatsheetMode('cs4')">🧭 Cheatsheet 4 · Thứ tự giải + Công thức 16 bài (2 mặt)</button>
     </div>
 
     ${sidesList.map((side, idx) => `

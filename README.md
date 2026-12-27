@@ -35,7 +35,7 @@ Mỗi học phần là một ứng dụng độc lập hoạt động trực ti�
 | Học phần | Thư mục | Hình thức thi | Nội dung & Tài nguyên chính | Demo trực tuyến |
 | :--- | :--- | :--- | :--- | :---: |
 | **Lý thuyết mạch** | [`Prac_LTM/`](./Prac_LTM) | Tự luận (90p) | 30 bài mẫu Đề cương V2 (Xác lập điều hòa, Quá độ RC/RL miền $s$, Mạng 4 cực & Hàm truyền), bài mở rộng, tự sinh đề, thi thử 90p, **Cheatsheet 1** (A4 công thức 2 mặt) & **Cheatsheet 2** (giải trọn 6 bài đề cương kèm 7 hình gốc). | [Mở web ↗](https://ngdg24.github.io/PTIT_Prac/Prac_LTM/) |
-| **Linh kiện & Mạch điện tử** (`ELE13105`) | [`Prac_LKDT/`](./Prac_LKDT) | Tự luận | Lý thuyết 7 chương + Quiz, 6 dạng bài chuẩn PTIT (BJT, JFET/MOS, Op-Amp, KĐ Công suất, Dao động, Nguồn Zener), bộ **16 bài Đề GV D25VT02** (15 ảnh gốc), tab Học từ gốc & Mẹo Casio, **Cheatsheet 1 / 2 / 3** (kèm sơ đồ AC tín hiệu nhỏ vẽ chuẩn Boylestad). | [Mở web ↗](https://ngdg24.github.io/PTIT_Prac/Prac_LKDT/) |
+| **Linh kiện & Mạch điện tử** (`ELE13105`) | [`Prac_LKDT/`](./Prac_LKDT) | Tự luận | Lý thuyết 7 chương + Quiz, 6 dạng bài chuẩn PTIT (BJT, JFET/MOS, Op-Amp, KĐ Công suất, Dao động, Nguồn Zener), bộ **16 bài Đề GV D25VT02** (15 ảnh gốc), tab Học từ gốc & Mẹo Casio, **Cheatsheet 1–4** (tổng hợp, quy trình 12 SVG, giải trọn đề kèm sơ đồ AC Boylestad & thứ tự giải + công thức riêng từng bài). | [Mở web ↗](https://ngdg24.github.io/PTIT_Prac/Prac_LKDT/) |
 | **Tín hiệu & Hệ thống** (`TEL1368`) | [`Prac_THHT/`](./Prac_THHT) | Tự luận | Lộ trình ôn tập, lý thuyết & bài tập phân loại theo đề cương PDF (4 dạng trọng tâm: Tín hiệu & tích chập, Fourier, Laplace, Biến đổi Z), bài ví dụ có lời giải chi tiết, đề thi thử & Tờ A4 công thức 2 mặt (đủ bảng tính chất, tam thức, lý thuyết). | [Mở web ↗](https://ngdg24.github.io/PTIT_Prac/Prac_THHT/) |
 | **Vật lý 2** | [`Prac_VL2/`](./Prac_VL2) | Trắc nghiệm + Tự luận | Tóm tắt lý thuyết 10 chương, ngân hàng 30 câu trắc nghiệm chấm điểm tức thì, 10 bài tự luận chuẩn đề cương, mô phỏng thi thử 90 phút & bảng tổng hợp công thức ôn thi. | [Mở web ↗](https://ngdg24.github.io/PTIT_Prac/Prac_VL2/) |
 
@@ -66,14 +66,15 @@ PTIT_Prac/
 │   └── img/                    # 7 hình mạch & đồ thị gốc từ Đề cương V2
 ├── Prac_LKDT/                  # Linh kiện & Mạch điện tử (ELE13105)
 │   ├── index.html              # Khung giao diện & tải các module
-│   ├── styles.css              # Giao diện Sáng/Tối & CSS in A4 cho CS1/CS2/CS3
+│   ├── styles.css              # Giao diện Sáng/Tối & CSS in A4 cho CS1–CS4
 │   ├── app.js                  # Điều hướng, chấm bài, thi thử & render Cheatsheet
 │   ├── data.js                 # Lý thuyết 7 chương, 6 dạng bài & Cheatsheet 1
 │   ├── generators.js           # Bộ sinh bài tập ngẫu nhiên có lời giải động
 │   ├── bridge.js               # Tab Học từ gốc & Mẹo bấm Casio
 │   ├── gv_review.js            # Giải chi tiết 16 bài Đề GV D25VT02
-│   ├── cheatsheet2.js          # Cheatsheet 2: Thứ tự giải từng bước (12 SVG)
+│   ├── cheatsheet2.js          # Cheatsheet 2: Tổng quát & 12 sơ đồ SVG (2 mặt)
 │   ├── cheatsheet3.js          # Cheatsheet 3: Giải trọn đề (15 ảnh gốc + 4 sơ đồ AC)
+│   ├── cheatsheet4.js          # Cheatsheet 4: Thứ tự giải + công thức từng bước cho 16 bài
 │   └── img/                    # 15 ảnh mạch gốc trích từ đề ôn tập
 ├── Prac_THHT/                  # Tín hiệu & Hệ thống (TEL1368)
 │   ├── index.html              # Giao diện chính
