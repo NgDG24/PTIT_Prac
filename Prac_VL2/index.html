@@ -54,6 +54,17 @@
       border-color: var(--primary);
     }
     .step-card { border-left: 3px solid var(--primary); }
+    .casio-box { border-left: 3px solid #f59e0b; background: color-mix(in srgb, #f59e0b 9%, var(--card)); }
+    .concept-box { border-left: 3px solid var(--primary); background: color-mix(in srgb, var(--primary) 7%, var(--card)); }
+    .casio-box code, #mcq-casio-panel code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-weight: 600;
+    }
     input[type="number"], select {
       background: var(--content);
       color: var(--foreground);
@@ -187,8 +198,20 @@
           </select>
           <button onclick="shuffleMcq()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer font-medium">🔀 Xáo trộn</button>
           <button onclick="resetMcqAnswers()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Làm lại</button>
+          <button id="btn-casio-panel" onclick="toggleCasioPanel()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer font-semibold">⌨️ Mẹo Casio VL2</button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none font-medium" title="Hiện nút gợi ý công thức trước khi chọn và phân tích bản chất + Casio sau khi chọn">
+            <input id="mcq-study-mode" type="checkbox" checked onchange="renderMcqList()" class="accent-[var(--primary)]" />
+            <span>📖 Vừa làm vừa học</span>
+          </label>
         </div>
         <div id="mcq-score-bar" class="text-xs font-semibold mono text-[var(--primary)]">Đã làm: 0 / 70 · Đúng: 0</div>
+      </div>
+      <div id="mcq-casio-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">⌨️ Cẩm nang bấm Casio giải nhanh Vật lý 2 (fx-580VN X / 570VN PLUS)</h3>
+          <button onclick="toggleCasioPanel()" class="text-xs text-[var(--muted-foreground)] underline cursor-pointer">Ẩn</button>
+        </div>
+        <div id="mcq-casio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs leading-relaxed"></div>
       </div>
       <div id="mcq-list" class="space-y-3"></div>
     </section>
@@ -260,6 +283,7 @@
   </main>
 
   <script src="data.js"></script>
+  <script src="study_guides.js"></script>
   <script>
     // ==================== MATH & THEME ====================
     function renderMath(el) {
@@ -374,9 +398,36 @@
       renderMath(document.getElementById('theory-content'));
     }
 
-    // ==================== MCQ PRACTICE ====================
+    // ==================== MCQ PRACTICE (VỪA LÀM VỪA HỌC + CASIO) ====================
     let mcqOrder = VL2_MCQ.map((_, i) => i);
     let mcqChosen = {};
+    let mcqHintsOpen = {};
+    let casioRendered = false;
+
+    function toggleCasioPanel() {
+      const panel = document.getElementById('mcq-casio-panel');
+      const hidden = panel.classList.toggle('hidden');
+      if (!hidden && !casioRendered && typeof VL2_CASIO_CHEATS !== 'undefined') {
+        document.getElementById('mcq-casio-grid').innerHTML = VL2_CASIO_CHEATS.map(c => `
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">${c.title}</div>
+            <div>${c.body}</div>
+          </div>
+        `).join('');
+        casioRendered = true;
+        renderMath(panel);
+      }
+    }
+    function toggleMcqHint(idx) {
+      mcqHintsOpen[idx] = !mcqHintsOpen[idx];
+      const box = document.getElementById('mcq-hint-' + idx);
+      const btn = document.getElementById('mcq-hint-btn-' + idx);
+      if (box && btn) {
+        box.classList.toggle('hidden', !mcqHintsOpen[idx]);
+        btn.textContent = mcqHintsOpen[idx] ? 'Ẩn gợi ý' : '💡 Gợi ý công thức';
+        if (mcqHintsOpen[idx]) renderMath(box);
+      }
+    }
     function shuffleMcq() {
       for (let i = mcqOrder.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -386,10 +437,12 @@
     }
     function resetMcqAnswers() {
       mcqChosen = {};
+      mcqHintsOpen = {};
       renderMcqList();
     }
     function renderMcqList() {
       const f = document.getElementById('mcq-filter').value;
+      const studyMode = document.getElementById('mcq-study-mode')?.checked ?? true;
       const filtered = mcqOrder.filter(idx => {
         const ch = VL2_MCQ[idx].ch;
         if (f === 'all') return true;
@@ -410,12 +463,24 @@
         const item = VL2_MCQ[idx];
         const sel = mcqChosen[idx];
         const letters = ['A', 'B', 'C', 'D'];
+        const hintOpen = !!mcqHintsOpen[idx];
         return `
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
             <div class="flex items-start justify-between gap-2">
               <div class="font-semibold"><span class="text-[var(--primary)]">Câu ${pos + 1}:</span> ${item.q}</div>
-              <span class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] shrink-0">Ch. ${item.ch}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.casio ? '<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]" title="Câu có mẹo bấm Casio / giải nhanh">🧮 Casio</span>' : ''}
+                <span class="text-xs mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Ch. ${item.ch}</span>
+              </div>
             </div>
+            ${studyMode && sel === undefined && item.hint ? `
+              <div class="space-y-1.5">
+                <button id="mcq-hint-btn-${idx}" onclick="toggleMcqHint(${idx})" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-[var(--muted-foreground)]">${hintOpen ? 'Ẩn gợi ý' : '💡 Gợi ý công thức'}</button>
+                <div id="mcq-hint-${idx}" class="${hintOpen ? '' : 'hidden'} text-xs p-2.5 rounded-lg concept-box text-[var(--foreground)]">
+                  <strong>🧭 Gợi ý:</strong> ${item.hint}
+                </div>
+              </div>
+            ` : ''}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${item.opts.map((op, oi) => {
                 let border = 'var(--border)';
@@ -427,8 +492,20 @@
               }).join('')}
             </div>
             ${sel !== undefined ? `
-              <div class="text-xs p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]" style="color:${sel === item.ans ? 'var(--success)' : 'var(--error)'}">
-                <strong>${sel === item.ans ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${letters[item.ans]}).`}</strong> <span class="text-[var(--foreground)]">${item.exp}</span>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]" style="color:${sel === item.ans ? 'var(--success)' : 'var(--error)'}">
+                  <strong>${sel === item.ans ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${letters[item.ans]}).`}</strong> <span class="text-[var(--foreground)]">${item.exp}</span>
+                </div>
+                ${studyMode && item.concept ? `
+                  <div class="p-2.5 rounded-lg concept-box text-[var(--foreground)] leading-relaxed">
+                    <strong>🧠 Hiểu bản chất:</strong> ${item.concept}
+                  </div>
+                ` : ''}
+                ${studyMode && item.casio ? `
+                  <div class="p-2.5 rounded-lg casio-box text-[var(--foreground)] leading-relaxed">
+                    <strong>🧮 Bấm Casio / Giải nhanh:</strong> ${item.casio}
+                  </div>
+                ` : ''}
               </div>
             ` : ''}
           </div>
@@ -609,15 +686,22 @@
         const sel = mockData.mcqSel[i];
         const fb = document.getElementById('mk-fb-' + i);
         fb.classList.remove('hidden');
+        const headColor = sel === q.ans ? 'var(--success)' : 'var(--error)';
+        let headText = '';
         if (sel === q.ans) {
           correct++;
           if (i < 25) p1Ok++; else p2Ok++;
-          fb.style.color = 'var(--success)';
-          fb.innerHTML = `✓ Đúng (+0,2đ). ${q.exp}`;
+          headText = `✓ Đúng (+0,2đ).`;
         } else {
-          fb.style.color = 'var(--error)';
-          fb.innerHTML = `✗ ${sel === undefined ? 'Chưa chọn' : 'Sai'} (Đáp án đúng: ${letters[q.ans]}). ${q.exp}`;
+          headText = `✗ ${sel === undefined ? 'Chưa chọn' : 'Sai'} (Đáp án đúng: ${letters[q.ans]}).`;
         }
+        fb.innerHTML = `
+          <div class="space-y-1.5 pt-1">
+            <div><strong style="color:${headColor}">${headText}</strong> <span class="text-[var(--foreground)]">${q.exp}</span></div>
+            ${q.concept ? `<div class="p-2 rounded concept-box text-[var(--foreground)]"><strong>🧠 Hiểu bản chất:</strong> ${q.concept}</div>` : ''}
+            ${q.casio ? `<div class="p-2 rounded casio-box text-[var(--foreground)]"><strong>🧮 Bấm Casio / Giải nhanh:</strong> ${q.casio}</div>` : ''}
+          </div>
+        `;
       });
       const score = correct * 0.2;
       document.getElementById('ex-score').textContent = `Tổng điểm: ${score.toFixed(1)} / 10 (${correct}/50 đúng · P1: ${p1Ok}/25 · P2: ${p2Ok}/25)`;
