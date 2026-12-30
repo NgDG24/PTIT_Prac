@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prac_VL2 — Ôn thi cuối kỳ Vật lý 2 (Trắc nghiệm &amp; Tự luận)</title>
+  <title>Prac_VL2 — Ôn thi cuối kỳ Vật lý 2 (50 câu Trắc nghiệm)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -83,7 +83,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Prac_VL2 — Ôn thi cuối kỳ Vật lý 2</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">10 Chương (Quang học sóng &amp; Vật lý hiện đại) · Trắc nghiệm + Tự luận</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">10 Chương (Quang học sóng &amp; Vật lý hiện đại) · Format 50 câu Trắc nghiệm</p>
         </div>
       </div>
       <div class="flex items-center gap-2.5">
@@ -99,9 +99,9 @@
     <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">Tổng quan</button>
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">Học lý thuyết (10 Ch.)</button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="mcq" aria-selected="false">Trắc nghiệm (30 câu)</button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="essay" aria-selected="false">Tự luận (10 bài)</button>
-      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">Thi thử 90p &amp; Công thức</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="mcq" aria-selected="false">Trắc nghiệm (70 câu)</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="essay" aria-selected="false">Luyện tính toán (10 bài)</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="exam" aria-selected="false">Thi thử 50 câu &amp; Công thức</button>
     </nav>
   </header>
 
@@ -130,11 +130,11 @@
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Đề thi kết hợp · 90 phút</div>
-            <h2 class="text-base font-bold mb-1">Trắc nghiệm (5đ) + Tự luận (5đ)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Luyện đề thi thử tự động rút 10 câu trắc nghiệm + 2 bài tự luận (1 bài Quang học, 1 bài VL Hiện đại), chấm điểm trực tiếp.</p>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Đề thi cuối kỳ · Format mới</div>
+            <h2 class="text-base font-bold mb-1">50 câu Trắc nghiệm (0,2đ/câu)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Tự động rút 50 câu phủ đều 10 chương (5 câu/chương: 25 câu Quang học &amp; Sóng + 25 câu VL Hiện đại), có bảng theo dõi 50 câu và chấm điểm thang 10.</p>
           </div>
-          <button onclick="switchTab('exam')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Làm đề thi thử 90 phút →</button>
+          <button onclick="switchTab('exam')" class="w-full py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Làm đề thi thử 50 câu →</button>
         </div>
       </div>
 
@@ -171,29 +171,29 @@
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <label class="text-[var(--muted-foreground)]">Lọc chương:</label>
           <select id="mcq-filter" onchange="renderMcqList()" class="text-xs">
-            <option value="all">Tất cả 10 chương (30 câu)</option>
-            <option value="p1">Phần 1: Chương 1–5 (15 câu)</option>
-            <option value="p2">Phần 2: Chương 6–10 (15 câu)</option>
-            <option value="1">Chương 1 · Dao động &amp; Sóng</option>
-            <option value="2">Chương 2 · Giao thoa ánh sáng</option>
-            <option value="3">Chương 3 · Nhiễu xạ ánh sáng</option>
-            <option value="4">Chương 4 · Tán sắc &amp; Hấp thụ</option>
-            <option value="5">Chương 5 · Phân cực ánh sáng</option>
-            <option value="6">Chương 6 · Tương đối hẹp</option>
-            <option value="7">Chương 7 · Quang học lượng tử</option>
-            <option value="8">Chương 8 · Cơ học lượng tử</option>
-            <option value="9">Chương 9 · Nguyên tử &amp; Thống kê</option>
-            <option value="10">Chương 10 · Chất rắn &amp; Bán dẫn</option>
+            <option value="all">Tất cả 10 chương (70 câu)</option>
+            <option value="p1">Phần 1: Chương 1–5 (35 câu)</option>
+            <option value="p2">Phần 2: Chương 6–10 (35 câu)</option>
+            <option value="1">Chương 1 · Dao động &amp; Sóng (7 câu)</option>
+            <option value="2">Chương 2 · Giao thoa ánh sáng (7 câu)</option>
+            <option value="3">Chương 3 · Nhiễu xạ ánh sáng (7 câu)</option>
+            <option value="4">Chương 4 · Tán sắc &amp; Hấp thụ (7 câu)</option>
+            <option value="5">Chương 5 · Phân cực ánh sáng (7 câu)</option>
+            <option value="6">Chương 6 · Tương đối hẹp (7 câu)</option>
+            <option value="7">Chương 7 · Quang học lượng tử (7 câu)</option>
+            <option value="8">Chương 8 · Cơ học lượng tử (7 câu)</option>
+            <option value="9">Chương 9 · Nguyên tử &amp; Thống kê (7 câu)</option>
+            <option value="10">Chương 10 · Chất rắn &amp; Bán dẫn (7 câu)</option>
           </select>
           <button onclick="shuffleMcq()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer font-medium">🔀 Xáo trộn</button>
           <button onclick="resetMcqAnswers()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Làm lại</button>
         </div>
-        <div id="mcq-score-bar" class="text-xs font-semibold mono text-[var(--primary)]">Đã làm: 0 / 30 · Đúng: 0</div>
+        <div id="mcq-score-bar" class="text-xs font-semibold mono text-[var(--primary)]">Đã làm: 0 / 70 · Đúng: 0</div>
       </div>
       <div id="mcq-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== TAB 3: ESSAY ==================== -->
+    <!-- ==================== TAB 3: CALCULATION DRILLS ==================== -->
     <section id="tab-essay" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
@@ -201,23 +201,28 @@
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-es-filter="1" data-active="false" onclick="setEssayFilter('1')">Phần 1 · Quang &amp; Sóng (5 bài)</button>
           <button class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-es-filter="2" data-active="false" onclick="setEssayFilter('2')">Phần 2 · VL Hiện đại (5 bài)</button>
         </div>
-        <span class="text-xs text-[var(--muted-foreground)]">Tự giải ra giấy, nhập đáp số để kiểm tra rồi mở lời giải chi tiết.</span>
+        <span class="text-xs text-[var(--muted-foreground)]">Bổ trợ rèn tốc độ bấm Casio cho các câu tính toán trong đề 50 câu trắc nghiệm.</span>
       </div>
       <div id="essay-list" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 4: MOCK EXAM & FORMULA SHEET ==================== -->
+    <!-- ==================== TAB 4: MOCK EXAM (50 MCQ) & FORMULA SHEET ==================== -->
     <section id="tab-exam" class="hidden space-y-4">
       <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex gap-2">
-          <button id="ex-btn-mock" onclick="setExamSub('mock')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">⏱️ Thi thử 90 phút (TN + TL)</button>
+          <button id="ex-btn-mock" onclick="setExamSub('mock')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="true">⏱️ Thi thử 50 câu TN</button>
           <button id="ex-btn-sheet" onclick="setExamSub('sheet')" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="false">📄 Tổng hợp công thức 10 Chương</button>
         </div>
-        <div id="ex-timer-box" class="flex items-center gap-2">
-          <span id="ex-timer" class="mono text-base font-bold px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">90:00</span>
+        <div id="ex-timer-box" class="flex flex-wrap items-center gap-2">
+          <select id="ex-duration" onchange="resetTimer()" class="text-xs" title="Thời gian làm bài">
+            <option value="60" selected>60 phút</option>
+            <option value="75">75 phút</option>
+            <option value="90">90 phút</option>
+          </select>
+          <span id="ex-timer" class="mono text-base font-bold px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">60:00</span>
           <button id="ex-timer-btn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Bắt đầu</button>
           <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">Đặt lại</button>
-          <button onclick="generateMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">🎲 Đề mới</button>
+          <button onclick="generateMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">🎲 Đề mới (50 câu)</button>
         </div>
         <div id="ex-print-box" class="hidden">
           <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🖨️ In / Lưu PDF</button>
@@ -226,15 +231,22 @@
 
       <!-- Mock Exam Panel -->
       <div id="ex-mock-panel" class="space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold">Bảng điều hướng 50 câu (5 câu / chương · 0,2đ/câu)</span>
+            <span id="ex-answered-count" class="mono font-semibold text-[var(--primary)]">Đã chọn: 0 / 50 câu</span>
+          </div>
+          <div id="ex-nav-grid" class="grid grid-cols-10 sm:grid-cols-[repeat(25,minmax(0,1fr))] gap-1"></div>
+        </div>
         <div id="ex-mock-content" class="space-y-4"></div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-sm font-bold">Nộp bài &amp; Chấm điểm (Thang 10)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Phần I Trắc nghiệm: 10 câu × 0,5đ = 5đ · Phần II Tự luận: 2 bài × 2,5đ = 5đ.</div>
+            <div class="text-xs text-[var(--muted-foreground)]">50 câu trắc nghiệm × 0,2đ = 10,0đ (25 câu Phần 1 + 25 câu Phần 2).</div>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <span id="ex-score" class="mono text-sm font-bold"></span>
-            <button onclick="gradeMockExam()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Chấm điểm &amp; Xem đáp án</button>
+            <button onclick="gradeMockExam()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Nộp bài &amp; Chấm điểm</button>
           </div>
         </div>
       </div>
@@ -481,8 +493,8 @@
       if (!el.classList.contains('hidden')) renderMath(el);
     }
 
-    // ==================== MOCK EXAM & FORMULA SHEET ====================
-    let timerSec = 90 * 60, timerId = null, mockData = null;
+    // ==================== MOCK EXAM (50 MCQ) & FORMULA SHEET ====================
+    let timerSec = 60 * 60, timerId = null, mockData = null;
     function setExamSub(sub) {
       document.getElementById('ex-btn-mock').setAttribute('data-active', sub === 'mock' ? 'true' : 'false');
       document.getElementById('ex-btn-sheet').setAttribute('data-active', sub === 'sheet' ? 'true' : 'false');
@@ -509,7 +521,8 @@
     }
     function resetTimer() {
       if (timerId) { clearInterval(timerId); timerId = null; }
-      timerSec = 90 * 60; updateTimer();
+      const mins = parseInt(document.getElementById('ex-duration')?.value || '60', 10);
+      timerSec = mins * 60; updateTimer();
       document.getElementById('ex-timer-btn').textContent = 'Bắt đầu';
     }
 
@@ -522,82 +535,93 @@
       return copy.slice(0, n);
     }
 
+    function renderMockNav() {
+      if (!mockData) return;
+      const grid = document.getElementById('ex-nav-grid');
+      const count = Object.keys(mockData.mcqSel).length;
+      document.getElementById('ex-answered-count').textContent = `Đã chọn: ${count} / ${mockData.mcqs.length} câu`;
+      grid.innerHTML = mockData.mcqs.map((q, i) => {
+        const sel = mockData.mcqSel[i];
+        let style = 'background:var(--content);border-color:var(--border);color:var(--foreground);';
+        if (mockData.graded) {
+          if (sel === q.ans) style = 'background:var(--success);border-color:var(--success);color:#fff;';
+          else style = 'background:var(--error);border-color:var(--error);color:#fff;';
+        } else if (sel !== undefined) {
+          style = 'background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);';
+        }
+        return `<button onclick="document.getElementById('mk-card-${i}').scrollIntoView({behavior:'smooth',block:'center'})" style="${style}" class="h-6 rounded text-[11px] font-semibold mono border cursor-pointer" title="Câu ${i + 1} (Ch. ${q.ch})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function selectMockOpt(qIdx, optIdx) {
+      if (!mockData) return;
+      mockData.mcqSel[qIdx] = optIdx;
+      renderMockNav();
+    }
+
     function generateMockExam() {
-      const p1Mcq = pickRandom(VL2_MCQ.filter(q => q.ch <= 5), 5);
-      const p2Mcq = pickRandom(VL2_MCQ.filter(q => q.ch >= 6), 5);
-      const mcqs = [...p1Mcq, ...p2Mcq];
-      const e1 = pickRandom(VL2_ESSAYS.filter(e => e.part === 1), 1)[0];
-      const e2 = pickRandom(VL2_ESSAYS.filter(e => e.part === 2), 1)[0];
-      mockData = { mcqs, essays: [e1, e2], mcqSel: {} };
+      // Rút đều 5 câu / chương × 10 chương = 50 câu (25 Phần 1 + 25 Phần 2)
+      let p1 = [], p2 = [];
+      for (let ch = 1; ch <= 5; ch++) p1.push(...pickRandom(VL2_MCQ.filter(q => q.ch === ch), 5));
+      for (let ch = 6; ch <= 10; ch++) p2.push(...pickRandom(VL2_MCQ.filter(q => q.ch === ch), 5));
+      p1 = pickRandom(p1, p1.length);
+      p2 = pickRandom(p2, p2.length);
+      const mcqs = [...p1, ...p2];
+      mockData = { mcqs, mcqSel: {}, graded: false };
       document.getElementById('ex-score').textContent = '';
 
       const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('ex-mock-content').innerHTML = `
+      const renderBlock = (list, offset, heading) => `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-          <h3 class="text-sm font-bold text-[var(--primary)]">Phần I — Trắc nghiệm (10 câu · 5 điểm)</h3>
-          ${mcqs.map((q, i) => `
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
-              <div class="font-semibold">Câu ${i + 1} (Ch. ${q.ch}): ${q.q}</div>
+          <h3 class="text-sm font-bold text-[var(--primary)]">${heading}</h3>
+          ${list.map((q, k) => {
+            const i = offset + k;
+            return `
+            <div id="mk-card-${i}" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+              <div class="font-semibold">Câu ${i + 1} <span class="text-xs font-normal text-[var(--muted-foreground)]">(Ch. ${q.ch})</span>: ${q.q}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 ${q.opts.map((op, oi) => `
                   <label class="flex items-start gap-2 p-2 rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer text-xs">
-                    <input type="radio" name="mk-q-${i}" value="${oi}" onchange="mockData.mcqSel[${i}]=${oi}" class="mt-0.5 accent-[var(--primary)]" />
+                    <input type="radio" name="mk-q-${i}" value="${oi}" onchange="selectMockOpt(${i},${oi})" class="mt-0.5 accent-[var(--primary)]" />
                     <span><strong>${letters[oi]}.</strong> ${op}</span>
                   </label>
                 `).join('')}
               </div>
               <div id="mk-fb-${i}" class="hidden text-xs pt-1"></div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-          <h3 class="text-sm font-bold text-[var(--primary)]">Phần II — Tự luận (2 bài · 5 điểm)</h3>
-          ${[e1, e2].map((e, i) => `
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs sm:text-sm">
-              <div class="font-bold">Bài ${i + 1} (2,5 điểm) — ${e.title}</div>
-              <div>${e.problem}</div>
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <label class="text-[var(--muted-foreground)]">${e.checkLabel}</label>
-                <input id="mk-es-${i}" type="number" step="any" placeholder="Nhập đáp số..." class="!w-40" />
-              </div>
-              <div id="mk-es-ans-${i}" class="hidden space-y-1.5 pt-2 border-t border-[var(--border)] text-xs"></div>
-            </div>
-          `).join('')}
+            </div>`;
+          }).join('')}
         </div>
       `;
+
+      document.getElementById('ex-mock-content').innerHTML =
+        renderBlock(p1, 0, 'Phần I — Dao động, Sóng & Quang học sóng (Câu 1 – 25 · 5,0 điểm)') +
+        renderBlock(p2, 25, 'Phần II — Vật lý hiện đại & Chất rắn (Câu 26 – 50 · 5,0 điểm)');
+      renderMockNav();
       renderMath(document.getElementById('ex-mock-content'));
     }
 
     function gradeMockExam() {
       if (!mockData) return;
       const letters = ['A', 'B', 'C', 'D'];
-      let score = 0;
+      let correct = 0, p1Ok = 0, p2Ok = 0;
+      mockData.graded = true;
       mockData.mcqs.forEach((q, i) => {
         const sel = mockData.mcqSel[i];
         const fb = document.getElementById('mk-fb-' + i);
         fb.classList.remove('hidden');
         if (sel === q.ans) {
-          score += 0.5;
+          correct++;
+          if (i < 25) p1Ok++; else p2Ok++;
           fb.style.color = 'var(--success)';
-          fb.innerHTML = `✓ Đúng (+0,5đ). ${q.exp}`;
+          fb.innerHTML = `✓ Đúng (+0,2đ). ${q.exp}`;
         } else {
           fb.style.color = 'var(--error)';
-          fb.innerHTML = `✗ Sai (Đáp án đúng: ${letters[q.ans]}). ${q.exp}`;
+          fb.innerHTML = `✗ ${sel === undefined ? 'Chưa chọn' : 'Sai'} (Đáp án đúng: ${letters[q.ans]}). ${q.exp}`;
         }
       });
-      mockData.essays.forEach((e, i) => {
-        const val = parseFloat(document.getElementById('mk-es-' + i).value);
-        const ansBox = document.getElementById('mk-es-ans-' + i);
-        ansBox.classList.remove('hidden');
-        const ok = !isNaN(val) && Math.abs(val - e.ans) <= e.tol;
-        if (ok) score += 2.5;
-        ansBox.innerHTML = `
-          <div style="color:${ok ? 'var(--success)' : 'var(--error)'}" class="font-semibold">${ok ? '✓ Đáp số khớp (+2,5đ)!' : `✗ Chưa khớp đáp số chuẩn (${e.ans} ${e.unit}).`}</div>
-          ${e.steps.map(s => `<div class="step-card p-2 rounded bg-[var(--card)] border border-[var(--border)]">${s}</div>`).join('')}
-        `;
-      });
-      document.getElementById('ex-score').textContent = `Tổng điểm: ${score.toFixed(1)} / 10`;
+      const score = correct * 0.2;
+      document.getElementById('ex-score').textContent = `Tổng điểm: ${score.toFixed(1)} / 10 (${correct}/50 đúng · P1: ${p1Ok}/25 · P2: ${p2Ok}/25)`;
+      renderMockNav();
       renderMath(document.getElementById('ex-mock-content'));
     }
 
