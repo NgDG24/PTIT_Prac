@@ -109,6 +109,7 @@
     <!-- Tabs -->
     <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="overview" aria-selected="true">Tổng quan</button>
+      <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="zero" aria-selected="false">🌱 Học từ số 0</button>
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="theory" aria-selected="false">Học lý thuyết (10 Ch.)</button>
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="mcq" aria-selected="false">Trắc nghiệm (70 câu)</button>
       <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer" role="tab" data-tab="essay" aria-selected="false">Luyện tính toán (10 bài)</button>
@@ -120,6 +121,14 @@
 
     <!-- ==================== TAB 0: OVERVIEW ==================== -->
     <section id="tab-overview" class="space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 concept-box">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">🌱 Dành cho người chưa biết gì</div>
+          <h2 class="text-sm sm:text-base font-bold mt-0.5">Học từ số 0: Hiểu nôm na → 2 Công thức sống còn → Làm thử ngay 2 câu có Casio</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mỗi chương chỉ mất 2–3 phút, giải thích bằng ví dụ đời thường và thực hành trắc nghiệm ngay tại chỗ.</p>
+        </div>
+        <button onclick="switchTab('zero')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">Bắt đầu học từ số 0 →</button>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
           <div>
@@ -165,6 +174,27 @@
           <div id="vl2-constants-box" class="space-y-1.5 text-xs"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== TAB ZERO: HỌC TỪ SỐ 0 (VỪA HỌC VỪA LÀM) ==================== -->
+    <section id="tab-zero" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">🌱 Lộ trình Học từ số 0 — Vừa học vừa làm (10 Chương)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Không cần nhớ gì trước: đọc ví dụ đời thường 30 giây → nhớ công thức sống còn → làm ngay 2 câu mẫu có mẹo Casio.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="zero-progress-badge" class="mono font-bold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]">0 / 10 chương</span>
+            <button onclick="resetZeroProgress()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]">Làm lại</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+          <div id="zero-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="zero-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="zero-lesson-box" class="space-y-4"></div>
     </section>
 
     <!-- ==================== TAB 1: THEORY ==================== -->
@@ -284,6 +314,7 @@
 
   <script src="data.js"></script>
   <script src="study_guides.js"></script>
+  <script src="zero_to_hero.js"></script>
   <script>
     // ==================== MATH & THEME ====================
     function renderMath(el) {
@@ -312,7 +343,7 @@
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
       document.querySelectorAll('[role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
-      ['overview', 'theory', 'mcq', 'essay', 'exam'].forEach(id => {
+      ['overview', 'zero', 'theory', 'mcq', 'essay', 'exam'].forEach(id => {
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
       });
       renderMath(document.getElementById('tab-' + tab));
@@ -732,8 +763,163 @@
       renderMath(document.getElementById('ex-sheet-grid'));
     }
 
+    // ==================== TAB ZERO: HỌC TỪ SỐ 0 (VỪA HỌC VỪA LÀM) ====================
+    let zeroCh = 1;
+    let zeroDone = JSON.parse(localStorage.getItem('vl2_zero_done_v1') || '{}');
+    let zeroSel = {};
+    let zeroHints = {};
+
+    function selectZeroCh(ch) {
+      zeroCh = ch;
+      renderZero();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function chooseZeroMcq(qIdx, oi) {
+      zeroSel[qIdx] = oi;
+      // Tự đánh dấu hoàn thành chương nếu đã trả lời đúng cả 2 câu mẫu
+      const lesson = VL2_ZERO_LESSONS.find(l => l.ch === zeroCh);
+      if (lesson && lesson.practiceIds.every(id => zeroSel[id] === VL2_MCQ[id].ans)) {
+        zeroDone[zeroCh] = true;
+        localStorage.setItem('vl2_zero_done_v1', JSON.stringify(zeroDone));
+      }
+      renderZero();
+    }
+    function toggleZeroHint(qIdx) {
+      zeroHints[qIdx] = !zeroHints[qIdx];
+      const box = document.getElementById('z-hint-' + qIdx);
+      const btn = document.getElementById('z-hbtn-' + qIdx);
+      if (box && btn) {
+        box.classList.toggle('hidden', !zeroHints[qIdx]);
+        btn.textContent = zeroHints[qIdx] ? 'Ẩn gợi ý' : '💡 Gợi ý công thức';
+        if (zeroHints[qIdx]) renderMath(box);
+      }
+    }
+    function toggleZeroDone(ch) {
+      zeroDone[ch] = !zeroDone[ch];
+      localStorage.setItem('vl2_zero_done_v1', JSON.stringify(zeroDone));
+      renderZero();
+    }
+    function resetZeroProgress() {
+      zeroDone = {};
+      zeroSel = {};
+      zeroHints = {};
+      localStorage.removeItem('vl2_zero_done_v1');
+      renderZero();
+    }
+    function openMcqByChapter(ch) {
+      document.getElementById('mcq-filter').value = String(ch);
+      renderMcqList();
+      switchTab('mcq');
+    }
+    function renderZero() {
+      if (typeof VL2_ZERO_LESSONS === 'undefined') return;
+      const doneCount = VL2_ZERO_LESSONS.filter(l => zeroDone[l.ch]).length;
+      document.getElementById('zero-progress-badge').textContent = `${doneCount} / 10 chương`;
+      document.getElementById('zero-progress-bar').style.width = `${(doneCount / 10) * 100}%`;
+
+      document.getElementById('zero-pills').innerHTML = VL2_ZERO_LESSONS.map(l => {
+        const active = l.ch === zeroCh;
+        const done = !!zeroDone[l.ch];
+        return `<button onclick="selectZeroCh(${l.ch})" class="pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer" data-active="${active ? 'true' : 'false'}">${done ? '✓ ' : ''}Ch. ${l.ch}</button>`;
+      }).join('');
+
+      const lesson = VL2_ZERO_LESSONS.find(l => l.ch === zeroCh) || VL2_ZERO_LESSONS[0];
+      const letters = ['A', 'B', 'C', 'D'];
+      const isDone = !!zeroDone[lesson.ch];
+
+      document.getElementById('zero-lesson-box').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Bước ${lesson.ch} / 10 · ${lesson.ch <= 5 ? 'Phần 1: Quang học & Sóng' : 'Phần 2: Vật lý hiện đại'}</span>
+              <h3 class="text-base sm:text-lg font-bold mt-0.5">${lesson.title}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${lesson.tagline}</p>
+            </div>
+            <button onclick="openMcqByChapter(${lesson.ch})" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer font-medium">Luyện full 7 câu Ch. ${lesson.ch} →</button>
+          </div>
+
+          <!-- Phần 1: Hiểu nôm na -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">1. 🗣️ Hiểu nôm na trong 30 giây (không cần biết trước)</div>
+            <p class="text-xs sm:text-sm leading-relaxed p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">${lesson.story}</p>
+          </div>
+
+          <!-- Phần 2: Công thức sống còn -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">2. 🔑 Công thức sống còn &amp; Cách đọc ký hiệu</div>
+            <div class="space-y-2">
+              ${lesson.mustKnow.map(m => `
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="overflow-x-auto">${m.f}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${m.note}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-3 rounded-lg casio-box text-xs sm:text-sm font-medium leading-relaxed">
+              <strong>✨ Câu thần chú nhớ nhanh:</strong> ${lesson.mantra}
+            </div>
+          </div>
+
+          <!-- Phần 3: Làm thử ngay 2 câu -->
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">3. ✍️ Làm thử ngay 2 câu mẫu (đúng cả 2 là tự qua chương!)</div>
+            ${lesson.practiceIds.map((qIdx, pos) => {
+              const item = VL2_MCQ[qIdx];
+              const sel = zeroSel[qIdx];
+              const hOpen = !!zeroHints[qIdx];
+              return `
+                <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs sm:text-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-semibold"><span class="text-[var(--primary)]">Câu thử ${pos + 1}:</span> ${item.q}</div>
+                    ${item.casio ? '<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] shrink-0">🧮 Casio</span>' : ''}
+                  </div>
+                  ${sel === undefined && item.hint ? `
+                    <div class="space-y-1.5">
+                      <button id="z-hbtn-${qIdx}" onclick="toggleZeroHint(${qIdx})" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-[var(--muted-foreground)]">${hOpen ? 'Ẩn gợi ý' : '💡 Gợi ý công thức'}</button>
+                      <div id="z-hint-${qIdx}" class="${hOpen ? '' : 'hidden'} text-xs p-2.5 rounded-lg concept-box"><strong>🧭 Gợi ý:</strong> ${item.hint}</div>
+                    </div>
+                  ` : ''}
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.opts.map((op, oi) => {
+                      let border = 'var(--border)';
+                      if (sel !== undefined) {
+                        if (oi === item.ans) border = 'var(--success)';
+                        else if (oi === sel) border = 'var(--error)';
+                      }
+                      return `<button onclick="chooseZeroMcq(${qIdx}, ${oi})" style="border-color:${border}" class="text-left p-2.5 rounded-lg border bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-xs sm:text-sm"><strong>${letters[oi]}.</strong> ${op}</button>`;
+                    }).join('')}
+                  </div>
+                  ${sel !== undefined ? `
+                    <div class="space-y-1.5 text-xs">
+                      <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                        <strong style="color:${sel === item.ans ? 'var(--success)' : 'var(--error)'}">${sel === item.ans ? '✓ Chuẩn rồi!' : `✗ Chưa đúng (Đáp án: ${letters[item.ans]}).`}</strong> ${item.exp}
+                      </div>
+                      ${item.concept ? `<div class="p-2.5 rounded-lg concept-box"><strong>🧠 Hiểu bản chất:</strong> ${item.concept}</div>` : ''}
+                      ${item.casio ? `<div class="p-2.5 rounded-lg casio-box"><strong>🧮 Bấm Casio / Giải nhanh:</strong> ${item.casio}</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Footer navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+            <button onclick="selectZeroCh(${Math.max(1, lesson.ch - 1)})" ${lesson.ch === 1 ? 'disabled style="opacity:0.45"' : ''} class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">← Chương trước</button>
+            <button onclick="toggleZeroDone(${lesson.ch})" class="px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer" style="${isDone ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'background:var(--content);border-color:var(--border);'}">${isDone ? '✓ Đã hiểu Chương ' + lesson.ch : 'Đánh dấu đã hiểu Chương ' + lesson.ch}</button>
+            ${lesson.ch < 10
+              ? `<button onclick="selectZeroCh(${lesson.ch + 1})" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Sang Chương ${lesson.ch + 1} →</button>`
+              : `<button onclick="switchTab('exam')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Xong 10 chương · Vào Thi thử 50 câu →</button>`
+            }
+          </div>
+        </div>
+      `;
+      renderMath(document.getElementById('zero-lesson-box'));
+    }
+
     // ==================== INIT ====================
     renderOverview();
+    renderZero();
     renderTheory();
     renderMcqList();
     renderEssayList();
