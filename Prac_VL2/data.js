@@ -26,9 +26,11 @@ const VL2_CHAPTERS = [
       '<strong>Sóng cơ &amp; Hiệu ứng Doppler:</strong> Phương trình sóng phẳng $u(x,t) = A\\cos\\left(\\omega t - \\frac{2\\pi x}{\\lambda}\\right)$; độ lệch pha giữa 2 điểm cách nhau $d$ trên phương truyền là $\\Delta\\varphi = \\frac{2\\pi d}{\\lambda}$.'
     ],
     formulas: [
-      '$$\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\quad T_0 = 2\\pi\\sqrt{LC}, \\quad \\beta = \\frac{R}{2L}, \\quad \\omega = \\sqrt{\\omega_0^2 - \\beta^2}$$',
-      '$$\\text{Doppler (sóng âm): } f\' = f\\,\\frac{v \\pm v_{\\text{thu}}}{v \\mp v_{\\text{phát}}}$$',
-      '$$\\text{Sóng điện từ (Maxwell): } v = \\frac{c}{\\sqrt{\\varepsilon\\mu}}, \\quad E_0 = \\sqrt{\\frac{\\mu\\mu_0}{\\varepsilon\\varepsilon_0}} H_0$$'
+      '$$\\text{Dao động ĐH: } x = A\\cos(\\omega t + \\varphi), \\quad v_{\\max} = \\omega A, \\quad a_{\\max} = \\omega^2 A, \\quad W = \\frac{1}{2}m\\omega^2 A^2$$',
+      '$$\\text{Mạch LC & Tắt dần: } \\omega_0 = \\frac{1}{\\sqrt{LC}}, \\quad \\beta = \\frac{R}{2L}, \\quad \\omega = \\sqrt{\\omega_0^2 - \\beta^2}, \\quad A(t) = A_0 e^{-\\beta t}$$',
+      '$$\\delta = \\beta T = \\ln\\frac{A(t)}{A(t+T)}, \\quad W(t) = W_0 e^{-2\\beta t}, \\quad \\text{Còn dao động: } R < 2\\sqrt{\\frac{L}{C}}$$',
+      '$$\\text{Sóng cơ & Âm: } \\lambda = \\frac{v}{f}, \\quad \\Delta\\varphi = \\frac{2\\pi d}{\\lambda}, \\quad I = \\frac{P}{4\\pi r^2}, \\quad L = 10\\lg\\frac{I}{I_0}\\;(\\text{dB})$$',
+      '$$\\text{Doppler: } f\' = f\\,\\frac{v \\pm v_{\\text{thu}}}{v \\mp v_{\\text{phát}}}; \\qquad \\text{Sóng ĐT: } v = \\frac{c}{\\sqrt{\\varepsilon\\mu}}, \\quad E_0 = \\sqrt{\\frac{\\mu\\mu_0}{\\varepsilon\\varepsilon_0}} H_0$$'
     ],
     tips: 'Trong công thức Doppler: nguồn và người thu tiến lại gần nhau thì tần số $f\'$ tăng (tử lấy dấu $+$, mẫu lấy dấu $-$); đi ra xa nhau thì $f\'$ giảm. Với mạch RLC tắt dần, điều kiện còn dao động là $R < 2\\sqrt{L/C}$.'
   },
@@ -42,9 +44,10 @@ const VL2_CHAPTERS = [
       '<strong>Bản mỏng, Nêm không khí &amp; Vân tròn Newton:</strong> Hiệu quang lộ phản xạ $\\Delta L = 2d\\sqrt{n^2 - \\sin^2 i} + \\frac{\\lambda}{2}$. Với nêm không khí ($n = 1$, chiếu vuông góc): khoảng vân $i = \\frac{\\lambda}{2\\alpha}$. Với vân tròn Newton: $r_k = \\sqrt{k\\lambda R}$ (vân tối), $r_k = \\sqrt{(k - \\frac{1}{2})\\lambda R}$ (vân sáng).'
     ],
     formulas: [
-      '$$i = \\frac{\\lambda D}{l}, \\quad x_{\\text{sáng}} = k\\,i, \\quad x_{\\text{tối}} = \\left(k + \\frac{1}{2}\\right)i, \\quad \\Delta x = \\frac{(n-1)eD}{l}$$',
-      '$$\\text{Bản mỏng (phản xạ): } \\Delta L = 2d\\sqrt{n^2 - \\sin^2 i} + \\frac{\\lambda}{2}$$',
-      '$$\\text{Nêm không khí: } i = \\frac{\\lambda}{2\\alpha}; \\quad \\text{Vân tròn Newton (tối): } r_k = \\sqrt{k\\lambda R}; \\quad \\text{Michelson: } \\Delta d = m\\frac{\\lambda}{2}$$'
+      '$$L = n d, \\quad \\Delta\\varphi = \\frac{2\\pi}{\\lambda}\\Delta L, \\quad I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\varphi \\;\\xrightarrow{I_1=I_2}\\; 4I_0\\cos^2\\frac{\\Delta\\varphi}{2}$$',
+      '$$\\text{Young: } i = \\frac{\\lambda D}{l}, \\quad i\' = \\frac{i}{n}, \\quad x_{\\text{sáng}} = ki, \\quad x_{\\text{tối}} = \\left(k+\\frac{1}{2}\\right)i, \\quad \\Delta x = \\frac{(n-1)eD}{l}, \\quad N = \\frac{(n-1)e}{\\lambda}$$',
+      '$$\\text{Bản mỏng (phản xạ): } \\Delta L = 2d\\sqrt{n^2 - \\sin^2 i} + \\frac{\\lambda}{2}; \\quad \\text{Khử phản xạ } (1<n_1<n_2): \\; d_{\\min} = \\frac{\\lambda}{4n_1}$$',
+      '$$\\text{Nêm: } i = \\frac{\\lambda}{2n\\alpha}; \\quad \\text{Newton (phản xạ): } r_{k,\\text{tối}} = \\sqrt{\\frac{k\\lambda R}{n}}, \\; r_{k,\\text{sáng}} = \\sqrt{\\frac{(k-\\frac{1}{2})\\lambda R}{n}}; \\quad \\text{Michelson: } \\Delta d = m\\frac{\\lambda}{2}$$'
     ],
     tips: 'Bẫy hay gặp nhất: quên cộng $\\frac{\\lambda}{2}$ do mất nửa bước sóng khi phản xạ ở bản mỏng/nêm/Newton! Riêng lớp phủ khử phản xạ ($1 < n_{\\text{phủ}} < n_{\\text{kính}}$), cả hai mặt đều phản xạ trên môi trường chiết quang hơn nên độ lệch pha $\\pi$ triệt tiêu → $d_{\\min} = \\frac{\\lambda}{4n_{\\text{phủ}}}$.'
   },
@@ -59,9 +62,10 @@ const VL2_CHAPTERS = [
       '<strong>Nhiễu xạ tia X trên tinh thể (Bragg):</strong> $2d\\sin\\theta = k\\lambda$ (với $\\theta$ là góc trượt hợp bởi tia tới và mặt phẳng mạng tinh thể).'
     ],
     formulas: [
-      '$$\\text{1 khe hẹp (cực tiểu): } b\\sin\\varphi = k\\lambda \\quad (k = \\pm 1, \\pm 2, \\dots)$$',
-      '$$\\text{Cách tử (cực đại chính): } d\\sin\\varphi = k\\lambda, \\quad d = \\frac{1}{N}, \\quad k_{\\max} = \\left\\lfloor \\frac{d}{\\lambda} \\right\\rfloor$$',
-      '$$\\text{Bragg (tia X): } 2d\\sin\\theta = k\\lambda$$'
+      '$$\\text{1 khe hẹp: } \\text{Cực tiểu } b\\sin\\varphi = k\\lambda\\;(k=\\pm 1,\\pm 2,\\dots); \\quad \\text{CĐ phụ } b\\sin\\varphi \\approx \\left(k+\\frac{1}{2}\\right)\\lambda; \\quad L_0 \\approx \\frac{2\\lambda f}{b}$$',
+      '$$\\text{Cách tử: } d\\sin\\varphi = k\\lambda, \\quad d = \\frac{1}{N}, \\quad k_{\\max} = \\left\\lfloor \\frac{d}{\\lambda} \\right\\rfloor, \\quad N_{\\text{CĐ}} = 2k_{\\max}+1$$',
+      '$$\\text{Thiếu bậc cách tử: } \\frac{d}{b} = \\frac{k}{m}; \\quad \\text{Phân giải cách tử: } R = \\frac{\\lambda}{\\Delta\\lambda} = k N_{\\text{khe}}; \\quad \\text{Rayleigh (lỗ tròn): } \\theta_{\\min} = 1{,}22\\frac{\\lambda}{D}$$',
+      '$$\\text{Bragg (tia X trên tinh thể): } 2d\\sin\\theta = k\\lambda$$'
     ],
     tips: 'Đừng nhầm giữa <strong>1 khe hẹp</strong> và <strong>cách tử</strong>: với 1 khe hẹp, $b\\sin\\varphi = k\\lambda$ là <em>cực tiểu</em> (tối); còn với cách tử, $d\\sin\\varphi = k\\lambda$ là <em>cực đại chính</em> (sáng). Tổng số cực đại chính trên màn (nếu không trùng cực tiểu 1 khe) là $2k_{\\max} + 1$.'
   },
@@ -75,7 +79,8 @@ const VL2_CHAPTERS = [
       '<strong>Hấp thụ ánh sáng (Định luật Bouguer–Lambert):</strong> Khi truyền qua lớp môi trường bề dày $d$, cường độ ánh sáng đơn sắc giảm theo quy luật hàm mũ $I = I_0 e^{-\\alpha d}$ ($\\alpha$ là hệ số hấp thụ phụ thuộc bước sóng).'
     ],
     formulas: [
-      '$$D = \\frac{dn}{d\\lambda} \\approx \\frac{n_2 - n_1}{\\lambda_2 - \\lambda_1}, \\qquad I = I_0 e^{-\\alpha d}$$'
+      '$$\\text{Độ tán sắc: } D = \\frac{dn}{d\\lambda} \\approx \\frac{n_2 - n_1}{\\lambda_2 - \\lambda_1}; \\qquad \\text{Cauchy (thường): } n(\\lambda) = A + \\frac{B}{\\lambda^2} + \\frac{C}{\\lambda^4}$$',
+      '$$\\text{Bouguer–Lambert: } I = I_0 e^{-\\alpha d}, \\quad T = \\frac{I}{I_0} = e^{-\\alpha d}, \\quad \\frac{I(kd)}{I_0} = \\left(\\frac{I(d)}{I_0}\\right)^k, \\quad \\text{Rayleigh: } I_{\\text{ts}} \\propto \\frac{1}{\\lambda^4}$$'
     ],
     tips: 'Trắc nghiệm hay hỏi dấu của $D = \\frac{dn}{d\\lambda}$: tán sắc <strong>thường</strong> có $D < 0$ (chiết suất giảm khi bước sóng tăng: $n_{\\text{tím}} > n_{\\text{đỏ}}$); tán sắc <strong>dị thường</strong> có $D > 0$ xảy ra ngay trong dải hấp thụ mạnh.'
   },
@@ -89,7 +94,9 @@ const VL2_CHAPTERS = [
       '<strong>Định luật Brewster:</strong> Khi ánh sáng tự nhiên tới mặt phân cách với góc tới $i_B$ thỏa $\\tan i_B = \\frac{n_2}{n_1} = n_{21}$, tia phản xạ phân cực thẳng hoàn toàn (vuông góc với mặt phẳng tới), và tia phản xạ vuông góc với tia khúc xạ ($i_B + r = 90^\\circ$).'
     ],
     formulas: [
-      '$$I_1 = \\frac{1}{2}I_{\\text{tn}}, \\qquad I = I_0\\cos^2\\alpha \\;(\\text{Malus}), \\qquad \\tan i_B = \\frac{n_2}{n_1} \\;(\\text{Brewster})$$'
+      '$$I_1 = \\frac{1}{2}I_{\\text{tn}}, \\quad I = I_0\\cos^2\\alpha \\;(\\text{Malus}), \\quad \\tan i_B = \\frac{n_2}{n_1} \\;(\\text{Brewster: } i_B + r = 90^\\circ)$$',
+      '$$\\text{Độ phân cực: } P = \\frac{I_{\\max} - I_{\\min}}{I_{\\max} + I_{\\min}}; \\qquad \\text{Lưỡng chiết: } \\Delta L = |n_o - n_e|d, \\quad \\Delta\\varphi = \\frac{2\\pi}{\\lambda}|n_o - n_e|d$$',
+      '$$\\text{Bản } \\frac{\\lambda}{4}: \\; |n_o - n_e|d = \\left(k+\\frac{1}{4}\\right)\\lambda; \\qquad \\text{Bản } \\frac{\\lambda}{2}: \\; |n_o - n_e|d = \\left(k+\\frac{1}{2}\\right)\\lambda; \\qquad \\text{Quay MPPC: } \\varphi = [\\alpha]lC$$'
     ],
     tips: 'Bẫy trắc nghiệm kinh điển: đề cho <em>ánh sáng tự nhiên</em> cường độ $I_0$ đi qua 2 bản phân cực hợp nhau góc $\\alpha$ → qua bản 1 mất một nửa còn $\\frac{I_0}{2}$, qua bản 2 mới nhân $\\cos^2\\alpha$, nên $I = \\frac{I_0}{2}\\cos^2\\alpha$ (không phải $I_0\\cos^2\\alpha$!).'
   },
@@ -104,8 +111,10 @@ const VL2_CHAPTERS = [
       '<strong>Động lực học tương đối tính:</strong> Khối lượng $m = \\gamma m_0$, năng lượng toàn phần $E = mc^2 = \\gamma m_0 c^2$, năng lượng nghỉ $E_0 = m_0 c^2$, động năng $W_d = E - E_0 = (\\gamma - 1)m_0 c^2$, liên hệ bất biến $E^2 = p^2c^2 + m_0^2c^4$.'
     ],
     formulas: [
-      '$$\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}, \\quad l = \\frac{l_0}{\\gamma}, \\quad \\Delta t = \\gamma\\,\\Delta t_0$$',
-      '$$E = \\gamma m_0 c^2, \\quad W_d = (\\gamma - 1)m_0 c^2, \\quad E^2 = p^2 c^2 + m_0^2 c^4$$'
+      '$$\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}, \\quad l = \\frac{l_0}{\\gamma}, \\quad \\Delta t = \\gamma\\,\\Delta t_0, \\quad m = \\gamma m_0$$',
+      '$$\\text{Lorentz: } x\' = \\gamma(x - vt), \\; t\' = \\gamma\\left(t - \\frac{vx}{c^2}\\right); \\qquad \\text{Cộng vận tốc: } v = \\frac{v_1 \\pm v_2}{1 \\pm \\frac{v_1 v_2}{c^2}}$$',
+      '$$E = \\gamma m_0 c^2, \\quad W_d = (\\gamma - 1)m_0 c^2, \\quad E^2 = p^2 c^2 + m_0^2 c^4, \\quad p = \\frac{1}{c}\\sqrt{W_d(W_d + 2m_0 c^2)}$$',
+      '$$\\text{Mốc nhanh: } v = 0{,}6c \\Rightarrow \\gamma = 1{,}25; \\quad v = 0{,}8c \\Rightarrow \\gamma = \\frac{5}{3}; \\quad v = 0{,}866c \\Rightarrow \\gamma = 2$$'
     ],
     tips: 'Nhớ nhanh: <strong>độ dài co lại</strong> ($l < l_0$, chia $\\gamma$), <strong>thời gian giãn ra</strong> ($\\Delta t > \\Delta t_0$, nhân $\\gamma$). Khi tính động năng tương đối tính, tuyệt đối KHÔNG dùng $\\frac{1}{2}mv^2$ mà dùng $W_d = (\\gamma - 1)m_0 c^2$.'
   },
@@ -120,9 +129,10 @@ const VL2_CHAPTERS = [
       '<strong>Hiệu ứng Compton:</strong> Photon tán xạ đàn hồi lên electron tự do làm bước sóng tăng thêm $\\Delta\\lambda = \\lambda\' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta) = \\lambda_C(1 - \\cos\\theta)$.'
     ],
     formulas: [
-      '$$R_T = \\sigma T^4, \\qquad \\lambda_m T = b \\quad (T\\text{ tính theo Kelvin: } T = t^\\circ\\text{C} + 273)$$',
-      '$$\\frac{hc}{\\lambda} = A + eU_h = A + W_{d\\max}, \\qquad \\lambda_0 = \\frac{hc}{A}$$',
-      '$$\\Delta\\lambda = \\lambda\' - \\lambda = \\lambda_C(1 - \\cos\\theta), \\quad \\lambda_C = \\frac{h}{m_e c} = 2{,}426\\times 10^{-12}\\text{ m}$$'
+      '$$\\text{Bức xạ nhiệt: } R_T = \\sigma T^4, \\quad P = S\\sigma T^4, \\quad \\lambda_m T = b \\quad (T = t^\\circ\\text{C} + 273\\text{ K})$$',
+      '$$\\text{Photon: } \\varepsilon = h\\nu = \\frac{hc}{\\lambda}, \\quad p = \\frac{h}{\\lambda} = \\frac{\\varepsilon}{c}, \\quad N_{\\text{photon/s}} = \\frac{P\\lambda}{hc}, \\quad hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$$',
+      '$$\\text{Quang điện: } \\frac{hc}{\\lambda} = A + eU_h = A + \\frac{1}{2}m_e v_{0\\max}^2, \\qquad \\lambda_0 = \\frac{hc}{A}$$',
+      '$$\\text{Compton: } \\Delta\\lambda = \\lambda\' - \\lambda = \\lambda_C(1 - \\cos\\theta), \\quad \\Delta\\lambda_{\\max} = 2\\lambda_C\\;(\\theta=180^\\circ), \\quad W_{de} = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda\'}\\right)$$'
     ],
     tips: 'Luôn đổi nhiệt độ sang <strong>Kelvin ($T = t + 273$)</strong> trong Stefan–Boltzmann & Wien; đổi năng lượng $\\text{eV} \\to \\text{J}$ bằng cách nhân $1{,}6\\times 10^{-19}$ (hoặc nhớ mẹo $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$ để nhẩm siêu nhanh!).'
   },
@@ -137,8 +147,10 @@ const VL2_CHAPTERS = [
       '<strong>Hạt trong giếng thế 1 chiều vô hạn bề rộng $a$:</strong> Năng lượng bị lượng tử hóa: $E_n = \\frac{n^2 \\pi^2 \\hbar^2}{2ma^2} = \\frac{n^2 h^2}{8ma^2}$ ($n = 1, 2, 3, \\dots$); năng lượng mức cơ bản $E_1 > 0$ (năng lượng điểm không).'
     ],
     formulas: [
-      '$$\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2m W_d}}, \\qquad \\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$$',
-      '$$\\text{Giếng thế 1D bề rộng } a: \\quad E_n = \\frac{n^2 h^2}{8ma^2}, \\quad \\psi_n(x) = \\sqrt{\\frac{2}{a}}\\sin\\left(\\frac{n\\pi x}{a}\\right)$$'
+      '$$\\text{de Broglie: } \\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2m e U}} \\;\\xrightarrow{\\text{electron}}\\lambda \\approx \\frac{1{,}226}{\\sqrt{U}}\\text{ (nm)}; \\quad \\text{TĐ tính: } \\lambda = \\frac{hc}{\\sqrt{W_d(W_d+2m_0c^2)}}$$',
+      '$$\\text{Heisenberg: } \\Delta x\\cdot\\Delta p_x \\ge \\frac{\\hbar}{2}, \\quad \\Delta E\\cdot\\Delta t \\ge \\frac{\\hbar}{2}; \\qquad \\text{Chuẩn hóa: } \\int_{-\\infty}^{+\\infty} |\\psi(x)|^2 dx = 1$$',
+      '$$\\text{Giếng thế 1D: } E_n = \\frac{n^2 h^2}{8ma^2} = n^2 E_1, \\quad \\psi_n(x) = \\sqrt{\\frac{2}{a}}\\sin\\left(\\frac{n\\pi x}{a}\\right), \\quad P(x_1,x_2) = \\int_{x_1}^{x_2} |\\psi_n|^2 dx$$',
+      '$$\\text{Đường hầm (rào thế } U_0 > E\\text{, rộng } l\\text{): } D \\approx D_0\\exp\\left(-\\frac{2l}{\\hbar}\\sqrt{2m(U_0 - E)}\\right)$$'
     ],
     tips: 'Nếu hạt có vận tốc gần bằng $c$ (tương đối tính), bước sóng de Broglie phải tính $p = \\gamma m_0 v = \\frac{1}{c}\\sqrt{W_d(W_d + 2m_0c^2)}$. Trong giếng thế 1D, số lượng tử $n$ bắt đầu từ $1$ (không có $n = 0$).'
   },
@@ -153,8 +165,9 @@ const VL2_CHAPTERS = [
       '<strong>Thống kê Fermi–Dirac (fermion, spin bán nguyên):</strong> Xác suất lấp đầy mức năng lượng $E$ tại nhiệt độ $T$ là $f(E) = \\frac{1}{e^{(E - E_F)/(k_B T)} + 1}$. Tại $E = E_F$ ($T > 0$), luôn có $f(E_F) = 0{,}5$.'
     ],
     formulas: [
-      '$$E_n = -\\frac{13{,}6}{n^2}\\text{ (eV)}, \\qquad \\frac{1}{\\lambda} = R_H\\left(\\frac{1}{m^2} - \\frac{1}{n^2}\\right)$$',
-      '$$\\text{Fermi–Dirac: } f(E) = \\frac{1}{\\exp\\left(\\frac{E - E_F}{k_B T}\\right) + 1}$$'
+      '$$\\text{Bohr (Hydro): } r_n = n^2 r_0\\;(r_0=0{,}53\\text{ \\AA}), \\quad E_n = -\\frac{13{,}6}{n^2}\\text{ eV}, \\quad \\frac{1}{\\lambda} = R_H\\left(\\frac{1}{m^2} - \\frac{1}{n^2}\\right)$$',
+      '$$\\text{Mô-men & Pauli: } L = \\sqrt{l(l+1)}\\,\\hbar, \\; L_z = m_l\\hbar, \\; N_{\\text{phân lớp}} = 2(2l+1), \\; N_{\\text{lớp } n} = 2n^2$$',
+      '$$\\text{Fermi–Dirac (fermion): } f_{FD}(E) = \\frac{1}{e^{(E-E_F)/(k_B T)} + 1}; \\qquad \\text{Bose–Einstein (boson): } f_{BE}(E) = \\frac{1}{e^{(E-\\mu)/(k_B T)} - 1}$$'
     ],
     tips: 'Nhớ các dãy quang phổ Hydro: <strong>Lyman</strong> ($m=1$, tử ngoại), <strong>Balmer</strong> ($m=2$, khả kiến), <strong>Paschen</strong> ($m=3$, hồng ngoại). Tại $T = 0\\text{ K}$, hàm Fermi–Dirac là hàm bậc thang: $f(E) = 1$ nếu $E < E_F$ và $f(E) = 0$ nếu $E > E_F$.'
   },
@@ -168,7 +181,9 @@ const VL2_CHAPTERS = [
       '<strong>Bán dẫn thuần &amp; Bán dẫn tạp chất:</strong> Pha tạp nguyên tử hóa trị V (P, As, Sb) vào Si/Ge tạo <strong>bán dẫn loại N</strong> (hạt tải đa số là electron, $n \\gg p$, $\\sigma \\approx n e \\mu_e$). Pha tạp hóa trị III (B, Al, Ga, In) tạo <strong>bán dẫn loại P</strong> (hạt tải đa số là lỗ trống, $p \\gg n$, $\\sigma \\approx p e \\mu_h$).'
     ],
     formulas: [
-      '$$\\sigma = e(n\\mu_e + p\\mu_h), \\qquad \\text{Loại N: } \\sigma \\approx n e \\mu_e, \\qquad \\text{Loại P: } \\sigma \\approx p e \\mu_h$$'
+      '$$\\text{Độ dẫn điện: } \\sigma = \\frac{1}{\\rho} = e(n\\mu_e + p\\mu_h), \\qquad \\text{Loại N: } \\sigma \\approx n e\\mu_e, \\qquad \\text{Loại P: } \\sigma \\approx p e\\mu_h$$',
+      '$$\\text{Bán dẫn thuần: } n = p = n_i \\propto T^{3/2} e^{-E_g/(2k_B T)}, \\quad n\\cdot p = n_i^2, \\quad \\sigma_i = \\sigma_0 e^{-E_g/(2k_B T)}$$',
+      '$$\\text{Hiệu ứng Hall: } U_H = R_H\\frac{IB}{d}\\;\\left(R_H = \\frac{1}{qn}\\right); \\qquad \\text{Quang dẫn: } \\lambda_{\\max} = \\frac{hc}{E_g}; \\qquad \\text{Diode: } I = I_s\\left(e^{\\frac{eU}{k_B T}} - 1\\right)$$'
     ],
     tips: 'Trắc nghiệm hay hỏi sự phụ thuộc nhiệt độ: khi nhiệt độ $T$ tăng, điện trở của <strong>kim loại tăng</strong> (tán xạ mạng tinh thể tăng), còn điện trở của <strong>bán dẫn thuần giảm mạnh</strong> (nồng độ cặp electron–lỗ trống tăng theo hàm mũ $e^{-E_g/(2k_B T)}$).'
   }

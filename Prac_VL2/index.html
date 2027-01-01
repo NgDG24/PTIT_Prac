@@ -710,12 +710,25 @@
     }
 
     function renderFormulaSheet() {
-      document.getElementById('ex-sheet-grid').innerHTML = VL2_CHAPTERS.map(ch => `
+      const constCard = `
+        <div class="print-card md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5 text-[var(--primary)]">Hằng số vật lý &amp; Công thức rút gọn giải nhanh trắc nghiệm</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5">
+            ${VL2_CONSTANTS.map(c => `<div class="p-1.5 rounded bg-[var(--content)] border border-[var(--border)]"><strong>${c.sym}</strong> = ${c.val}</div>`).join('')}
+          </div>
+          <div class="p-2.5 rounded-lg casio-box leading-relaxed">
+            <strong>🧮 Rút gọn 3 giây:</strong> $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$; &nbsp; $\\lambda_e \\approx \\frac{1{,}226}{\\sqrt{U}}\\text{ nm}$; &nbsp; $1\\text{ eV} = 1{,}6\\times 10^{-19}\\text{ J}$; &nbsp; $m_e c^2 \\approx 0{,}511\\text{ MeV}$; &nbsp; $T(\\text{K}) = t^\\circ\\text{C} + 273$; &nbsp; $I_0 = 10^{-12}\\text{ W/m}^2$.
+          </div>
+        </div>
+      `;
+      const chCards = VL2_CHAPTERS.map(ch => `
         <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
           <h3 class="text-sm font-bold border-b border-[var(--border)] pb-1.5">${ch.title}</h3>
-          ${ch.formulas.map(f => `<div>${f}</div>`).join('')}
+          <div class="space-y-1 overflow-x-auto">${ch.formulas.map(f => `<div>${f}</div>`).join('')}</div>
+          <div class="pt-1.5 border-t border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed"><strong>💡 Chú ý:</strong> ${ch.tips}</div>
         </div>
       `).join('');
+      document.getElementById('ex-sheet-grid').innerHTML = constCard + chCards;
       renderMath(document.getElementById('ex-sheet-grid'));
     }
 
